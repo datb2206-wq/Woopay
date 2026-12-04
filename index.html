@@ -66,27 +66,31 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace
 .vc .bt{display:flex;justify-content:space-between;align-items:flex-end;font-size:3.8cqw;gap:3cqw}.vc .bt b{display:block;font-size:4.6cqw;font-weight:600}
 .vc .net{font-size:6cqw;font-weight:700;font-style:italic;letter-spacing:-.02em;white-space:nowrap}
 .vc.frozen{filter:grayscale(.85) brightness(.8)}
-/* auth */
-.auth{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}
-.auth-top{background:radial-gradient(1200px 400px at 70% -10%,#3554ff 0%,transparent 60%),linear-gradient(160deg,#0b1a7a,#06091f 70%);color:#fff;padding:20px max(5vw,16px) 150px;position:relative;overflow:hidden}
-.auth-top::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgb(255 255 255/.05) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.05) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#000,transparent 85%)}
-.auth-bar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1100px;margin:0 auto}
-.auth-hero{position:relative;max-width:1100px;margin:40px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
-.auth-hero h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em}.auth-hero p{opacity:.78;margin-top:14px;max-width:440px;font-size:16px}
-.stage{position:relative;height:260px;perspective:1000px}
-.stage .vcw{position:absolute;width:min(380px,82%);left:50%;top:50%}
-.stage .c1{transform:translate(-38%,-58%) rotateX(22deg) rotateY(-18deg) rotateZ(8deg);animation:fl 7s ease-in-out infinite}
-.stage .c2{transform:translate(-62%,-38%) rotateX(22deg) rotateY(-18deg) rotateZ(-4deg);opacity:.95}
-@keyframes fl{50%{transform:translate(-38%,-64%) rotateX(18deg) rotateY(-12deg) rotateZ(6deg)}}
-.auth-mid{padding:0 16px;margin-top:-120px;position:relative}
-.aform{max-width:440px;margin:0 auto;padding:28px;display:grid;gap:16px}
+/* auth — light vault: floating black card, orbit rings, twinkling particles */
+.auth{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;position:relative;overflow:hidden;background:radial-gradient(900px 620px at 50% 30%,light-dark(#fffefb,#151b2e),transparent 72%),light-dark(#f3f1ec,#080b14)}
+#orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:light-dark(#9a8f7c,#8ea0ff)}
+.auth-bar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px max(4vw,16px)}
+.alogo{display:grid;justify-items:center;gap:2px;font:700 17px 'Space Grotesk',sans-serif;letter-spacing:.04em;color:var(--ink)}.alogo svg{width:38px;height:38px}
+.pillb{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:99px;background:var(--pan);border:1px solid var(--line);box-shadow:0 2px 12px rgb(0 0 0/.06);cursor:pointer;font-weight:600;font-size:14px;color:var(--ink)}
+.pillb.r{width:42px;padding:0;justify-content:center}.pillb svg{width:17px;height:17px}.pillb .dn{transform:rotate(90deg);width:14px;height:14px;opacity:.6}
+.auth-mid{position:relative;z-index:2;display:grid;justify-items:center;padding:4px 16px 0}
+.stage{position:relative;width:min(300px,76vw);perspective:900px;margin-bottom:-64px;z-index:3}
+.hcard{animation:fl 6s ease-in-out infinite}
+.hcard .vc{transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-4deg));transition:transform .35s ease-out;background:linear-gradient(150deg,#2a2d35 0%,#0c0d11 48%,#030405 100%);box-shadow:0 34px 60px -22px rgb(10 12 20/.6),0 12px 24px -14px rgb(10 12 20/.45),inset 0 1px 0 rgb(255 255 255/.14)}
+.hcard .sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgb(255 255 255/.26) 48%,rgb(255 255 255/.06) 54%,transparent 64%);background-size:260% 100%;animation:sheen 5s ease-in-out infinite;pointer-events:none}
+.hcard .waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%;opacity:.4;pointer-events:none}
+.hcard .nfc{width:7cqw;height:7cqw;opacity:.85}
+@keyframes fl{50%{transform:translateY(-12px)}}
+@keyframes sheen{0%{background-position:160% 0}55%,100%{background-position:-70% 0}}
+.aform{width:min(440px,100%);padding:84px 28px 26px;display:grid;gap:16px;border-radius:26px;background:color-mix(in srgb,var(--pan) 90%,transparent);backdrop-filter:blur(10px);box-shadow:0 20px 60px -30px rgb(20 20 30/.35);border:1px solid var(--line)}
+.aform .hd2{text-align:center}.aform .hd2 h2{font-size:26px}.aform .hd2 p{margin-top:6px}
 .aform .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
 .chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}.chk input{width:18px;height:18px;accent-color:var(--acc)}
 .linkb{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:6px 0;font-size:14px}
-.trust{display:flex;justify-content:center;gap:clamp(16px,5vw,56px);flex-wrap:wrap;padding:32px 16px 36px;text-align:center}
+.auth .btn.pri{background:light-dark(#0d1424,#f1f3f9);color:light-dark(#fff,#0d1424)}
+.trust{position:relative;z-index:2;display:flex;justify-content:center;gap:clamp(16px,5vw,56px);flex-wrap:wrap;padding:28px 16px 32px;text-align:center}
 .trust b{display:block;font-family:'Space Grotesk';font-size:22px}.trust span{font-size:13px;color:var(--mute)}
 .demo{font-size:12px;color:var(--mute);text-align:center}
-@media(max-width:760px){.auth-hero{grid-template-columns:minmax(0,1fr);text-align:center;margin-top:24px;gap:8px}.auth-hero p{margin-inline:auto}.stage{height:210px}.auth-top{padding-bottom:120px}}
 </style>
 <div id="auth"></div>
 
@@ -287,11 +291,12 @@ r_dep:['Deposit of {a} confirmed','Пополнение {a} подтвержде
 tgCh:['Telegram channel','Канал в Telegram','Telegram 频道'],liveChat:['Live chat','Онлайн-чат','在线客服'],chanP:['Replies within 5 minutes, 24/7','Ответ в течение 5 минут, 24/7','7×24 小时，5 分钟内响应'],
 chatOpen:['Demo: live chat would open here','Демо: здесь откроется чат','演示：此处将打开在线客服'],kycBadge:['KYC L1','KYC ур.1','KYC 一级'],
 };
+{const th=store.get('theme');if(th)document.documentElement.dataset.theme=th}
 let L=store.get('lang')||'en';if(!K.login[{en:0,ru:1,zh:2}[L]])L='en';
 const t=(k,p)=>{let s=(K[k]||[k])[{en:0,ru:1,zh:2}[L]]??K[k]?.[0]??k;if(p)for(const x in p)s=s.replace('{'+x+'}',p[x]);return s};
 
 /* ---------- icons ---------- */
-const P={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',card:'M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM2 10h20M6 15h4',wallet:'M4 6h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11M16 13h.01M20 10h-4a3 3 0 0 0 0 6h4',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3',code:'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3',chev:'M9 6l6 6-6 6',menu:'M4 6h16M4 12h16M4 18h16',side:'M4 4h16v16H4zM9 4v16',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',coin:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9h4.5a1.5 1.5 0 0 1 0 3H9h5a1.5 1.5 0 0 1 0 3H9M11 7v2M11 15v2',bank:'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18',out:'M12 19V5M6 11l6-6 6 6M5 21h14',send:'M5 12h14M13 6l6 6-6 6',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',chat:'M4 5h16v11H8l-4 4z',copy:'M9 9h11v11H9zM5 15H4V4h11v1',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',check:'M5 12l5 5 9-10',alert:'M12 3l10 18H2zM12 10v4M12 17h.01',refresh:'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7',key:'M15 7a4 4 0 1 1-3.9 5H3v3h3v3h3v-3h2.1'};
+const P={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',card:'M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM2 10h20M6 15h4',wallet:'M4 6h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11M16 13h.01M20 10h-4a3 3 0 0 0 0 6h4',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3',code:'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3',chev:'M9 6l6 6-6 6',menu:'M4 6h16M4 12h16M4 18h16',side:'M4 4h16v16H4zM9 4v16',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',coin:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9h4.5a1.5 1.5 0 0 1 0 3H9h5a1.5 1.5 0 0 1 0 3H9M11 7v2M11 15v2',bank:'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18',out:'M12 19V5M6 11l6-6 6 6M5 21h14',send:'M5 12h14M13 6l6 6-6 6',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',chat:'M4 5h16v11H8l-4 4z',copy:'M9 9h11v11H9zM5 15H4V4h11v1',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',check:'M5 12l5 5 9-10',alert:'M12 3l10 18H2zM12 10v4M12 17h.01',refresh:'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7',moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4',key:'M15 7a4 4 0 1 1-3.9 5H3v3h3v3h3v-3h2.1'};
 const I=(n,c='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="${c}" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const LOGO=`<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1534d1"/><path d="M9 13l5.2 15L20 16l5.8 12L31 13" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="13" r="2.6" fill="#7fe3ff"/></svg>`;
 const LOGOW=`<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="rgb(255 255 255/.16)"/><path d="M9 13l5.2 15L20 16l5.8 12L31 13" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="13" r="2.6" fill="#7fe3ff"/></svg>`;
@@ -348,11 +353,17 @@ const sw=(id,on)=>`<label class="sw"><input type="checkbox" data-sw="${id}" ${on
 
 /* ---------- auth ---------- */
 let mode='login';
+const LANGS=[['en','English'],['ru','Русский'],['zh','中文']];
+const isDark=()=>{const d=document.documentElement.dataset.theme;return d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const themeBtn=c=>`<button type="button" class="${c}" data-act="theme" aria-label="Theme">${I(isDark()?'sun':'moon')}</button>`;
+const WAVES=`<svg class="waves" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:9},(_,i)=>{const y=40+i*9;return `<path d="M-10 ${y} C 70 ${y-26-i}, 150 ${y+24}, 220 ${y-6} S 300 ${y-20+i}, 340 ${y-4}" fill="none" stroke="#fff" stroke-width=".5"/>`}).join('')}</svg>`;
+const NFC=`<svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 9a4 4 0 0 1 0 6M12 6.5a8 8 0 0 1 0 11M15.5 4a12 12 0 0 1 0 16"/></svg>`;
 function renderAuth(){
  const em=$('#a-email')?.value??store.get('email')??'demo@woopay.example';
- $('#auth').innerHTML=`<div class="auth"><section class="auth-top"><div class="auth-bar"><span class="brand" style="color:#fff;padding:0">${LOGO}Woopay</span>${langSeg(true)}</div>
- <div class="auth-hero"><div><h1>${t('heroT')}</h1><p>${t('heroP')}</p></div><div class="stage" aria-hidden="true"><div class="vcw c2" style="width:min(340px,74%)">${demoCard('debit').replace('<div class="vcw">','').replace(/<\/div>$/,'')}</div><div class="vcw c1" style="width:min(360px,78%)">${demoCard('prepaid').replace('<div class="vcw">','').replace(/<\/div>$/,'')}</div></div></div></section>
- <section class="auth-mid"><form class="pan aform" id="aform" novalidate><div><h2 style="font-size:24px">${mode==='login'?t('welcome'):t('welcomeR')}</h2><p class="mute sm" style="margin-top:4px">${t('tagline')}</p></div>
+ $('#auth').innerHTML=`<div class="auth" id="authw"><canvas id="orb" aria-hidden="true"></canvas>
+ <div class="auth-bar"><span class="alogo">${LOGO}<span>WOOPAY</span></span><div style="display:flex;gap:10px;align-items:center">${themeBtn('pillb r')}<div class="wrapd"><button type="button" class="pillb" data-act="dd" data-d="dlang" aria-label="Language">${I('globe')}${L.toUpperCase()}${I('chev','dn')}</button><div class="dd" id="dlang" hidden style="min-width:170px">${LANGS.map(([k,l])=>`<button type="button" class="di" data-act="lang" data-l="${k}">${l}${L===k?' ✓':''}</button>`).join('')}</div></div></div></div>
+ <section class="auth-mid"><div class="stage" aria-hidden="true"><div class="hcard"><div class="vcw"><div class="vc" id="hvc">${WAVES}<span class="sheen"></span><div class="top"><span class="lg">${LOGOW}Woopay</span>${NFC}</div><div class="chipm"></div><p class="pan">5516 93•• •••• 1206</p><div class="bt"><div>WOOPAY<b>09/29</b></div><span class="net">Mastercard</span></div></div></div></div></div>
+ <form class="pan aform" id="aform" novalidate><div class="hd2"><h2>${mode==='login'?t('welcome'):t('welcomeR')}</h2><p class="mute sm">${t('tagline')}</p></div>
  <div class="seg" role="group" style="width:100%"><button type="button" style="flex:1" data-act="mode" data-m="login" aria-pressed="${mode==='login'}">${t('login')}</button><button type="button" style="flex:1" data-act="mode" data-m="reg" aria-pressed="${mode==='reg'}">${t('register')}</button></div>
  <label class="f">${t('email')}<input class="in" id="a-email" type="email" autocomplete="email" value="${esc(em)}"></label>
  <label class="f">${t('password')}<input class="in" id="a-pwd" type="password" autocomplete="${mode==='login'?'current-password':'new-password'}" value="${mode==='login'?'demo1234':''}"></label>
@@ -363,6 +374,36 @@ function renderAuth(){
  <p class="sm mute" style="text-align:center">${mode==='login'?t('noAcc'):t('haveAcc')} <button type="button" class="linkb" data-act="mode" data-m="${mode==='login'?'reg':'login'}">${mode==='login'?t('register'):t('login')}</button></p>
  <p class="demo">${t('demoNote')}</p></form></section>
  <footer class="trust"><div><b>99.9%</b><span>${t('uptime')}</span></div><div><b>PCI-DSS</b><span>${t('secure')}</span></div><div><b>24/7</b><span>${t('support')}</span></div></footer></div>`;
+ const w=$('#authw'),hv=$('#hvc');
+ w.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=hv.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/innerWidth,dy=(e.clientY-(r.top+r.height/2))/innerHeight;hv.style.setProperty('--ry',(dx*22).toFixed(2)+'deg');hv.style.setProperty('--rx',(-dy*18+4).toFixed(2)+'deg')};
+ w.onpointerleave=()=>{hv.style.removeProperty('--rx');hv.style.removeProperty('--ry')};
+ startOrb();
+}
+let orbRAF=0;
+function stopOrb(){cancelAnimationFrame(orbRAF);orbRAF=0}
+function startOrb(){
+ stopOrb();const c=$('#orb');if(!c)return;const ctx=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const RINGS=[{rx:.40,ry:.13,tl:-.16,sp:.00010},{rx:.31,ry:.21,tl:.38,sp:-.00008},{rx:.48,ry:.18,tl:.07,sp:.00006},{rx:.25,ry:.25,tl:0,sp:.00013},{rx:.36,ry:.09,tl:-.5,sp:-.00011}];
+ const P=[];RINGS.forEach((r,ri)=>{const n=ri===3?40:80;for(let i=0;i<n;i++)P.push({r:ri,a:Math.random()*6.283,j:(Math.random()-.5)*.05,s:Math.random()*1.5+.35,ph:Math.random()*6.283,tw:.5+Math.random()*2.2})});
+ const G=Array.from({length:7},(_,i)=>({r:i%RINGS.length,a:Math.random()*6.283,ph:Math.random()*6.283,sz:7+Math.random()*9,sp:.6+Math.random()*.8}));
+ let W=0,H=0,col='#999',k=0;
+ const xy=(r,a,j,cx,cy,R)=>{const x=Math.cos(a)*R*r.rx*(1+j),y=Math.sin(a)*R*r.ry*(1+j),ct=Math.cos(r.tl),sn=Math.sin(r.tl);return [cx+x*ct-y*sn,cy+x*sn+y*ct]};
+ const star=(x,y,sz,al)=>{ctx.save();ctx.translate(x,y);ctx.globalAlpha=al;const g=ctx.createRadialGradient(0,0,0,0,0,sz);g.addColorStop(0,'rgba(255,248,225,1)');g.addColorStop(.25,'rgba(240,205,130,.55)');g.addColorStop(1,'rgba(240,205,130,0)');ctx.fillStyle=g;ctx.beginPath();for(let i=0;i<4;i++){ctx.rotate(Math.PI/2);ctx.moveTo(0,0);ctx.quadraticCurveTo(sz*.12,sz*.12,sz,0);ctx.quadraticCurveTo(sz*.12,-sz*.12,0,0)}ctx.fill();ctx.beginPath();ctx.arc(0,0,sz*.35,0,6.283);ctx.fill();ctx.restore()};
+ const frame=tm=>{
+  if(!c.isConnected)return stopOrb();
+  if(c.clientWidth!==W||c.clientHeight!==H){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  if(k++%30===0)col=getComputedStyle(c).color;
+  const st=$('.stage'),cr=c.getBoundingClientRect(),sr=st.getBoundingClientRect(),cx=sr.left-cr.left+sr.width/2,cy=sr.top-cr.top+sr.height/2,R=Math.min(Math.max(W,520),1200);
+  ctx.clearRect(0,0,W,H);
+  const gl=ctx.createRadialGradient(cx,cy,0,cx,cy,R*.32);gl.addColorStop(0,isDark()?'rgba(90,110,255,.16)':'rgba(255,236,200,.55)');gl.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gl;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=col;ctx.lineWidth=1;
+  RINGS.forEach((r,i)=>{ctx.globalAlpha=i===3?.10:.18;ctx.beginPath();for(let a=0;a<=6.3;a+=.04){const [x,y]=xy(r,a,0,cx,cy,R);a?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()});
+  ctx.fillStyle=col;
+  for(const p of P){const r=RINGS[p.r],a=p.a+tm*r.sp,[x,y]=xy(r,a,p.j,cx,cy,R);const al=.18+.62*(.5+.5*Math.sin(tm*.0015*p.tw+p.ph));ctx.globalAlpha=al;ctx.beginPath();ctx.arc(x,y,p.s,0,6.283);ctx.fill()}
+  for(const g of G){const r=RINGS[g.r],a=g.a+tm*r.sp*1.4,[x,y]=xy(r,a,0,cx,cy,R);const v=Math.max(0,Math.sin(tm*.001*g.sp+g.ph));star(x,y,g.sz*(.6+.4*v),v**3*.95)}
+  ctx.globalAlpha=1;
+  if(!still)orbRAF=requestAnimationFrame(frame)};
+ orbRAF=requestAnimationFrame(frame);
 }
 function langSeg(dark){return `<div class="seg langs" role="group" aria-label="Language" ${dark?'style="background:rgb(255 255 255/.1);border-color:rgb(255 255 255/.2);display:inline-flex"':''}>${[['en','EN'],['ru','RU'],['zh','中文']].map(([k,l])=>`<button type="button" data-act="lang" data-l="${k}" aria-pressed="${L===k}" ${dark&&L!==k?'style="color:#fff"':''}>${l}</button>`).join('')}</div>`}
 function captcha(ok){
@@ -392,7 +433,7 @@ function renderShell(){
  <div class="hsp"><button class="ic msr" data-act="msearch" aria-label="${t('searchPh')}">${I('search')}</button>${langSeg()}
  <select class="in mlang" style="width:auto;min-height:44px" data-act-change="lang" aria-label="Language">${opts([['en','EN'],['ru','RU'],['zh','中文']],L)}</select>
  <div class="wrapd chan"><button class="btn" data-act="dd" data-d="dch">${I('chat')}<span class="lbl">${t('channel')}</span></button><div class="dd" id="dch" hidden><div class="di" style="cursor:default"><span class="qx" style="color:var(--acc)">${I('send')}</span><div><b>${t('tgCh')}</b><div class="sm mute">@woopay_demo · ${t('chanP')}</div></div></div><button class="di" data-act="chat">${I('chat')}<div><b>${t('liveChat')}</b><div class="sm mute">support@woopay.example</div></div></button></div></div>
- <div class="wrapd"><button class="ic" data-act="dd" data-d="dno" aria-label="${t('notif')}">${I('bell')}${unread?`<span class="dot">${unread}</span>`:''}</button><div class="dd" id="dno" hidden><div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px"><b>${t('notif')}</b><button class="linkb sm" data-act="readall">${t('markAll')}</button></div>${S.rem.slice(0,5).map(remLine).join('')}<a class="btn s ghost" href="#reminders">${t('viewAll')}</a></div></div>
+ ${themeBtn('ic')}<div class="wrapd"><button class="ic" data-act="dd" data-d="dno" aria-label="${t('notif')}">${I('bell')}${unread?`<span class="dot">${unread}</span>`:''}</button><div class="dd" id="dno" hidden><div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px"><b>${t('notif')}</b><button class="linkb sm" data-act="readall">${t('markAll')}</button></div>${S.rem.slice(0,5).map(remLine).join('')}<a class="btn s ghost" href="#reminders">${t('viewAll')}</a></div></div>
  <div class="wrapd"><button class="usr" data-act="dd" data-d="dus"><span class="av">${esc(ini)}</span><span class="lbl" style="text-align:start;line-height:1.2"><b class="sm">${esc(S.prof.name)}</b><br><span class="sm mute">${t('kycBadge')}</span></span></button><div class="dd" id="dus" hidden><div class="di" style="cursor:default"><span class="av">${esc(ini)}</span><div><b>${esc(S.prof.name)}</b><div class="sm mute">${esc(S.user)}</div></div></div><a class="di" href="#user-center">${I('user')}${t('user-center')}</a><a class="di" href="#developer">${I('code')}${t('developer')}</a><button class="di" data-act="logout" style="color:var(--bad)">${I('out')}${t('logout')}</button></div></div></div>`;
 }
 const remLine=x=>`<div class="di" style="cursor:default;align-items:flex-start"><span class="pill ${x.ty}" style="padding:2px 6px;margin-top:3px">${x.r?'':'•'}</span><div><div class="sm" style="${x.r?'':'font-weight:600'}">${esc(t(x.k,x.p))}</div><div class="sm mute">${fd(x.time)}</div></div></div>`;
@@ -491,7 +532,7 @@ V.reminders=()=>{const f=S.f.rf||'all';const l=S.rem.filter(x=>f==='all'||!x.r);
 function render(){
  document.documentElement.lang=L==='zh'?'zh-CN':L;
  if(!S.user){$('#app').hidden=true;$('#auth').hidden=false;renderAuth();return}
- $('#auth').hidden=true;$('#auth').innerHTML='';$('#app').hidden=false;
+ stopOrb();$('#auth').hidden=true;$('#auth').innerHTML='';$('#app').hidden=false;
  const r=route();renderShell();$('#main').innerHTML=V[r]();document.title='Woopay · '+t(r);
  if(ro){ro.disconnect();ro=null}if(r==='overview'){ro=new ResizeObserver(drawTrend);ro.observe($('#trend'))}
 }
@@ -525,10 +566,11 @@ const A={
  mode:el=>{mode=el.dataset.m;renderAuth()},
  forgot:()=>modal(t('resetT'),`<form class="g" data-form="reset"><p class="mute sm">${t('resetH')}</p><label class="f">${t('email')}<input class="in" name="e" type="email" value="${esc($('#a-email')?.value||'')}"></label><button class="btn pri">${t('resetB')}</button></form>`),
  close:closeModal,
+ theme:()=>{const v=isDark()?'light':'dark';document.documentElement.dataset.theme=v;store.set('theme',v);render()},
  col:()=>$('#app').classList.toggle('col'),
  'sb-open':()=>$('#app').classList.add('open'),'sb-close':()=>$('#app').classList.remove('open'),
  tog:el=>{const k=el.dataset.k;if($('#app').classList.contains('col')&&innerWidth>900){$('#app').classList.remove('col');openSub[k]=true}else openSub[k]=!openSub[k];renderShell()},
- dd:(el,e)=>{const d=$('#'+el.dataset.d);const was=d.hidden;$$('.hd .dd').forEach(x=>x.hidden=true);d.hidden=!was;e.stopPropagation()},
+ dd:(el,e)=>{const d=$('#'+el.dataset.d);const was=d.hidden;$$('.dd').forEach(x=>x.hidden=true);d.hidden=!was;e.stopPropagation()},
  msearch:()=>{$('#srch').classList.toggle('show');$('#q').focus()},
  chat:()=>toast(t('chatOpen')),
  logout:()=>{S.user=null;mode='login';location.hash='';render()},
@@ -586,7 +628,7 @@ const F={
 };
 
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&A[a.dataset.act]){if(a.tagName==='BUTTON'||a.tagName==='A')e.preventDefault();A[a.dataset.act](a,e);return}
- if(!e.target.closest('.dd'))$$('.hd .dd').forEach(x=>x.hidden=true);
+ if(!e.target.closest('.dd'))$$('.dd').forEach(x=>x.hidden=true);
  const qi=e.target.closest('[data-q]');if(qi){const [k,v]=qi.dataset.q.split(':');if(k==='c'){S.sel=v;go('card-details')}else{S.f.tq=v;S.f.tc='';S.f.ts='';go('card-tx')}$('#qres').hidden=true}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id==='aform')return authSubmit();F[f.dataset.form]?.(f)});
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset.f){S.f[el.dataset.f]=el.value;S.pg={};relist()}if(el.closest('[data-form=order]'))orderSum();
