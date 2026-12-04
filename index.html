@@ -58,6 +58,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace
 @media(min-width:761px){.scroll{position:relative}.scroll>table:not(.mx) tr>:last-child{position:sticky;inset-inline-end:0;background:var(--pan);box-shadow:-10px 0 12px -12px rgb(0 0 0/.35);z-index:1}.scroll>table:not(.mx) thead tr>:last-child{background:var(--pan2)}}
 tr.rowlink{cursor:pointer}tr.rowlink:hover td{background:var(--pan2)}tr.rowlink:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .vc .pan.f{font-size:6.4cqw;letter-spacing:.03em}
+@media(max-width:1200px){.hero.ucr{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
