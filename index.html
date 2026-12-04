@@ -77,7 +77,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace
 .auth-mid{position:relative;z-index:2;display:grid;justify-items:center;padding:4px 16px 0}
 .stage{position:relative;width:min(300px,76vw);perspective:900px;margin-bottom:-64px;z-index:3}
 .hcard{animation:fl 6s ease-in-out infinite}
-.hcard .vc{transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-4deg));transition:transform .35s ease-out;background:linear-gradient(150deg,#2a2d35 0%,#0c0d11 48%,#030405 100%);box-shadow:0 34px 60px -22px rgb(10 12 20/.6),0 12px 24px -14px rgb(10 12 20/.45),inset 0 1px 0 rgb(255 255 255/.14)}
+.hcard .vc{transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-4deg));transition:transform .35s ease-out}.hcard .vc.gold.fx{box-shadow:0 34px 60px -22px rgb(10 12 20/.6),0 12px 24px -14px rgb(10 12 20/.45),inset 0 0 0 1px rgb(232 199 122/.4),inset 0 1px 0 rgb(255 240 200/.28)}
 .hcard .sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgb(255 255 255/.26) 48%,rgb(255 255 255/.06) 54%,transparent 64%);background-size:260% 100%;animation:sheen 5s ease-in-out infinite;pointer-events:none}
 .hcard .waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%;opacity:.4;pointer-events:none}
 .hcard .nfc{width:7cqw;height:7cqw;opacity:.85}
@@ -229,7 +229,7 @@ main{padding:24px clamp(14px,3vw,32px) 56px;width:100%;max-width:1320px;margin:0
 .vc .emb{font-size:7.6cqw;font-weight:700;letter-spacing:.12em;background:linear-gradient(180deg,#fff7dc,#e8c77a 55%,#b58a35);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgb(0 0 0/.55))}
 .vc.blue .emb{background:linear-gradient(180deg,#ffffff,#dbe6ff 55%,#9fb4ff);-webkit-background-clip:text;background-clip:text}
 .vc.gold.fx .pan{background:linear-gradient(180deg,#fff,#efe2bd);-webkit-background-clip:text;background-clip:text;color:transparent}
-.vc .lbl2{font-size:3cqw;letter-spacing:.06em;opacity:.8}.vc .lbl2 b{font-size:4.6cqw;opacity:1;letter-spacing:0}
+.vc .lbl2{font-size:3cqw;letter-spacing:.06em;opacity:.8;white-space:nowrap}.vc .lbl2 b{font-size:4.6cqw;opacity:1;letter-spacing:0}
 .vc.gold.fx .net,.vc.gold.fx .lg{color:#f6e6bd}
 .binvis{perspective:1000px}.binvis .vc,.topt .vc{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.binrow:hover .binvis .vc,.topt:hover .vc{transform:rotateY(-12deg) rotateX(7deg) translateY(-4px)}
 .di svg{width:18px;height:18px;flex:none;color:var(--mute)}.di{font-size:14px;min-height:40px}
@@ -519,7 +519,7 @@ function renderAuth(){
  const em=$('#a-email')?.value??store.get('email')??'demo@woopay.example';
  $('#auth').innerHTML=`<div class="auth" id="authw"><canvas id="orb" aria-hidden="true"></canvas>
  <div class="auth-bar"><span class="alogo">${LOGO()}<span>WOOPAY</span></span><div style="display:flex;gap:10px;align-items:center">${themeBtn('pillb r')}<div class="wrapd"><button type="button" class="pillb" data-act="dd" data-d="dlang" aria-label="Language">${I('globe')}${L.toUpperCase()}${I('chev','dn')}</button><div class="dd" id="dlang" hidden style="min-width:170px">${LANGS.map(([k,l])=>`<button type="button" class="di" data-act="lang" data-l="${k}">${l}${L===k?' ✓':''}</button>`).join('')}</div></div></div></div>
- <section class="auth-mid"><div class="stage" aria-hidden="true"><div class="hcard"><div class="vcw"><div class="vc" id="hvc">${WAVES}<span class="sheen"></span><div class="top"><span class="lg">${LOGOW()}Woopay</span>${NFC}</div><div class="chipm"></div><p class="pan">5516 93•• •••• 1206</p><div class="bt"><div>WOOPAY<b>09/29</b></div><span class="net">Mastercard</span></div></div></div></div></div>
+ <section class="auth-mid"><div class="stage" aria-hidden="true"><div class="hcard"><div class="vcw"><div class="vc gold fx" id="hvc">${cardFx('prepaid')}<div class="top"><span class="lg">${LOGOW()}Woopay</span><span style="display:flex;align-items:center;gap:2.5cqw">${HOLO}<span class="net" style="font-size:5.4cqw">Mastercard</span></span></div><div style="display:flex;align-items:center;gap:3cqw">${chipSvg()}${NFC}</div><p class="pan emb" style="font-size:7cqw;letter-spacing:.08em">5516 93•• •••• 1206</p><div class="bt" style="border-top:1px solid rgb(232 199 122/.3);padding-top:3cqw"><div class="lbl2">MEMBER<b>WOOPAY</b></div><div class="lbl2" style="text-align:center">VALID THRU<b>09/29</b></div><div class="lbl2" style="text-align:end">TYPE<b>PREPAID</b></div></div></div></div></div></div>
  <form class="pan aform" id="aform" novalidate><div class="hd2"><h2>${mode==='login'?t('welcome'):t('welcomeR')}</h2><p class="mute sm">${t('tagline')}</p></div>
  <div class="seg" role="group" style="width:100%"><button type="button" style="flex:1" data-act="mode" data-m="login" aria-pressed="${mode==='login'}">${t('login')}</button><button type="button" style="flex:1" data-act="mode" data-m="reg" aria-pressed="${mode==='reg'}">${t('register')}</button></div>
  <label class="f">${t('email')}<input class="in" id="a-email" type="email" autocomplete="email" value="${esc(em)}"></label>
