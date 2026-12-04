@@ -67,31 +67,46 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace
 .vc .bt{display:flex;justify-content:space-between;align-items:flex-end;font-size:3.8cqw;gap:3cqw}.vc .bt b{display:block;font-size:4.6cqw;font-weight:600}
 .vc .net{font-size:6cqw;font-weight:700;font-style:italic;letter-spacing:-.02em;white-space:nowrap}
 .vc.frozen{filter:grayscale(.85) brightness(.8)}
-/* auth — light vault: floating black card, orbit rings, twinkling particles */
-.auth{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;position:relative;overflow:hidden;background:radial-gradient(900px 620px at 50% 30%,light-dark(#fffefb,#151b2e),transparent 72%),light-dark(#f3f1ec,#080b14)}
-#orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:light-dark(#9a8f7c,#8ea0ff)}
-.auth-bar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px max(4vw,16px)}
-.alogo{display:grid;justify-items:center;gap:2px;font:700 17px 'Space Grotesk',sans-serif;letter-spacing:.04em;color:var(--ink)}.alogo svg{width:38px;height:38px}
-.pillb{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:99px;background:var(--pan);border:1px solid var(--line);box-shadow:0 2px 12px rgb(0 0 0/.06);cursor:pointer;font-weight:600;font-size:14px;color:var(--ink)}
+/* auth — dark showcase: fanned shimmering cards, orbit particles, glass form */
+.auth{min-height:100vh;position:relative;overflow:hidden;color:#fff;background:radial-gradient(700px 520px at 30% 58%,rgba(255,106,0,.22),transparent 70%),radial-gradient(640px 520px at 86% 18%,rgba(21,52,209,.38),transparent 70%),radial-gradient(500px 400px at 60% 110%,rgba(122,215,255,.12),transparent 70%),#070a14;display:grid;grid-template-rows:auto 1fr}
+#orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#8ea0ff}
+.auth-bar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px max(4vw,16px)}
+.alogo{display:flex;align-items:center;gap:10px;font:700 22px 'Space Grotesk',sans-serif;color:#fff}.alogo svg{width:36px;height:36px;color:#fff}
+.pillb{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);cursor:pointer;font-weight:600;font-size:14px;color:#fff;backdrop-filter:blur(8px)}
 .pillb.r{width:42px;padding:0;justify-content:center}.pillb svg{width:17px;height:17px}.pillb .dn{transform:rotate(90deg);width:14px;height:14px;opacity:.6}
-.auth-mid{position:relative;z-index:2;display:grid;justify-items:center;padding:4px 16px 0}
-.stage{position:relative;width:min(300px,76vw);perspective:900px;margin-bottom:-64px;z-index:3}
-.hcard{animation:fl 6s ease-in-out infinite}
-.hcard .vc{transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-4deg));transition:transform .35s ease-out}.hcard .vc.gold.fx{box-shadow:0 34px 60px -22px rgb(10 12 20/.6),0 12px 24px -14px rgb(10 12 20/.45),inset 0 0 0 1px rgb(232 199 122/.4),inset 0 1px 0 rgb(255 240 200/.28)}
-.hcard .sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgb(255 255 255/.26) 48%,rgb(255 255 255/.06) 54%,transparent 64%);background-size:260% 100%;animation:sheen 5s ease-in-out infinite;pointer-events:none}
-.hcard .waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%;opacity:.4;pointer-events:none}
-.hcard .nfc{width:7cqw;height:7cqw;opacity:.85}
-@keyframes fl{50%{transform:translateY(-12px)}}
-@keyframes sheen{0%{background-position:160% 0}55%,100%{background-position:-70% 0}}
-.aform{width:min(440px,100%);padding:84px 28px 26px;display:grid;gap:16px;border-radius:26px;background:color-mix(in srgb,var(--pan) 90%,transparent);backdrop-filter:blur(10px);box-shadow:0 20px 60px -30px rgb(20 20 30/.35);border:1px solid var(--line)}
-.aform .hd2{text-align:center}.aform .hd2 h2{font-size:26px}.aform .hd2 p{margin-top:6px}
-.aform .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.auth .dd{background:#121a2e;border-color:rgba(255,255,255,.12);color:#fff}.auth .di:hover{background:rgba(255,255,255,.06)}
+.auth-mid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,440px);gap:clamp(24px,5vw,80px);align-items:center;padding:0 max(4vw,16px) 40px;max-width:1440px;width:100%;margin:0 auto;box-sizing:border-box}
+.ahero h1{margin:0;font:700 clamp(36px,4.6vw,60px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.ahero .gl{background:linear-gradient(90deg,#ffb072 0%,#ff6a00 35%,#fff1dd 50%,#ff6a00 65%,#ffb072 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:glint 5s ease-in-out infinite}
+@keyframes glint{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+.ahero p{margin:16px 0 0;max-width:520px;font-size:17px;line-height:1.55;color:#aeb8cc}
+.stage{position:relative;height:420px;margin-top:44px;perspective:1100px;--px:0;--py:0}
+.fc{position:absolute;width:min(380px,58%);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fc>.vcw{animation:fl 6s ease-in-out infinite}.fc:nth-child(2)>.vcw{animation-delay:-2s;animation-duration:7s}.fc:nth-child(3)>.vcw{animation-delay:-4s;animation-duration:6.5s}
+.fc.f1{left:2%;top:120px;z-index:3;transform:rotate(-7deg) translate(calc(var(--px)*-18px),calc(var(--py)*-12px)) rotateY(calc(var(--px)*10deg)) rotateX(calc(var(--py)*-8deg))}
+.fc.f2{left:24%;top:56px;z-index:2;transform:rotate(5deg) translate(calc(var(--px)*-10px),calc(var(--py)*-7px)) rotateY(calc(var(--px)*8deg))}
+.fc.f3{left:46%;top:6px;z-index:1;transform:rotate(16deg) translate(calc(var(--px)*-5px),calc(var(--py)*-4px)) rotateY(calc(var(--px)*6deg))}
+.fc .vc{box-shadow:0 40px 80px -24px rgba(0,0,0,.8)}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.vc.orange.fx{background:radial-gradient(90% 70% at 85% 8%,#ffb072 0%,transparent 55%),radial-gradient(70% 70% at 0% 100%,rgba(122,35,6,.7),transparent 62%),linear-gradient(150deg,#ff7a1a 0%,#c2410c 55%,#6d1f05 100%);box-shadow:0 40px 80px -24px rgba(194,65,12,.7),inset 0 0 0 1px rgba(255,220,180,.5)!important}
+.vc.orange .pat{opacity:.35}.vc.orange .emb{background:linear-gradient(180deg,#fff,#ffe3cc);-webkit-background-clip:text;background-clip:text}
+.aplats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.aplats span{padding:7px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-size:12px;font-weight:600;color:#cfd6e6}
+.aform{width:100%;padding:32px 30px;display:grid;gap:16px;border-radius:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(18px);color:#fff;box-sizing:border-box;position:relative;overflow:hidden}
+.aform::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(130deg,rgba(255,176,114,.6),transparent 30%,transparent 70%,rgba(122,215,255,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.aform .hd2 h2{font-size:28px;color:#fff}.aform .hd2 p{margin-top:6px;color:#aeb8cc}
+.aform label.f{color:#e9edf6}.aform .in{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}.aform .in:focus{border-color:#ff8a3d;box-shadow:0 0 0 3px rgba(255,106,0,.25)}
+.aform .seg{background:rgba(255,255,255,.06);border-color:transparent}.aform .seg button{color:#cfd6e6}.aform .seg button[aria-pressed=true]{background:#fff;color:#0f1d3d}
+.aform .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:#cfd6e6}
 .chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}.chk input{width:18px;height:18px;accent-color:var(--acc)}
-.linkb{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:6px 0;font-size:14px}
-.auth .btn.pri{background:light-dark(#0d1424,#f1f3f9);color:light-dark(#fff,#0d1424)}
-.trust{position:relative;z-index:2;display:flex;justify-content:center;gap:clamp(16px,5vw,56px);flex-wrap:wrap;padding:28px 16px 32px;text-align:center}
-.trust b{display:block;font-family:'Space Grotesk';font-size:22px}.trust span{font-size:13px;color:var(--mute)}
-.demo{font-size:12px;color:var(--mute);text-align:center}
+.linkb{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:6px 0;font-size:14px}.aform .linkb{color:#ffb072}
+.auth .btn.pri{background:linear-gradient(90deg,#ff7a1a,#c2410c);color:#fff;box-shadow:0 12px 30px -10px rgba(255,106,0,.65);position:relative;overflow:hidden}
+.auth .btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:btns 4s ease-in-out infinite}
+@keyframes btns{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.aform .mute,.aform .sm.mute{color:#aeb8cc}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);text-align:center}
+.trust b{display:block;font-family:'Space Grotesk';font-size:18px}.trust span{font-size:12px;color:#aeb8cc}
+.demo{font-size:12px;color:#8f9ab0;text-align:center}
+@media(max-width:960px){.auth-mid{grid-template-columns:minmax(0,1fr)}.stage{height:clamp(240px,62vw,380px);margin-top:56px}.fc{width:min(340px,62%)}.ahero{text-align:center}.ahero p{margin-inline:auto}.aplats{justify-content:center}}
 </style>
 <div id="auth"></div>
 
@@ -346,6 +361,7 @@ rk_low:['Low balance','Низкий баланс','余额不足'],rk_test:['Test
 stock:['Available','Доступно','可用'],appRec:['Application records','История заявок','申请记录'],chgType:['Change card type','Сменить тип','更换卡类型'],issuePre:['Issue a prepaid card','Выпуск предоплаченной карты','发行预付卡'],issueDeb:['Issue a direct debit card','Выпуск дебетовой карты','发行直扣卡'],
 chooseBinBtn:['Choose a BIN','Выбрать BIN','选择卡段'],moreFees:['More fees','Все комиссии','更多费用'],declFee:['Declined transaction fee','Комиссия за отказ','拒付手续费'],refFee:['Refund fee','Комиссия за возврат','退款手续费'],monthFee:['Monthly fee','Ежемесячно','月费'],soldOut:['Sold out','Нет в наличии','已售罄'],
 acctSetM:['Account settings','Настройки аккаунта','账户设置'],
+hero1:['One wallet.','Один кошелёк.','一个钱包，'],hero2:['Unlimited virtual cards.','Безлимит виртуальных карт.','无限虚拟卡。'],signSub:['Sign in to your card console.','Войдите в консоль карт.','登录您的卡片控制台。'],
 tagline:['Virtual cards for global payments','Виртуальные карты для глобальных платежей','全球支付虚拟卡'],
 heroT:['Issue virtual cards in seconds. Fund them with USDT.','Выпускайте виртуальные карты за секунды. Пополняйте в USDT.','秒级发卡，USDT 即充即用'],
 heroP:['Mastercard and Visa cards for ads, SaaS and shopping — with per-card budgets, 3DS codes and an API.','Карты Mastercard и Visa для рекламы, SaaS и покупок — с лимитами на карту, кодами 3DS и API.','适用于广告、SaaS 与购物的 Mastercard / Visa 卡，支持单卡预算、3DS 验证码与 API。'],
@@ -515,12 +531,15 @@ const isDark=()=>{const d=document.documentElement.dataset.theme;return d?d==='d
 const themeBtn=c=>`<button type="button" class="${c}" data-act="theme" aria-label="Theme">${I(isDark()?'sun':'moon')}</button>`;
 const WAVES=`<svg class="waves" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:9},(_,i)=>{const y=40+i*9;return `<path d="M-10 ${y} C 70 ${y-26-i}, 150 ${y+24}, 220 ${y-6} S 300 ${y-20+i}, 340 ${y-4}" fill="none" stroke="#fff" stroke-width=".5"/>`}).join('')}</svg>`;
 const NFC=`<svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 9a4 4 0 0 1 0 6M12 6.5a8 8 0 0 1 0 11M15.5 4a12 12 0 0 1 0 16"/></svg>`;
+const fanCard=(type,num,net,cls)=>`<div class="vcw"><div class="vc fx ${cls}">${cardFx(type)}<div class="top"><span class="lg">${LOGOW()}Woopay</span><span style="display:flex;align-items:center;gap:2.5cqw">${HOLO}<span class="net" style="font-size:5.4cqw">${net}</span></span></div><div style="display:flex;align-items:center;gap:3cqw">${chipSvg()}${NFC}</div><p class="pan emb" style="font-size:7cqw;letter-spacing:.08em">${num}</p><div class="bt" style="border-top:1px solid rgba(255,255,255,.2);padding-top:3cqw"><div class="lbl2">MEMBER<b>WOOPAY</b></div><div class="lbl2" style="text-align:center">VALID THRU<b>09/29</b></div><div class="lbl2" style="text-align:end">TYPE<b>${type==='debit'?'DEBIT':'PREPAID'}</b></div></div></div></div>`;
 function renderAuth(){
  const em=$('#a-email')?.value??store.get('email')??'demo@woopay.example';
  $('#auth').innerHTML=`<div class="auth" id="authw"><canvas id="orb" aria-hidden="true"></canvas>
- <div class="auth-bar"><span class="alogo">${LOGO()}<span>WOOPAY</span></span><div style="display:flex;gap:10px;align-items:center">${themeBtn('pillb r')}<div class="wrapd"><button type="button" class="pillb" data-act="dd" data-d="dlang" aria-label="Language">${I('globe')}${L.toUpperCase()}${I('chev','dn')}</button><div class="dd" id="dlang" hidden style="min-width:170px">${LANGS.map(([k,l])=>`<button type="button" class="di" data-act="lang" data-l="${k}">${l}${L===k?' ✓':''}</button>`).join('')}</div></div></div></div>
- <section class="auth-mid"><div class="stage" aria-hidden="true"><div class="hcard"><div class="vcw"><div class="vc gold fx" id="hvc">${cardFx('prepaid')}<div class="top"><span class="lg">${LOGOW()}Woopay</span><span style="display:flex;align-items:center;gap:2.5cqw">${HOLO}<span class="net" style="font-size:5.4cqw">Mastercard</span></span></div><div style="display:flex;align-items:center;gap:3cqw">${chipSvg()}${NFC}</div><p class="pan emb" style="font-size:7cqw;letter-spacing:.08em">5516 93•• •••• 1206</p><div class="bt" style="border-top:1px solid rgb(232 199 122/.3);padding-top:3cqw"><div class="lbl2">MEMBER<b>WOOPAY</b></div><div class="lbl2" style="text-align:center">VALID THRU<b>09/29</b></div><div class="lbl2" style="text-align:end">TYPE<b>PREPAID</b></div></div></div></div></div></div>
- <form class="pan aform" id="aform" novalidate><div class="hd2"><h2>${mode==='login'?t('welcome'):t('welcomeR')}</h2><p class="mute sm">${t('tagline')}</p></div>
+ <div class="auth-bar"><span class="alogo">${LOGO()}<span>Woopay</span></span><div style="display:flex;gap:10px;align-items:center"><div class="wrapd"><button type="button" class="pillb" data-act="dd" data-d="dlang" aria-label="Language">${I('globe')}${L.toUpperCase()}${I('chev','dn')}</button><div class="dd" id="dlang" hidden style="min-width:170px">${LANGS.map(([k,l])=>`<button type="button" class="di" data-act="lang" data-l="${k}">${l}${L===k?' ✓':''}</button>`).join('')}</div></div></div></div>
+ <section class="auth-mid"><div class="ahero"><h1>${t('hero1')}<br><span class="gl">${t('hero2')}</span></h1><p>${t('heroP')}</p>
+ <div class="stage" id="fan" aria-hidden="true"><div class="fc f3">${fanCard('prepaid','4288 52•• •••• 8031','Visa','orange')}</div><div class="fc f2">${fanCard('debit','5449 37•• •••• 2615','Mastercard','blue')}</div><div class="fc f1">${fanCard('prepaid','5516 93•• •••• 1206','Mastercard','gold')}</div></div>
+ <div class="aplats">${['Facebook Ads','Google Ads','TikTok Ads','ChatGPT','AWS','Amazon','Apple Pay','USDT · TRC20 · ERC20'].map(x=>`<span>${x}</span>`).join('')}</div></div>
+ <form class="aform" id="aform" novalidate><div class="hd2"><h2>${mode==='login'?t('welcome'):t('welcomeR')}</h2><p class="mute sm">${t('signSub')}</p></div>
  <div class="seg" role="group" style="width:100%"><button type="button" style="flex:1" data-act="mode" data-m="login" aria-pressed="${mode==='login'}">${t('login')}</button><button type="button" style="flex:1" data-act="mode" data-m="reg" aria-pressed="${mode==='reg'}">${t('register')}</button></div>
  <label class="f">${t('email')}<input class="in" id="a-email" type="email" autocomplete="email" value="${esc(em)}"></label>
  <label class="f">${t('password')}<input class="in" id="a-pwd" type="password" autocomplete="${mode==='login'?'current-password':'new-password'}" value="${mode==='login'?'demo1234':''}"></label>
@@ -529,11 +548,10 @@ function renderAuth(){
  <p class="sm" id="a-err" style="color:var(--bad);min-height:0" aria-live="polite"></p>
  <button class="btn pri" style="width:100%">${mode==='login'?t('login'):t('register')}</button>
  <p class="sm mute" style="text-align:center">${mode==='login'?t('noAcc'):t('haveAcc')} <button type="button" class="linkb" data-act="mode" data-m="${mode==='login'?'reg':'login'}">${mode==='login'?t('register'):t('login')}</button></p>
- <p class="demo">${t('demoNote')}</p></form></section>
- <footer class="trust"><div><b>99.9%</b><span>${t('uptime')}</span></div><div><b>PCI-DSS</b><span>${t('secure')}</span></div><div><b>24/7</b><span>${t('support')}</span></div></footer></div>`;
- const w=$('#authw'),hv=$('#hvc');
- w.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=hv.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/innerWidth,dy=(e.clientY-(r.top+r.height/2))/innerHeight;hv.style.setProperty('--ry',(dx*22).toFixed(2)+'deg');hv.style.setProperty('--rx',(-dy*18+4).toFixed(2)+'deg')};
- w.onpointerleave=()=>{hv.style.removeProperty('--rx');hv.style.removeProperty('--ry')};
+ <div class="trust"><div><b>99.9%</b><span>${t('uptime')}</span></div><div><b>PCI-DSS</b><span>${t('secure')}</span></div><div><b>24/7</b><span>${t('support')}</span></div></div><p class="demo">${t('demoNote')}</p></form></section></div>`;
+ const w=$('#authw'),fan=$('#fan');
+ w.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=fan.getBoundingClientRect();fan.style.setProperty('--px',((e.clientX-(r.left+r.width/2))/innerWidth*2).toFixed(3));fan.style.setProperty('--py',((e.clientY-(r.top+r.height/2))/innerHeight*2).toFixed(3))};
+ w.onpointerleave=()=>{fan.style.setProperty('--px',0);fan.style.setProperty('--py',0)};
  startOrb();
 }
 let orbRAF=0;
@@ -552,7 +570,7 @@ function startOrb(){
   if(k++%30===0)col=getComputedStyle(c).color;
   const st=$('.stage'),cr=c.getBoundingClientRect(),sr=st.getBoundingClientRect(),cx=sr.left-cr.left+sr.width/2,cy=sr.top-cr.top+sr.height/2,R=Math.min(Math.max(W,520),1200);
   ctx.clearRect(0,0,W,H);
-  const gl=ctx.createRadialGradient(cx,cy,0,cx,cy,R*.32);gl.addColorStop(0,isDark()?'rgba(90,110,255,.16)':'rgba(255,236,200,.55)');gl.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gl;ctx.fillRect(0,0,W,H);
+  const gl=ctx.createRadialGradient(cx,cy,0,cx,cy,R*.32);gl.addColorStop(0,'rgba(255,120,40,.12)');gl.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gl;ctx.fillRect(0,0,W,H);
   ctx.strokeStyle=col;ctx.lineWidth=1;
   RINGS.forEach((r,i)=>{ctx.globalAlpha=i===3?.10:.18;ctx.beginPath();for(let a=0;a<=6.3;a+=.04){const [x,y]=xy(r,a,0,cx,cy,R);a?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()});
   ctx.fillStyle=col;
