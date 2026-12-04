@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Woopay Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230f1d3d'/%3E%3Cpolygon%20points='36,4%2015,35%2029,35%2024,60%2049,27%2035,27%2044,4'%20fill='%23ff6a00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact fintech console — money first, actions obvious.
+   IDEA: a card issuer's back office that behaves like a physical card wallet.
+   PICTURE: real-looking cards (black prepaid, cobalt debit) carry every screen.
+   COLOUR and TYPE: white/cool grey ground, navy #0f1d3d, brand orange #ff6a00 (#c2410c for text); Space Grotesk figures + Inter.
+   LAYOUT: collapsible sidebar, sticky header, dense panels that stack below 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0a0e18);--pan:light-dark(#fff,#111827);--pan2:light-dark(#f6f8fb,#162034);--ink:light-dark(#0f1d3d,#e9edf6);--mute:light-dark(#5a6377,#97a3bb);--line:light-dark(#e3e7ef,#243049);--acc:light-dark(#c2410c,#ff8a3d);--accs:light-dark(#fff1e6,#3a1e0c);--ok:light-dark(#0c8443,#43d083);--oks:light-dark(#e4f6ec,#123222);--bad:light-dark(#c92a31,#ff7277);--bads:light-dark(#fdeaea,#3a1619);--warn:light-dark(#9a5f05,#f2b84f);--warns:light-dark(#fdf2dc,#3a2a0c);--r:16px;--sh:0 1px 2px rgb(16 24 40/.05),0 8px 28px -12px rgb(16 24 40/.16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(24px,3vw,32px)}h2{font-size:19px}h3{font-size:16px}
+.num{font-family:'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mute{color:var(--mute)}.sm{font-size:13px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{text-decoration:none;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--pan);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--acc)}.btn.pri{background:var(--acc);color:#fff;border-color:transparent}.btn.pri:hover{filter:brightness(1.08)}
+.btn.blk{background:light-dark(#0d1424,#e9edf6);color:light-dark(#fff,#0d1424);border-color:transparent}
+.btn.s{min-height:36px;padding:0 12px;font-size:13px;border-radius:10px}.btn.ghost{background:transparent;border-color:transparent}.btn.ghost:hover{background:var(--pan2)}
+.btn.danger{color:var(--bad)}.btn[disabled]{opacity:.5;pointer-events:none}.btn svg{width:18px;height:18px;flex:none}
+.in{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--pan);padding:0 14px;font-size:16px}textarea.in{padding:10px 14px;min-height:90px}
+.in:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--accs)}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:600}label.f>span.mute{font-weight:400}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--pan2);color:var(--mute)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.ok{background:var(--oks);color:var(--ok)}.pill.bad{background:var(--bads);color:var(--bad)}.pill.warn{background:var(--warns);color:var(--warn)}.pill.acc{background:var(--accs);color:var(--acc)}
+.chip{display:inline-flex;padding:3px 10px;border-radius:8px;font-size:12px;background:var(--pan2);border:1px solid var(--line);white-space:nowrap}
+.seg{display:inline-flex;background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;min-height:36px;padding:0 12px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--pan);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+table{width:100%;border-collapse:collapse}th{font-size:12px;color:var(--mute);font-weight:600;text-align:start;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--pan2)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}td.r,th.r{text-align:end}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+[hidden]{display:none!important}
+.app{display:grid;grid-template-columns:var(--sbw,252px) minmax(0,1fr);min-height:100vh}.app.col{--sbw:78px}
+.sb{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--pan);border-right:1px solid var(--line);padding:14px 12px;display:flex;flex-direction:column;gap:4px}
+.brand svg,.alogo svg{color:var(--ink)}.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;font:700 21px 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:var(--ink);text-decoration:none}.brand svg{width:34px;height:34px;flex:none}
+.nv{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:0;background:none;color:var(--mute);font-weight:600;font-size:14px;cursor:pointer;text-align:start;text-decoration:none}
+.nv:hover{background:var(--pan2);color:var(--ink)}.nv.on{background:var(--accs);color:var(--acc)}.nv svg{width:20px;height:20px;flex:none}.nv .car{margin-inline-start:auto;transition:transform .2s;width:16px;height:16px}.nv[aria-expanded=true] .car{transform:rotate(90deg)}
+.sub{display:grid;gap:2px;padding:2px 0 6px 44px}.sub[hidden]{display:none}.sub a{display:flex;align-items:center;min-height:38px;padding:0 10px;border-radius:9px;color:var(--mute);text-decoration:none;font-size:14px}.sub a:hover{color:var(--ink);background:var(--pan2)}.sub a.on{color:var(--acc);font-weight:600}
+.sbf{margin-top:auto;padding-top:12px;display:grid;gap:8px}
+.sbcta{background:linear-gradient(150deg,#1c2f5e,#0f1d3d);color:#fff;border-radius:14px;padding:14px;display:grid;gap:10px}.sbcta .btn{background:#fff;color:#0d1424;border:0}
+.app.col .lbl,.app.col .car,.app.col .sub,.app.col .sbcta{display:none}.app.col .nv{justify-content:center;padding:0}.app.col .brand{justify-content:center;padding-inline:0}
+.hd{position:sticky;top:0;z-index:20;min-height:64px;display:flex;align-items:center;gap:10px;padding:10px clamp(12px,2.5vw,28px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.ic{width:44px;height:44px;flex:none;display:inline-grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--pan);cursor:pointer;position:relative;color:var(--ink)}.ic svg{width:20px;height:20px}.ic:hover{border-color:var(--acc)}
+.dot{position:absolute;top:7px;right:7px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--bad);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+.srch{flex:1;max-width:460px;position:relative}.srch .in{padding-inline-start:42px;background:var(--pan)}.srch>svg{position:absolute;left:14px;top:12px;width:20px;height:20px;color:var(--mute);pointer-events:none}
+.dd{position:absolute;top:calc(100% + 8px);right:0;min-width:300px;max-width:min(380px,92vw);background:var(--pan);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px -20px rgb(0 0 0/.35);padding:8px;z-index:30;display:grid;gap:2px}.dd[hidden]{display:none}
+.srch .dd{left:0;right:0;max-width:none}
+.di{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;cursor:pointer;border:0;background:none;text-align:start;width:100%;text-decoration:none;color:inherit}.di:hover{background:var(--pan2)}
+.wrapd{position:relative}
+.usr{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--pan);border-radius:12px;padding:4px 10px 4px 4px;cursor:pointer;min-height:44px}
+.av{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff7a1a,#c2410c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.hsp{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+main{padding:24px clamp(14px,3vw,32px) 56px;width:100%;max-width:1320px;margin:0 auto}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}.ph p{margin-top:6px}
+.scrim{display:none}
+@media(max-width:1100px){.usr .lbl{display:none}.chan .lbl{display:none}}
+@media(max-width:900px){.app,.app.col{grid-template-columns:minmax(0,1fr);--sbw:0}.sb{position:fixed;left:0;top:0;z-index:50;width:280px;transform:translateX(-102%);transition:transform .25s;box-shadow:0 0 60px rgb(0 0 0/.3)}.app.open .sb{transform:none}.app.open .scrim{display:block;position:fixed;inset:0;background:rgb(5 8 20/.45);z-index:45}.app.col .lbl,.app.col .car,.app.col .sbcta{display:revert}.app.col .sub{display:grid}.app.col .nv{justify-content:flex-start;padding:0 12px}.colb{display:none!important}}
+@media(min-width:901px){.mob{display:none!important}}
+@media(max-width:640px){.srch{display:none}.srch.show{display:block;position:absolute;left:12px;right:12px;top:10px;max-width:none}.langs{display:none}.chan{display:none}}
+@media(min-width:641px){.mlang,.msr{display:none!important}}
+
+
+.modal{position:fixed;inset:0;z-index:80;background:rgb(5 8 20/.5);display:grid;place-items:center;padding:16px;overflow-y:auto}.modal[hidden]{display:none}
+.mbox{width:min(520px,100%);background:var(--pan);border-radius:20px;box-shadow:0 30px 80px -20px rgb(0 0 0/.5);border:1px solid var(--line);animation:pop .18s ease-out}.mbox.wide{width:min(760px,100%)}
+@keyframes pop{from{transform:translateY(8px);opacity:0}}
+.mhd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px 0}.mbd{padding:16px 20px 22px;display:grid;gap:14px}
+.toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:90;display:grid;gap:8px;width:min(420px,calc(100% - 32px))}
+.toast{background:light-dark(#0d1424,#e9edf6);color:light-dark(#fff,#0d1424);padding:12px 16px;border-radius:12px;font-weight:500;box-shadow:0 12px 30px -10px rgb(0 0 0/.4);display:flex;gap:10px;align-items:center;animation:pop .2s}.toast svg{width:20px;height:20px;flex:none}.toast.bad{background:var(--bad);color:#fff}
+.cap{position:relative;height:160px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 20% 30%,#5d7bff 0 14%,transparent 15%),radial-gradient(circle at 75% 70%,#ffcf5a 0 10%,transparent 11%),radial-gradient(circle at 60% 20%,#3ad1a0 0 8%,transparent 9%),linear-gradient(135deg,#1534d1,#0b1440 60%,#2b1a6b)}
+.cap .hole{position:absolute;width:48px;height:48px;border-radius:10px;background:rgb(0 0 0/.45);box-shadow:inset 0 0 0 2px rgb(255 255 255/.7)}
+.cap .piece{position:absolute;width:48px;height:48px;border-radius:10px;box-shadow:0 0 0 2px #fff,0 6px 16px rgb(0 0 0/.5);background:inherit}
+.cap.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.track{position:relative;height:48px;border-radius:12px;background:var(--pan2);border:1px solid var(--line);overflow:hidden}.track .fill{position:absolute;inset:0 auto 0 0;background:var(--accs)}
+.track .knob{position:absolute;top:-1px;left:0;width:48px;height:48px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:grab;display:grid;place-items:center;touch-action:none;z-index:2}.track .tl{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--mute);pointer-events:none}
+
+.sw{position:relative;width:46px;height:26px;flex:none}.sw input{opacity:0;position:absolute;inset:0;cursor:pointer;margin:0;z-index:1}.sw i{position:absolute;inset:0;border-radius:20px;background:var(--line);transition:.2s}.sw i::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgb(0 0 0/.3)}.sw input:checked+i{background:var(--acc)}.sw input:checked+i::after{left:23px}.sw input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+/* ADMIN — same Woopay tokens; denser back-office layout */
+.sec{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:14px 12px 4px}
+.app.col .sec{display:none}
+.nv .badge{margin-inline-start:auto}
+.badge{min-width:22px;height:20px;padding:0 7px;border-radius:10px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center;flex:none}
+.badge.g{background:var(--pan2);color:var(--mute)}
+.app.col .nv .badge{position:absolute;top:4px;right:6px;min-width:16px;height:16px;font-size:9px;padding:0 4px}.app.col .nv{position:relative}
+.envp{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;background:var(--warns);color:var(--warn);white-space:nowrap}
+.adm-role{font-size:12px;color:var(--mute);display:block;line-height:1.1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-bottom:16px}
+.kpi{padding:16px 18px;display:grid;gap:4px;position:relative;overflow:hidden}
+.kpi .lb{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px;font-weight:600}
+.kpi .lb i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--accs);color:var(--acc)}.kpi .lb svg{width:18px;height:18px}
+.kpi .v{font:700 26px/1.2 'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums;margin-top:6px}
+.kpi .d{font-size:12px;color:var(--mute)}.up{color:var(--ok)!important}.dn{color:var(--bad)!important}
+.kpi.hero{background:linear-gradient(140deg,#1c2f5e,#0f1d3d 60%,#0a1430);color:#fff;border-color:transparent}
+.kpi.hero .lb,.kpi.hero .d{color:#b9c3dc}.kpi.hero .lb i{background:rgb(255 255 255/.12);color:#ffb072}
+.kpi.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(closest-side,rgb(255 106 0/.35),transparent)}
+.g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.g2e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+@media(max-width:1050px){.g2,.g2e{grid-template-columns:minmax(0,1fr)}}
+.ph2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px 0;flex-wrap:wrap}
+.pb{padding:14px 18px 18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.bar .in{width:auto;flex:1 1 170px;max-width:280px;min-height:40px;font-size:14px}
+.bar select.in{flex:0 1 170px}
+.bar .sp{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding:0 18px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:14px 12px 12px;font-weight:600;font-size:14px;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc)}
+.uc{display:flex;align-items:center;gap:10px;min-width:0}.uc b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.uc small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uc .av{width:32px;height:32px;border-radius:50%;font-size:12px}
+.lnk{background:none;border:0;padding:0;color:var(--acc);font-weight:600;cursor:pointer;text-align:start}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+td .acts .btn{min-height:32px;padding:0 10px;font-size:12px;border-radius:9px}
+.pgr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}.pgb{display:flex;align-items:center;gap:8px}
+.flip{transform:scaleX(-1)}
+.q{display:grid;gap:10px}
+.qi{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;background:var(--pan)}
+.qi:hover{border-color:var(--acc)}.qi i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--pan2);color:var(--acc);flex:none}.qi svg{width:18px;height:18px}
+.qi .n{margin-inline-start:auto;font:700 20px 'Space Grotesk',sans-serif}
+.feed{display:grid;gap:0}.feed>div{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}.feed>div:last-child{border:0}
+.feed .tm{color:var(--mute);font-size:12px;white-space:nowrap;margin-inline-start:auto}
+.hb{display:grid;gap:12px}.hb>div{display:grid;gap:6px}.hb .row{display:flex;justify-content:space-between;font-size:13px}
+.meter{height:8px;border-radius:6px;background:var(--pan2);overflow:hidden}.meter i{display:block;height:100%;border-radius:6px;background:var(--acc)}
+.meter.b i{background:#1534d1}
+.chart{width:100%;height:auto;display:block}.chart text{font:11px Inter,sans-serif;fill:var(--mute)}
+.lg2{display:flex;gap:14px;font-size:12px;color:var(--mute);flex-wrap:wrap}.lg2 span{display:inline-flex;align-items:center;gap:6px}.lg2 i{width:10px;height:10px;border-radius:3px}
+.kycg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;padding:18px}
+.kc{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px;background:var(--pan)}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.doc{aspect-ratio:1.4;border-radius:10px;border:1px solid var(--line);background:linear-gradient(135deg,var(--pan2),var(--pan));position:relative;overflow:hidden;cursor:zoom-in;padding:0}
+.doc::before{content:"";position:absolute;left:10%;top:18%;width:28%;height:44%;border-radius:6px;background:linear-gradient(160deg,#c8d1e6,#8e9bb8)}
+.doc::after{content:"";position:absolute;left:44%;right:10%;top:22%;height:36%;background:repeating-linear-gradient(transparent 0 5px,var(--line) 5px 8px)}
+.doc.selfie::before{left:30%;width:40%;height:60%;top:14%;border-radius:50% 50% 40% 40%}.doc.selfie::after{display:none}
+.doc.bill::before{display:none}.doc.bill::after{left:12%;top:14%;height:70%}
+.doc span{position:absolute;left:6px;bottom:4px;font-size:10px;font-weight:700;color:var(--mute)}
+.docbig{aspect-ratio:1.5;border-radius:14px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px}.kv dt{color:var(--mute)}.kv dd{margin:0;text-align:end;overflow-wrap:anywhere}
+.risk{display:flex;align-items:center;gap:10px;font-size:13px}.risk .meter{flex:1}
+.binsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.binc{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--pan)}
+.binh{padding:16px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(140deg,#272c38,#0b0d12)}
+.binh.blue{background:linear-gradient(140deg,#3d5cff,#1534d1 45%,#0a1a7a)}
+.binh::after{content:"";position:absolute;right:-30px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,rgb(255 255 255/.18),transparent)}
+.binh .bn{font:700 24px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em}
+.binh .tp{display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.9}
+.binh .net{font-weight:700;font-style:italic}
+.binb{padding:14px 16px;display:grid;gap:10px}
+.mini{width:260px;max-width:100%;aspect-ratio:1.586;border-radius:16px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(140deg,#272c38,#0b0d12);position:relative;overflow:hidden;box-shadow:0 18px 40px -18px rgb(0 0 0/.6)}
+.mini.blue{background:linear-gradient(140deg,#3d5cff,#1534d1 45%,#0a1a7a)}.mini.frozen,.mini.cancelled{filter:grayscale(.9) brightness(.85)}
+.mini .lg{display:flex;align-items:center;gap:6px;font-weight:700}.mini .lg svg{width:22px;height:22px}
+.mini .pn{font:700 17px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.05em}
+.mini .bt{display:flex;justify-content:space-between;font-size:12px}.mini .bt b{font-style:italic}
+.supg{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);min-height:560px}
+.tl{border-inline-end:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.tl .lst{overflow-y:auto;max-height:640px}
+.ti{display:grid;gap:4px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-top:0;text-align:start;width:100%}
+.ti:hover{background:var(--pan2)}.ti.on{background:var(--accs)}
+.ti .r1{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}.ti b{font-size:14px}
+.conv{display:flex;flex-direction:column;min-height:0}
+.msgs{flex:1;padding:18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;max-height:480px}
+.msg{max-width:78%;padding:10px 14px;border-radius:14px;background:var(--pan2);font-size:14px}.msg small{display:block;color:var(--mute);font-size:11px;margin-top:4px}
+.msg.me{align-self:flex-end;background:var(--acc);color:#fff;border-end-end-radius:4px}.msg.me small{color:rgb(255 255 255/.8)}
+.msg.note{align-self:center;background:var(--warns);color:var(--warn);font-size:12px;max-width:90%}
+.cann{display:flex;gap:6px;flex-wrap:wrap}.cann button{border:1px solid var(--line);background:var(--pan);border-radius:99px;padding:5px 12px;font-size:12px;cursor:pointer}.cann button:hover{border-color:var(--acc)}
+.reply{border-top:1px solid var(--line);padding:14px 18px;display:grid;gap:10px}
+@media(max-width:900px){.supg{grid-template-columns:minmax(0,1fr)}.tl{border-inline-end:0;border-bottom:1px solid var(--line)}.tl .lst{max-height:300px}}
+.prev{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--pan2);display:grid;gap:8px}
+.prev .nt{display:flex;gap:12px;background:var(--pan);border-radius:12px;padding:12px;box-shadow:var(--sh)}.prev .nt i{width:36px;height:36px;border-radius:10px;background:var(--accs);color:var(--acc);display:grid;place-items:center;flex:none}.prev .nt svg{width:18px;height:18px}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:start}
+.mx input{width:18px;height:18px;accent-color:var(--acc)}
+.setg{display:grid;gap:0}.setr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.setr:last-child{border:0}.setr p{font-size:13px;color:var(--mute);margin-top:2px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.ck{width:18px;height:18px;accent-color:var(--acc);vertical-align:middle}
+.sel{position:sticky;bottom:16px;z-index:10;display:flex;align-items:center;gap:12px;justify-content:space-between;background:light-dark(#0d1424,#e9edf6);color:light-dark(#fff,#0d1424);padding:10px 12px 10px 18px;border-radius:14px;margin:12px 18px;box-shadow:0 12px 30px -10px rgb(0 0 0/.4);flex-wrap:wrap}
+.hash{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.mode-tag{font-size:11px;padding:2px 8px;border-radius:6px;background:var(--pan2);border:1px solid var(--line);font-weight:600;white-space:nowrap}
+/* admin sign-in */
+.aauth{min-height:100vh;display:grid;place-items:center;padding:24px 16px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(600px 460px at 20% 20%,rgba(21,52,209,.4),transparent 70%),radial-gradient(600px 480px at 85% 85%,rgba(255,106,0,.25),transparent 70%),#070b16}
+.aauth::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgb(255 255 255/.04) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.04) 1px,transparent 1px);background-size:44px 44px;mask:radial-gradient(circle at 50% 45%,#000,transparent 70%)}
+.abox{position:relative;width:min(440px,100%);display:grid;gap:16px;padding:30px 28px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.abox .brand{color:#fff;padding:0}.abox .brand svg{color:#fff}
+.abox .in{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}.abox .in:focus{border-color:#ff8a3d;box-shadow:0 0 0 3px rgba(255,106,0,.25)}
+.abox label.f{color:#e9edf6}.abox .mute{color:#aeb8cc}
+.abox .btn.pri{background:linear-gradient(90deg,#ff7a1a,#c2410c);min-height:48px}
+.otp{letter-spacing:.5em;font-family:'JetBrains Mono',monospace;text-align:center}
+.shield{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgb(255 106 0/.15);color:#ffb072;width:max-content}.shield svg{width:14px;height:14px}
+td.sm,td.nw{white-space:nowrap}td .acts{flex-wrap:nowrap}
+.doc span{background:var(--pan);padding:1px 5px;border-radius:4px}.doc.bill::after{height:50%}
+.bk{fill:light-dark(#0f1d3d,#7d8fd6)}i.bk{background:light-dark(#0f1d3d,#7d8fd6)!important}
+.kpis.k6{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:1380px){.kpis.k6{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.kpis.k6,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:14px}.kpi .v{font-size:20px}.kpi .lb i{display:none}}
+.k6 .kpi .v{font-size:22px}
+@media(max-width:640px){.envp{display:none}.hsp{gap:6px}.hsp select.in{padding:0 8px;font-size:14px}}
+.binh svg{width:20px;height:20px;flex:none}
+.tabs button{flex:none}
+</style>
+</head>
+<body>
+<div id="auth"></div>
+<div class="app" id="app" hidden>
+  <aside class="sb" id="sb"></aside>
+  <div class="scrim" data-act="sb-close"></div>
+  <div>
+    <header class="hd" id="hd"></header>
+    <main id="main"></main>
+  </div>
+</div>
+<div class="modal" id="modal" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+{
+const K={
+adminConsole:['Admin console','Панель администратора','管理后台'],
+signInAdmin:['Sign in to the admin console','Вход в панель администратора','登录管理后台'],
+signInSub:['Staff only. Every action is recorded in the audit log.','Только для сотрудников. Все действия записываются в журнал аудита.','仅限员工。所有操作都会记录在审计日志中。'],
+email:['Email','Эл. почта','邮箱'],password:['Password','Пароль','密码'],otp:['2FA code','Код 2FA','双重验证码'],
+signIn:['Sign in','Войти','登录'],signOut:['Sign out','Выйти','退出登录'],
+demoNote:['Demo build · sample data only · nothing leaves your browser','Демо-версия · тестовые данные · ничего не покидает браузер','演示版本 · 仅示例数据 · 数据不会离开浏览器'],
+badLogin:['Fill in email, password and a 6-digit code','Заполните почту, пароль и 6-значный код','请填写邮箱、密码和6位验证码'],
+userApp:['Open user app','Открыть клиентское приложение','打开用户端'],
+demo:['DEMO','ДЕМО','演示'],
+s_over:['Overview','Обзор','概览'],s_cust:['Customers','Клиенты','客户'],s_cards:['Cards','Карты','卡片'],s_funds:['Funds','Средства','资金'],s_risk:['Risk','Риски','风控'],s_sup:['Support','Поддержка','支持'],s_sys:['System','Система','系统'],
+dash:['Dashboard','Дашборд','仪表盘'],users:['Users','Пользователи','用户管理'],kyc:['KYC / KYB review','Проверка KYC / KYB','KYC / KYB 审核'],cards:['All cards','Все карты','全部卡片'],bins:['BINs & fees','BIN и комиссии','BIN 与费率'],
+deposits:['Deposits','Пополнения','充值审核'],withdrawals:['Withdrawals','Выводы','提现审核'],risk:['Transactions & risk','Транзакции и риски','交易与风控'],
+support:['Tickets','Обращения','工单'],broadcast:['Announcements','Объявления','公告推送'],staff:['Staff & roles','Сотрудники и роли','员工与权限'],audit:['Audit log','Журнал аудита','审计日志'],settings:['Platform settings','Настройки платформы','平台设置'],
+dashSub:['Live picture of the platform — money, cards and queues waiting for you.','Состояние платформы — деньги, карты и очереди задач.','平台实时概况——资金、卡片和待处理队列。'],
+usersSub:['Search, verify, freeze and adjust customer accounts.','Поиск, проверка, заморозка и корректировка аккаунтов.','搜索、审核、冻结及调整客户账户。'],
+kycSub:['Review identity and business documents before customers can issue cards.','Проверьте документы до выпуска карт.','客户开卡前审核身份及企业资料。'],
+cardsSub:['Every card issued on the platform, across all customers.','Все карты, выпущенные на платформе.','平台上所有客户的全部卡片。'],
+binsSub:['Card programs customers can order, and the fees you charge.','Карточные программы и комиссии.','客户可申请的卡段及收费标准。'],
+depSub:['Confirm incoming crypto and bank transfers before crediting wallets.','Подтвердите входящие переводы перед зачислением.','确认加密货币及银行入金后再入账。'],
+wdSub:['Check and pay out withdrawal requests.','Проверка и выплата заявок на вывод.','审核并处理提现申请。'],
+riskSub:['Alerts raised by risk rules, chargebacks and the rules themselves.','Сигналы правил, чарджбэки и сами правила.','风控规则告警、拒付及规则配置。'],
+supSub:['Customer conversations — reply, assign and close.','Переписка с клиентами — ответ, назначение, закрытие.','客户会话——回复、分配与关闭。'],
+bcSub:['Send in-app and email announcements to customers.','Отправка объявлений в приложении и по почте.','向客户发送站内及邮件公告。'],
+staffSub:['Who can sign in to this console and what each role may do.','Кто имеет доступ и что разрешено каждой роли.','谁可以登录后台，以及各角色权限。'],
+auditSub:['Every admin action, newest first.','Все действия администраторов, новые сверху.','所有管理员操作，按时间倒序。'],
+setSub:['Switches and limits that apply to every customer.','Переключатели и лимиты для всех клиентов.','适用于所有客户的开关与限额。'],
+k_users:['Total users','Всего пользователей','用户总数'],k_cards:['Active cards','Активные карты','活跃卡片'],k_dep:['Deposits today','Пополнения сегодня','今日充值'],k_rev:['Fee revenue · 30 days','Доход от комиссий · 30 дн.','手续费收入 · 30天'],k_float:['Customer balances','Балансы клиентов','客户余额总额'],k_wd:['Pending withdrawals','Ожидающие выводы','待处理提现'],
+vsLast:['vs last week','к прошлой неделе','较上周'],newToday:['{n} new today','{n} новых сегодня','今日新增 {n}'],
+revChart:['Fee revenue','Доход от комиссий','手续费收入'],last30:['Last 30 days','Последние 30 дней','近30天'],last14:['Last 14 days','Последние 14 дней','近14天'],
+issChart:['Cards issued','Выпущено карт','发卡数量'],
+queues:['Waiting for you','Ожидают действия','待处理事项'],q_kyc:['KYC applications','Заявки KYC','KYC 申请'],q_dep:['Deposits to confirm','Пополнения к подтверждению','待确认充值'],q_wd:['Withdrawals to pay','Выводы к выплате','待处理提现'],q_risk:['Open risk alerts','Открытые сигналы риска','未处理风控告警'],q_tk:['Open tickets','Открытые обращения','未处理工单'],
+topBins:['Top BINs by cards','Топ BIN по картам','发卡最多的 BIN'],depMix:['Deposit mix · 30 days','Структура пополнений · 30 дн.','充值渠道 · 30天'],recent:['Recent admin activity','Последние действия','最近操作'],viewAll:['View all','Все','查看全部'],
+search:['Search','Поиск','搜索'],searchPh:['Search users, emails, cards…','Поиск пользователей, почты, карт…','搜索用户、邮箱、卡号…'],noRes:['No matches','Нет совпадений','无匹配结果'],
+all:['All','Все','全部'],status:['Status','Статус','状态'],active:['Active','Активен','正常'],frozen:['Frozen','Заморожен','已冻结'],cancelled:['Cancelled','Отменена','已注销'],
+verified:['Verified','Проверен','已认证'],pending:['Pending','Ожидает','待审核'],rejected:['Rejected','Отклонён','已拒绝'],none:['Not started','Не начат','未提交'],approved:['Approved','Одобрен','已通过'],completed:['Completed','Завершено','已完成'],
+user:['User','Пользователь','用户'],country:['Country','Страна','国家'],balance:['Balance','Баланс','余额'],joined:['Joined','Регистрация','注册时间'],lastLogin:['Last sign-in','Последний вход','最后登录'],tier:['Tier','Уровень','等级'],type:['Type','Тип','类型'],
+personal:['Personal','Личный','个人'],business:['Business','Бизнес','企业'],
+view:['View','Открыть','查看'],freeze:['Freeze','Заморозить','冻结'],unfreeze:['Unfreeze','Разморозить','解冻'],approve:['Approve','Одобрить','通过'],reject:['Reject','Отклонить','拒绝'],
+cancel:['Cancel','Отмена','取消'],confirm:['Confirm','Подтвердить','确认'],save:['Save changes','Сохранить','保存更改'],close:['Close','Закрыть','关闭'],export:['Export CSV','Экспорт CSV','导出 CSV'],
+showing:['{a}–{b} of {n}','{a}–{b} из {n}','第 {a}–{b} 条，共 {n} 条'],noData:['Nothing here yet','Пока пусто','暂无数据'],
+profile:['Profile','Профиль','资料'],wallet:['Wallet','Кошелёк','钱包'],activity:['Activity','Активность','动态'],
+adjust:['Adjust balance','Корректировка баланса','调整余额'],limits:['Limits','Лимиты','限额'],impersonate:['Sign in as user','Войти как пользователь','以该用户登录'],reset2fa:['Reset 2FA','Сбросить 2FA','重置双重验证'],
+credit:['Credit','Начислить','增加'],debit2:['Debit','Списать','扣减'],amount:['Amount','Сумма','金额'],reason:['Reason','Причина','原因'],reasonPh:['Shown in the audit log','Будет в журнале аудита','将记录在审计日志中'],
+needReason:['Add a reason first','Укажите причину','请先填写原因'],needAmt:['Enter an amount above 0','Введите сумму больше 0','请输入大于0的金额'],
+lim_day:['Daily card spend','Дневные траты по картам','每日卡消费'],lim_dep:['Monthly deposits','Пополнения в месяц','每月充值'],lim_cards:['Max cards','Макс. карт','最多开卡数'],
+done:['Done','Готово','已完成'],saved:['Saved','Сохранено','已保存'],
+frozenT:['Account frozen','Аккаунт заморожен','账户已冻结'],unfrozenT:['Account unfrozen','Аккаунт разморожен','账户已解冻'],impT:['Impersonation session opened for {u} (demo)','Открыт сеанс от имени {u} (демо)','已以 {u} 身份打开会话（演示）'],
+r2faT:['2FA reset — the user will set it up at next sign-in','2FA сброшен — пользователь настроит при входе','已重置，用户下次登录时重新设置'],
+freezeQ:['Freeze {u}?','Заморозить {u}?','冻结 {u}？'],freezeM:['The user cannot sign in, spend or withdraw until you unfreeze the account.','Пользователь не сможет входить, тратить и выводить до разморозки.','解冻前该用户无法登录、消费或提现。'],
+submitted:['Submitted','Отправлено','提交时间'],riskScore:['Risk score','Оценка риска','风险评分'],docs:['Documents','Документы','资料'],
+d_id:['ID front','Документ','证件正面'],d_selfie:['Selfie','Селфи','自拍'],d_poa:['Address proof','Подтв. адреса','地址证明'],d_reg:['Company reg.','Регистрация','营业执照'],d_ubo:['UBO list','Бенефициары','受益人'],
+dob:['Date of birth','Дата рождения','出生日期'],docNo:['Document no.','№ документа','证件号'],company:['Company','Компания','公司'],
+kycOk:['{u} approved — card issuing unlocked','{u} одобрен — выпуск карт доступен','{u} 已通过，可开卡'],kycNo:['{u} rejected','{u} отклонён','{u} 已拒绝'],rejectQ:['Reject {u}?','Отклонить {u}?','拒绝 {u}？'],
+card:['Card','Карта','卡片'],holder:['Cardholder','Держатель','持卡人'],spent:['Spent','Потрачено','已消费'],created:['Created','Создана','创建时间'],network:['Network','Сеть','卡组织'],
+prepaid:['Prepaid','Предоплаченная','预付卡'],debit:['Debit','Дебетовая','借记卡'],terminate:['Terminate','Закрыть','注销'],
+termQ:['Terminate card •••• {n}?','Закрыть карту •••• {n}?','注销卡片 •••• {n}？'],termM:['The remaining balance returns to the customer wallet. This cannot be undone.','Остаток вернётся в кошелёк клиента. Действие необратимо.','余额将退回客户钱包，此操作不可撤销。'],
+cardFz:['Card frozen','Карта заморожена','卡片已冻结'],cardUf:['Card unfrozen','Карта разморожена','卡片已解冻'],cardTm:['Card terminated','Карта закрыта','卡片已注销'],
+recentTx:['Recent transactions','Последние транзакции','最近交易'],merchant:['Merchant','Продавец','商户'],time:['Time','Время','时间'],
+bin:['BIN','BIN','BIN'],currency:['Currency','Валюта','币种'],region:['Issuer region','Регион эмитента','发卡地区'],openFee:['Card fee','Выпуск карты','开卡费'],topFee:['Top-up fee','Комиссия пополнения','充值费率'],monthFee:['Monthly fee','Ежемесячно','月费'],issued:['Issued','Выпущено','已发卡'],enabled:['Open for orders','Доступна для заказа','开放申请'],
+editBin:['Edit BIN','Изменить BIN','编辑 BIN'],addBin:['Add BIN','Добавить BIN','新增 BIN'],binSaved:['BIN {b} saved','BIN {b} сохранён','BIN {b} 已保存'],binOn:['BIN {b} opened for orders','BIN {b} открыт для заказа','BIN {b} 已开放'],binOff:['BIN {b} closed for orders','BIN {b} закрыт для заказа','BIN {b} 已关闭'],
+binBad:['BIN must be 6 digits','BIN должен содержать 6 цифр','BIN 必须为6位数字'],
+gFees:['Platform fees','Комиссии платформы','平台费率'],f_depC:['Crypto deposit','Крипто-пополнение','加密货币充值'],f_depB:['Bank deposit','Банковское пополнение','银行充值'],f_wd:['Withdrawal','Вывод','提现'],f_fx:['FX spread','Спред конвертации','汇兑点差'],f_wdFix:['Withdrawal fixed fee','Фикс. комиссия вывода','提现固定费'],
+method:['Method','Способ','方式'],ref:['Reference','Референс','流水号'],fee:['Fee','Комиссия','手续费'],confS:['Conf.','Подтв.','确认'],conf:['Confirmations','Подтверждения','确认数'],address:['Address','Адрес','地址'],
+depOk:['Deposit {id} credited to wallet','Пополнение {id} зачислено','充值 {id} 已入账'],depNo:['Deposit {id} rejected','Пополнение {id} отклонено','充值 {id} 已拒绝'],
+wdOk:['Withdrawal {id} paid','Вывод {id} выплачен','提现 {id} 已打款'],wdNo:['Withdrawal {id} rejected — funds returned','Вывод {id} отклонён — средства возвращены','提现 {id} 已拒绝，资金已退回'],
+payQ:['Pay withdrawal {id}','Выплатить {id}','打款 {id}'],txHash:['Payout transaction hash / bank ref','Хэш транзакции / банковский референс','打款哈希 / 银行流水号'],
+selected:['{n} selected','Выбрано: {n}','已选 {n} 项'],approveSel:['Approve selected','Одобрить выбранные','批量通过'],bulkOk:['{n} deposits credited','Зачислено пополнений: {n}','已入账 {n} 笔'],
+pendAmt:['Pending amount','Сумма в ожидании','待处理金额'],todayDone:['Completed today','Завершено сегодня','今日完成'],avgTime:['Avg. handling time','Среднее время','平均处理时长'],
+alerts:['Alerts','Сигналы','告警'],chargebacks:['Chargebacks','Чарджбэки','拒付'],rules:['Rules','Правила','规则'],
+sev:['Severity','Уровень','级别'],high:['High','Высокий','高'],med:['Medium','Средний','中'],low:['Low','Низкий','低'],rule:['Rule','Правило','规则'],
+open:['Open','Открыт','待处理'],resolved:['Resolved','Решён','已处理'],escalated:['Escalated','Эскалирован','已升级'],
+resolve:['Resolve','Решить','标记已处理'],escalate:['Escalate','Эскалировать','升级'],freezeCard:['Freeze card','Заморозить карту','冻结卡片'],
+r_vel:['Velocity: 10+ authorisations in 5 min','Частота: 10+ авторизаций за 5 мин','高频：5分钟内10次以上授权'],r_dec:['5+ declines in a row','5+ отказов подряд','连续5次以上拒绝'],r_geo:['IP country differs from card country','Страна IP отличается от страны карты','IP 国家与卡片国家不一致'],r_mcc:['High-risk merchant category','Высокорисковая категория продавца','高风险商户类别'],r_big:['Single spend above $5,000','Разовая трата более $5,000','单笔消费超过 $5,000'],r_new:['New account spends over $1,000 on day one','Новый аккаунт тратит более $1,000 в первый день','新账户首日消费超过 $1,000'],
+threshold:['Threshold','Порог','阈值'],action:['Action','Действие','动作'],a_alert:['Alert only','Только сигнал','仅告警'],a_block:['Block transaction','Блокировать','拦截交易'],a_freeze:['Freeze card','Заморозить карту','冻结卡片'],
+ruleSaved:['Risk rules saved','Правила сохранены','风控规则已保存'],alRes:['Alert resolved','Сигнал решён','告警已处理'],alEsc:['Alert escalated to compliance','Передано в комплаенс','已升级至合规'],
+cbReason:['Reason code','Код причины','原因代码'],deadline:['Respond by','Ответить до','回复截止'],accept:['Accept','Принять','接受'],dispute:['Dispute','Оспорить','申诉'],
+cbAcc:['Chargeback accepted','Чарджбэк принят','已接受拒付'],cbDis:['Evidence submitted — dispute opened','Доказательства отправлены','已提交证据，申诉中'],
+won:['Won','Выигран','胜诉'],lost:['Lost','Проигран','败诉'],inReview:['In review','На рассмотрении','审核中'],
+subject:['Subject','Тема','主题'],prio:['Priority','Приоритет','优先级'],cat:['Category','Категория','类别'],closed:['Closed','Закрыт','已关闭'],waiting:['Waiting on customer','Ждём клиента','等待客户'],
+c_card:['Cards','Карты','卡片'],c_dep:['Deposits','Пополнения','充值'],c_acc:['Account','Аккаунт','账户'],c_api:['API','API','API'],
+replyPh:['Write a reply…','Напишите ответ…','输入回复…'],sendReply:['Send reply','Отправить','发送回复'],internal:['Internal note','Внутренняя заметка','内部备注'],
+replied:['Reply sent','Ответ отправлен','回复已发送'],noted:['Note added','Заметка добавлена','备注已添加'],pickTk:['Pick a ticket to read the conversation.','Выберите обращение.','请选择一个工单查看会话。'],
+assign:['Assignee','Исполнитель','负责人'],
+can1:['Thanks — checking now','Спасибо, проверяем','感谢，正在核查'],can2:['Please send a screenshot','Пришлите скриншот','请发送截图'],can3:['Resolved on our side','Решено с нашей стороны','我们已处理完毕'],
+can1t:['Thanks for reaching out — I am checking this for you now.','Спасибо за обращение — уже проверяю.','感谢您的联系，我正在为您核查。'],
+can2t:['Could you send a screenshot of the error so we can look closer?','Пришлите, пожалуйста, скриншот ошибки.','请发送错误截图，以便我们进一步排查。'],
+can3t:['This is now fixed on our side. Let us know if anything else comes up.','Исправлено с нашей стороны. Пишите, если что-то ещё.','我们这边已处理完毕，如有其他问题请随时联系。'],
+compose:['New announcement','Новое объявление','新建公告'],audience:['Audience','Аудитория','受众'],channel:['Channel','Канал','渠道'],
+au_all:['All customers','Все клиенты','全部客户'],au_ver:['Verified only','Только проверенные','仅已认证'],au_biz:['Business accounts','Бизнес-аккаунты','企业账户'],au_kyc:['KYC not finished','KYC не завершён','未完成 KYC'],
+ch_app:['In-app','В приложении','站内'],ch_mail:['Email','Почта','邮件'],ch_both:['In-app + email','Приложение + почта','站内 + 邮件'],
+title:['Title','Заголовок','标题'],message:['Message','Сообщение','内容'],sendNow:['Send now','Отправить','立即发送'],preview:['Preview','Предпросмотр','预览'],history:['History','История','历史'],
+recips:['Recipients','Получатели','接收人数'],sent:['Sent','Отправлено','已发送'],bcSent:['Announcement sent to {n} customers','Объявление отправлено {n} клиентам','公告已发送给 {n} 位客户'],needTitle:['Add a title and message','Добавьте заголовок и текст','请填写标题和内容'],
+bcPh1:['Scheduled maintenance on Sunday','Плановые работы в воскресенье','周日例行维护'],bcPh2:['Card top-ups will pause for 20 minutes from 02:00 UTC.','Пополнение карт будет недоступно 20 минут с 02:00 UTC.','UTC 02:00 起卡片充值将暂停 20 分钟。'],
+name:['Name','Имя','姓名'],role:['Role','Роль','角色'],twofa:['2FA','2FA','双重验证'],on:['On','Вкл','已开启'],off:['Off','Выкл','未开启'],
+invite:['Invite admin','Пригласить','邀请管理员'],invited:['Invite sent to {e}','Приглашение отправлено {e}','已向 {e} 发送邀请'],needEmail:['Enter a valid email','Введите корректный email','请输入有效邮箱'],
+ro_super:['Super admin','Суперадмин','超级管理员'],ro_fin:['Finance','Финансы','财务'],ro_comp:['Compliance','Комплаенс','合规'],ro_sup:['Support','Поддержка','客服'],
+perms:['Role permissions','Права ролей','角色权限'],permSaved:['Permissions saved','Права сохранены','权限已保存'],superLock:['Super admin always has every permission.','Суперадмин всегда имеет все права.','超级管理员始终拥有全部权限。'],
+p_uv:['View users','Просмотр пользователей','查看用户'],p_ue:['Edit & freeze users','Изменение и заморозка','编辑及冻结用户'],p_kyc:['Review KYC','Проверка KYC','审核 KYC'],p_card:['Manage cards','Управление картами','管理卡片'],p_bin:['Edit BINs & fees','BIN и комиссии','编辑 BIN 与费率'],p_fund:['Approve deposits & withdrawals','Одобрение пополнений и выводов','审批充值与提现'],p_risk:['Manage risk','Управление рисками','管理风控'],p_sup:['Reply to tickets','Ответы на обращения','回复工单'],p_bc:['Send announcements','Отправка объявлений','发送公告'],p_staff:['Manage staff','Управление сотрудниками','管理员工'],p_set:['Change settings','Изменение настроек','修改设置'],
+disable:['Disable','Отключить','停用'],enable:['Enable','Включить','启用'],disabled:['Disabled','Отключён','已停用'],
+admin:['Admin','Админ','管理员'],target:['Target','Объект','对象'],ip:['IP','IP','IP'],
+a_login:['Signed in','Вход','登录'],
+plat:['Platform','Платформа','平台'],maint:['Maintenance mode','Режим обслуживания','维护模式'],maintP:['Customers see a maintenance page; admins can still sign in.','Клиенты видят страницу обслуживания.','客户将看到维护页面，管理员仍可登录。'],
+reg:['New sign-ups','Новые регистрации','开放注册'],regP:['Allow new customers to create accounts.','Разрешить создание новых аккаунтов.','允许新客户注册账户。'],
+capt:['Sign-in captcha','Капча при входе','登录验证码'],captP:['Slider puzzle before every customer sign-in.','Пазл перед каждым входом.','客户每次登录前需完成滑块验证。'],
+kycReq:['KYC before first card','KYC до первой карты','开卡前需 KYC'],kycReqP:['Customers must pass KYC before ordering any card.','Клиент должен пройти KYC до заказа карты.','客户必须通过 KYC 才能申请卡片。'],
+lims:['Limits','Лимиты','限额'],minDep:['Minimum deposit','Мин. пополнение','最低充值'],minWd:['Minimum withdrawal','Мин. вывод','最低提现'],wdDay:['Daily withdrawal cap','Дневной лимит вывода','每日提现上限'],autoWd:['Auto-approve withdrawals under','Автоодобрение выводов до','自动通过提现金额低于'],
+sec:['Security','Безопасность','安全'],sess:['Admin session timeout (minutes)','Тайм-аут сессии (мин)','管理员会话超时（分钟）'],ipw:['Admin IP allowlist','Белый список IP','管理员 IP 白名单'],ipwP:['One IP or CIDR per line. Leave empty to allow all.','Один IP или CIDR на строку. Пусто — все.','每行一个 IP 或 CIDR，留空表示不限制。'],
+setSaved:['Settings saved','Настройки сохранены','设置已保存'],
+theme:['Theme','Тема','主题'],lang:['Language','Язык','语言'],menu:['Menu','Меню','菜单'],collapse:['Collapse sidebar','Свернуть меню','收起侧栏'],notif:['Notifications','Уведомления','通知'],
+nKyc:['{n} KYC applications waiting','{n} заявок KYC ожидают','{n} 个 KYC 申请待审核'],nDep:['{n} deposits to confirm','{n} пополнений к подтверждению','{n} 笔充值待确认'],nWd:['{n} withdrawals to pay','{n} выводов к выплате','{n} 笔提现待处理'],nRisk:['{n} high-severity alerts','{n} сигналов высокого уровня','{n} 条高风险告警'],nTk:['{n} open tickets','{n} открытых обращений','{n} 个未处理工单'],
+act_freeze:['Froze account','Заморозил аккаунт','冻结账户'],act_unfreeze:['Unfroze account','Разморозил аккаунт','解冻账户'],act_adj:['Adjusted balance','Скорректировал баланс','调整余额'],act_lim:['Changed limits','Изменил лимиты','修改限额'],act_imp:['Signed in as user','Вошёл как пользователь','以用户身份登录'],act_2fa:['Reset 2FA','Сбросил 2FA','重置双重验证'],
+act_kyc_ok:['Approved KYC','Одобрил KYC','通过 KYC'],act_kyc_no:['Rejected KYC','Отклонил KYC','拒绝 KYC'],act_cfz:['Froze card','Заморозил карту','冻结卡片'],act_cuf:['Unfroze card','Разморозил карту','解冻卡片'],act_ctm:['Terminated card','Закрыл карту','注销卡片'],
+act_bin:['Edited BIN','Изменил BIN','编辑 BIN'],act_fee:['Changed platform fees','Изменил комиссии','修改平台费率'],act_dep_ok:['Confirmed deposit','Подтвердил пополнение','确认充值'],act_dep_no:['Rejected deposit','Отклонил пополнение','拒绝充值'],act_wd_ok:['Paid withdrawal','Выплатил вывод','提现打款'],act_wd_no:['Rejected withdrawal','Отклонил вывод','拒绝提现'],
+act_al:['Handled risk alert','Обработал сигнал','处理风控告警'],act_rule:['Changed risk rules','Изменил правила','修改风控规则'],act_cb:['Handled chargeback','Обработал чарджбэк','处理拒付'],act_tk:['Replied to ticket','Ответил на обращение','回复工单'],act_bc:['Sent announcement','Отправил объявление','发送公告'],
+act_inv:['Invited admin','Пригласил админа','邀请管理员'],act_perm:['Changed permissions','Изменил права','修改权限'],act_staff:['Changed staff access','Изменил доступ сотрудника','修改员工权限'],act_set:['Changed settings','Изменил настройки','修改设置'],
+allAdmins:['All admins','Все админы','全部管理员'],allActs:['All actions','Все действия','全部操作'],
+cards_n:['Cards','Карт','卡片数'],wallets:['Wallets','Кошельки','钱包'],main:['Main wallet','Основной','主钱包'],vccW:['Card wallet','Карточный','卡钱包'],
+csvOk:['CSV downloaded','CSV загружен','CSV 已下载'],
+};
+
+const P={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',card:'M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM2 10h20M6 15h4',wallet:'M4 6h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11M16 13h.01M20 10h-4a3 3 0 0 0 0 6h4',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3',code:'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3',chev:'M9 6l6 6-6 6',menu:'M4 6h16M4 12h16M4 18h16',side:'M4 4h16v16H4zM9 4v16',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',coin:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9h4.5a1.5 1.5 0 0 1 0 3H9h5a1.5 1.5 0 0 1 0 3H9M11 7v2M11 15v2',bank:'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18',out:'M12 19V5M6 11l6-6 6 6M5 21h14',send:'M5 12h14M13 6l6 6-6 6',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',chat:'M4 5h16v11H8l-4 4z',copy:'M9 9h11v11H9zM5 15H4V4h11v1',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',check:'M5 12l5 5 9-10',alert:'M12 3l10 18H2zM12 10v4M12 17h.01',refresh:'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7',moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4',cal:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',cam:'M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',key:'M15 7a4 4 0 1 1-3.9 5H3v3h3v3h3v-3h2.1'};
+let lgN=0;const BP='33,5 17,33 27,33 21,61 40,27 30,27 38,5';
+const MARK=(body,bolt,clasp=true)=>{const id='wm'+(++lgN);return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><polygon points="${BP}" stroke="#000" stroke-width="6" stroke-linejoin="round"/>${clasp?'<rect x="41" y="29.5" width="21" height="16" rx="8"/><path d="M3 27.5H16M38 27.5H58" stroke="#000" stroke-width="2.6"/>':''}</mask></defs><rect x="4" y="19" width="52" height="37" rx="9" fill="${body}" mask="url(#${id})"/>${clasp?`<rect x="44" y="32" width="16" height="11" rx="5.5" fill="${body}"/><circle cx="52.5" cy="37.5" r="2.4" fill="${bolt}"/>`:''}<polygon points="${BP}" fill="${bolt}" stroke="${bolt}" stroke-width="1.4" stroke-linejoin="round"/></svg>`};
+const LOGO=()=>MARK('currentColor','#ff6a00'),LOGOW=()=>MARK('#fff','#ff7a1a');
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const kfmt=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':n>=1e4?'$'+(n/1e3).toFixed(1)+'K':money(n);
+const num=n=>n.toLocaleString('en-US');
+const pad=n=>String(n).padStart(2,'0');
+const fd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const fdd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const store={get(k){try{return localStorage.getItem('wpa_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('wpa_'+k,v)}catch(e){}},del(k){try{localStorage.removeItem('wpa_'+k)}catch(e){}}};
+let L=store.get('lang')||'en';if(!['en','ru','zh'].includes(L))L='en';
+const t=(k,p)=>{let s=(K[k]||[k])[{en:0,ru:1,zh:2}[L]]??K[k]?.[0]??k;if(p)for(const x in p)s=s.split('{'+x+'}').join(p[x]);return s};
+Object.assign(P,{gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',idc:'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5.5 17a3.5 3.5 0 0 1 7 0M15 10h4M15 14h3',
+layers:'M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5',din:'M12 3v12M7 10l5 5 5-5M5 21h14',dout:'M12 15V3M7 8l5-5 5 5M5 21h14',
+mega:'M3 11v2a1 1 0 0 0 1 1h3l6 5V5L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8M20 5a9 9 0 0 1 0 14',logout:'M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3',
+trend:'M3 17l6-6 4 4 8-8M15 7h6v6',down:'M12 4v12M6 10l6 6 6-6M4 20h16',ext:'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',flag:'M5 21V4M5 4h11l-2 4 2 4H5'});
+const I=(n,c='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="${c}" aria-hidden="true"><path d="${P[n]||P.x}"/></svg>`;
+
+/* ---------- sample data ---------- */
+let sd=20261204;const rnd=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let x=Math.imul(sd^sd>>>15,1|sd);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
+const pick=a=>a[Math.floor(rnd()*a.length)],ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),r2=n=>Math.round(n*100)/100;
+const NOW=new Date(),ago=(d,h=0,m=0)=>new Date(NOW.getTime()-d*864e5-h*36e5-m*6e4);
+const hex=n=>Array.from({length:n},()=>'0123456789abcdef'[ri(0,15)]).join('');
+const FN=['Liam','Olivia','Minh','Anh','Ivan','Olga','Wei','Li','Sofia','Lucas','Mia','Ethan','Dmitri','Hana','Tuan','Linh','Arjun','Mei','Oscar','Nadia','Khoa','Yuki','Pavel','Lan'];
+const LN=['Nguyen','Tran','Smith','Ivanov','Wang','Zhang','Garcia','Kim','Petrov','Le','Pham','Chen','Brown','Lee','Novak','Hoang','Sato','Volkov'];
+const CO=['VN','SG','HK','RU','CN','US','TH','AE','GB','MY'];
+const BIZ=['Lumen Ads Ltd','Northwind Media','Bluefin Commerce','Kite Labs','Orchid Trading','Pixel Harbor'];
+const BINS=[
+ {bin:'556766',net:'Mastercard',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.5,month:0,on:true},
+ {bin:'551693',net:'Mastercard',type:'prepaid',cur:'USD',reg:'HK',open:3,top:2,month:0,on:true},
+ {bin:'428852',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:1,on:true},
+ {bin:'544937',net:'Mastercard',type:'debit',cur:'USD',reg:'GB',open:10,top:1.2,month:2,on:true},
+ {bin:'489504',net:'Visa',type:'debit',cur:'USD',reg:'SG',open:8,top:1,month:1.5,on:true},
+ {bin:'531993',net:'Mastercard',type:'debit',cur:'HKD',reg:'HK',open:8,top:1.2,month:1,on:false},
+];
+const USERS=Array.from({length:72},(_,i)=>{const fn=pick(FN),ln=pick(LN),biz=rnd()<.2;const kyc=i<9?'pending':pick(['verified','verified','verified','verified','rejected','none']);
+ return {id:'U'+(100231+i*7),name:fn+' '+ln,email:(fn+'.'+ln).toLowerCase()+(i%5?'':i)+'@example.com',ctry:pick(CO),kyc,type:biz?'business':'personal',company:biz?pick(BIZ):'',tier:biz?'Business':pick(['Standard','Standard','Gold']),
+ bal:kyc==='verified'?r2(rnd()*rnd()*42000+40):r2(rnd()*300),cardBal:kyc==='verified'?r2(rnd()*rnd()*9000):0,joined:ago(ri(0,400),ri(0,23)),last:ago(ri(0,9),ri(0,23)),status:rnd()<.06?'frozen':'active',
+ lim:{day:biz?50000:10000,dep:biz?500000:100000,cards:biz?500:50},risk:ri(4,92),dob:`19${ri(70,99)}-${pad(ri(1,12))}-${pad(ri(1,28))}`,docNo:pick(['P','C','E'])+ri(1000000,9999999),sub:ago(ri(0,3),ri(0,23),ri(0,59))}});
+const U=id=>USERS.find(u=>u.id===id);
+const verified=USERS.filter(u=>u.kyc==='verified');
+const CARDS=Array.from({length:140},(_,i)=>{const u=pick(verified),b=pick(BINS.filter(x=>x.on||rnd()<.3));
+ return {id:'C'+(700100+i),num:b.bin+String(ri(0,9999999999)).padStart(10,'0'),uid:u.id,holder:u.name.toUpperCase(),bin:b.bin,net:b.net,type:b.type,bal:r2(rnd()*rnd()*4000),spent:r2(rnd()*12000),status:rnd()<.08?'frozen':rnd()<.05?'cancelled':'active',created:ago(ri(0,200),ri(0,23)),exp:`${pad(ri(1,12))}/${ri(28,31)}`}});
+verified.forEach(u=>u.cards=CARDS.filter(c=>c.uid===u.id).length);USERS.forEach(u=>u.cards??=0);
+const MER=['FACEBK *ADS','GOOGLE *ADS','TIKTOK ADS','OPENAI *CHATGPT','AMAZON WEB SERVICES','SHOPIFY *APP','MIDJOURNEY INC','NETFLIX.COM','ALIEXPRESS','APPLE.COM/BILL'];
+const DM=['USDT · TRC20','USDT · ERC20','Bank · SWIFT','Bank · FPS (HKD)'];
+const DEPS=Array.from({length:46},(_,i)=>{const u=pick(verified),m=pick(DM),a=r2(pick([100,200,500,1000,2500,5000,10000])*(.6+rnd()*.8)),cr=m.startsWith('USDT');
+ return {id:'D'+(560300+i),uid:u.id,method:m,amt:a,fee:r2(a*(cr?.01:.015)),ref:cr?'0x'+hex(10)+'…'+hex(6):'WP'+ri(10000000,99999999),conf:cr?(i<11?ri(1,18):20):null,status:i<11?'pending':rnd()<.1?'rejected':'completed',time:i<11?ago(0,ri(0,5),ri(0,59)):ago(ri(0,30),ri(0,23))}});
+const WDS=Array.from({length:34},(_,i)=>{const u=pick(verified),cr=rnd()<.75,a=r2(pick([150,300,800,1500,3000,7000])*(.6+rnd()*.8));
+ return {id:'W'+(830700+i),uid:u.id,method:cr?pick(['USDT · TRC20','USDT · ERC20']):'Bank · SWIFT',amt:a,fee:r2(a*.01+2),addr:cr?(rnd()<.5?'T'+hex(8).toUpperCase()+'…'+hex(5):'0x'+hex(8)+'…'+hex(5)):'HSBC HK •••• '+ri(1000,9999),risk:ri(3,88),status:i<8?'pending':rnd()<.12?'rejected':'completed',time:i<8?ago(0,ri(0,8),ri(0,59)):ago(ri(0,30),ri(0,23)),hash:''}});
+const RULES=[
+ {k:'r_vel',on:true,th:10,act:'a_block'},{k:'r_dec',on:true,th:5,act:'a_freeze'},{k:'r_geo',on:true,th:1,act:'a_alert'},{k:'r_mcc',on:true,th:1,act:'a_alert'},{k:'r_big',on:true,th:5000,act:'a_alert'},{k:'r_new',on:false,th:1000,act:'a_alert'}];
+const ALERTS=Array.from({length:22},(_,i)=>{const c=pick(CARDS.filter(c=>c.status!=='cancelled')),r=pick(RULES);
+ return {id:'A'+(9100+i),rule:r.k,sev:r.k==='r_dec'||r.k==='r_vel'?'high':r.k==='r_big'?pick(['high','med']):pick(['med','low']),cid:c.id,uid:c.uid,amt:r2(r.k==='r_big'?5000+rnd()*4000:rnd()*900+20),mer:pick(MER),time:ago(ri(0,4),ri(0,23),ri(0,59)),status:i<12?'open':pick(['resolved','escalated'])}}).sort((a,b)=>b.time-a.time);
+const CBS=Array.from({length:9},(_,i)=>{const c=pick(CARDS);return {id:'CB'+(4400+i),cid:c.id,uid:c.uid,mer:pick(MER),amt:r2(rnd()*900+40),code:pick(['4837 · No authorisation','4853 · Not as described','4863 · Not recognised','10.4 · Fraud CNP','13.1 · Not received']),dl:new Date(NOW.getTime()+ri(1,12)*864e5),status:i<4?'open':pick(['inReview','won','lost'])}});
+const SUBJ=[['c_card','Card declined on Facebook Ads','Карта отклонена в Facebook Ads','Facebook 广告扣款被拒'],['c_dep','USDT deposit not credited yet','USDT пополнение не зачислено','USDT 充值未到账'],['c_acc','Cannot receive 2FA code','Не приходит код 2FA','收不到双重验证码'],['c_api','API returns 401 for card list','API возвращает 401','API 返回 401'],['c_card','Need higher daily limit','Нужен лимит выше','需要提高每日限额'],['c_dep','Bank transfer reference missing','Нет референса перевода','银行转账缺少流水号'],['c_card','3DS code not arriving','Не приходит код 3DS','收不到 3DS 验证码']];
+const STAFF=[
+ {id:'S1',name:'Alex Morgan',email:'admin@woopay.example',role:'ro_super',fa:true,last:ago(0,0,2),on:true},
+ {id:'S2',name:'Linh Pham',email:'linh.finance@woopay.example',role:'ro_fin',fa:true,last:ago(0,2),on:true},
+ {id:'S3',name:'Dmitri Volkov',email:'dmitri.kyc@woopay.example',role:'ro_comp',fa:true,last:ago(0,5),on:true},
+ {id:'S4',name:'Mei Chen',email:'mei.support@woopay.example',role:'ro_sup',fa:true,last:ago(0,1),on:true},
+ {id:'S5',name:'Tuan Le',email:'tuan.support@woopay.example',role:'ro_sup',fa:false,last:ago(6,3),on:true},
+ {id:'S6',name:'Oscar Novak',email:'oscar.ops@woopay.example',role:'ro_fin',fa:true,last:ago(40),on:false}];
+const TKS=Array.from({length:16},(_,i)=>{const u=pick(USERS),s=pick(SUBJ);const tm=ago(ri(0,6),ri(0,23));
+ return {id:'T'+(2300+i),uid:u.id,cat:s[0],subj:s.slice(1),prio:pick(['high','med','med','low']),status:i<7?'open':i<10?'waiting':'closed',as:pick(['S4','S5','']),time:tm,
+ msgs:[{f:'u',x:s[1]+'. '+pick(['Order ID in the screenshot.','It has been 2 hours.','Please help, campaign is paused.','Tried twice already.']),tm},...(i>=7?[{f:'a',x:'Thanks for reaching out — I am checking this for you now.',tm:new Date(tm.getTime()+36e5),by:'S4'}]:[])]}});
+const PERMS=['p_uv','p_ue','p_kyc','p_card','p_bin','p_fund','p_risk','p_sup','p_bc','p_staff','p_set'];
+const ROLES=['ro_super','ro_fin','ro_comp','ro_sup'];
+const MX={ro_super:PERMS.slice(),ro_fin:['p_uv','p_fund','p_bin','p_card'],ro_comp:['p_uv','p_ue','p_kyc','p_risk','p_card'],ro_sup:['p_uv','p_sup','p_bc']};
+const FEES={depC:1,depB:1.5,wd:1,wdFix:2,fx:.8};
+const SET={maint:false,reg:true,capt:true,kycReq:true,minDep:20,minWd:50,wdDay:20000,autoWd:200,sess:30,ipw:''};
+const BCS=[{id:'B105',title:'New Visa prepaid BIN 428852',au:'au_ver',ch:'ch_both',n:0,time:ago(3,4)},{id:'B104',title:'TRC20 deposits now confirm in ~2 minutes',au:'au_all',ch:'ch_app',n:0,time:ago(9)},{id:'B103',title:'Finish KYC to unlock card issuing',au:'au_kyc',ch:'ch_mail',n:0,time:ago(15)},{id:'B102',title:'Scheduled maintenance completed',au:'au_all',ch:'ch_app',n:0,time:ago(26)},{id:'B101',title:'Business accounts: bulk card API v2',au:'au_biz',ch:'ch_both',n:0,time:ago(41)}];
+const audN=k=>({au_all:USERS.length,au_ver:verified.length,au_biz:USERS.filter(u=>u.type==='business').length,au_kyc:USERS.filter(u=>u.kyc!=='verified').length}[k]);
+BCS.forEach(b=>b.n=audN(b.au)*137+ri(10,90));
+const AUD=[];
+const AUDSEED=[['S2','act_dep_ok','D560289'],['S3','act_kyc_ok','U100266'],['S4','act_tk','T2297'],['S2','act_wd_ok','W830688'],['S3','act_al','A9093'],['S1','act_bin','428852'],['S3','act_freeze','U100301'],['S2','act_fee','—'],['S4','act_tk','T2295'],['S1','act_inv','oscar.ops@woopay.example'],['S3','act_kyc_no','U100280'],['S2','act_dep_ok','D560281'],['S1','act_set','—'],['S3','act_cfz','C700122'],['S2','act_wd_no','W830681']];
+AUDSEED.forEach(([a,k,tg],i)=>AUD.push({id:i,by:a,k,tg,ip:'10.20.'+ri(1,9)+'.'+ri(2,250),time:ago(Math.floor(i/3),ri(0,23),ri(0,59))}));AUD.sort((a,b)=>b.time-a.time);
+const REV=Array.from({length:30},(_,i)=>r2(1800+i*38+Math.sin(i/2.3)*420+rnd()*500));
+const ISS=Array.from({length:14},()=>[ri(30,90),ri(10,45)]);
+
+/* ---------- state ---------- */
+const S={me:null,pg:{},f:{},tab:{},sel:new Set(),tk:null,utab:'profile',pend:null};
+try{const m=store.get('me');if(m)S.me=JSON.parse(m)}catch(e){}
+const ME=()=>STAFF.find(s=>s.email===S.me?.email)||STAFF[0];
+function log(k,tg){AUD.unshift({id:Date.now(),by:ME().id,k,tg,ip:'10.20.1.14',time:new Date()})}
+const staffName=id=>STAFF.find(s=>s.id===id)?.name||'—';
+
+/* ---------- helpers ---------- */
+const AVC=['#c2410c','#1534d1','#0f766e','#7c3aed','#b45309','#0f1d3d'];
+const av=(name,id)=>`<span class="av" style="background:${AVC[parseInt(String(id).replace(/\D/g,''))%AVC.length]}">${esc(name.split(' ').map(x=>x[0]).join('').slice(0,2))}</span>`;
+const uc=u=>u?`<div class="uc">${av(u.name,u.id)}<div><button class="lnk" data-act="user" data-id="${u.id}">${esc(u.name)}</button><small>${esc(u.email)}</small></div></div>`:'—';
+const pill=(k,cls)=>`<span class="pill ${cls}">${t(k)}</span>`;
+const ST={active:'ok',verified:'ok',completed:'ok',approved:'ok',resolved:'ok',won:'ok',frozen:'bad',rejected:'bad',cancelled:'',lost:'bad',pending:'warn',open:'warn',inReview:'acc',escalated:'acc',waiting:'acc',closed:'',none:'',high:'bad',med:'warn',low:''};
+const sp=k=>pill(k,ST[k]??'');
+const mask=n=>n.slice(0,6)+'••••••'+n.slice(-4);
+const opts=(arr,v)=>arr.map(([val,lab])=>`<option value="${esc(val)}" ${String(val)===String(v)?'selected':''}>${esc(lab)}</option>`).join('');
+const sw=(id,on,extra='')=>`<label class="sw"><input type="checkbox" data-sw="${id}" ${extra} ${on?'checked':''} aria-label="${esc(id)}"><i></i></label>`;
+function toast(m,bad){const el=document.createElement('div');el.className='toast'+(bad?' bad':'');el.innerHTML=I(bad?'alert':'check')+`<span>${esc(m)}</span>`;$('#toasts').append(el);setTimeout(()=>el.remove(),3200)}
+function modal(title,body,wide){const m=$('#modal');m.innerHTML=`<div class="mbox ${wide?'wide':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mhd"><h2>${title}</h2><button class="ic" data-act="close" aria-label="${t('close')}">${I('x')}</button></div><div class="mbd">${body}</div></div>`;m.hidden=false;setTimeout(()=>$('input:not([type=checkbox]),select,textarea',m)?.focus(),30)}
+const closeModal=()=>{$('#modal').hidden=true;$('#modal').innerHTML=''};
+function ask(title,msg,fn,{danger=false,reason=false,input=null,okLabel}={}){S.pend=fn;modal(title,`<form data-form="ask" class="mbd" style="padding:0">${msg?`<p class="mute">${msg}</p>`:''}${input?`<label class="f">${input.label}<input class="in hash" name="v" value="${esc(input.value||'')}" required></label>`:''}${reason?`<label class="f">${t('reason')}<textarea class="in" name="reason" placeholder="${t('reasonPh')}"></textarea></label>`:''}<div class="acts"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn ${danger?'blk':'pri'}" ${danger?'style="background:var(--bad);color:#fff"':''}>${okLabel||t('confirm')}</button></div></form>`)}
+const slice=(k,arr,ps=10)=>{const n=Math.max(1,Math.ceil(arr.length/ps));const p=Math.min(Math.max(1,S.pg[k]||1),n);S.pg[k]=p;return arr.slice((p-1)*ps,p*ps)};
+function pager(k,total,ps=10){const p=S.pg[k]||1,n=Math.max(1,Math.ceil(total/ps));return `<div class="pgr"><span class="mute sm">${t('showing',{a:total?(p-1)*ps+1:0,b:Math.min(p*ps,total),n:total})}</span><div class="pgb"><button class="btn s" data-act="pg" data-k="${k}" data-v="${p-1}" ${p<=1?'disabled':''} aria-label="prev">${I('chev','flip')}</button><span class="sm num">${p} / ${n}</span><button class="btn s" data-act="pg" data-k="${k}" data-v="${p+1}" ${p>=n?'disabled':''} aria-label="next">${I('chev')}</button></div></div>`}
+const T=(heads,rows,cls='')=>`<div class="scroll"><table class="stack ${cls}"><thead><tr>${heads.map(h=>Array.isArray(h)?`<th class="${h[1]}">${h[0]}</th>`:`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${heads.length}" class="mute" style="text-align:center;padding:32px">${t('noData')}</td></tr>`}</tbody></table></div>`;
+const head=(k,sub,right='')=>`<div class="ph"><div><h1>${t(k)}</h1><p class="mute">${t(sub)}</p></div><div class="acts">${right}</div></div>`;
+const tabs=(k,list,def)=>{const cur=S.tab[k]||def;return `<div class="tabs" role="tablist">${list.map(([v,l,n])=>`<button role="tab" aria-selected="${cur===v}" data-act="tab" data-k="${k}" data-v="${v}">${l}${n!=null?`<span class="badge ${cur===v?'':'g'}">${n}</span>`:''}</button>`).join('')}</div>`};
+const fv=k=>S.f[k]??'';
+const inp=(k,ph)=>`<input class="in" type="search" data-f="${k}" value="${esc(fv(k))}" placeholder="${esc(ph)}" aria-label="${esc(ph)}">`;
+const sel=(k,arr)=>`<select class="in" data-f="${k}" aria-label="${k}">${opts(arr,fv(k))}</select>`;
+const match=(q,...xs)=>!q||xs.some(x=>String(x??'').toLowerCase().includes(q.toLowerCase()));
+const kpi=(ic,lb,v,d='',cls='')=>`<div class="pan kpi ${cls}"><div class="lb"><i>${I(ic)}</i>${lb}</div><div class="v num">${v}</div>${d?`<div class="d">${d}</div>`:''}</div>`;
+const CNT=()=>({kyc:USERS.filter(u=>u.kyc==='pending').length,dep:DEPS.filter(d=>d.status==='pending').length,wd:WDS.filter(d=>d.status==='pending').length,risk:ALERTS.filter(a=>a.status==='open').length,riskH:ALERTS.filter(a=>a.status==='open'&&a.sev==='high').length,tk:TKS.filter(x=>x.status==='open').length});
+
+/* ---------- charts ---------- */
+function lineChart(vals){const W=640,H=270,pl=44,pr=24,pt=12,pb=26,mx=Math.ceil(Math.max(...vals)/1000)*1000,mn=0;
+ const x=i=>pl+i*(W-pl-pr)/(vals.length-1),y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
+ const pts=vals.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+ let g='';for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${v>=1000?(v/1000)+'K':v}</text>`}
+ const lab=[0,7,14,21,29].map(i=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${fdd(ago(29-i)).slice(5)}</text>`).join('');
+ const dots=vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="7" fill="transparent"><title>${fdd(ago(29-i))} · ${money(v)}</title></circle>`).join('');
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('revChart')}"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a00" stop-opacity=".28"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></linearGradient></defs>${g}<polygon points="${x(0)},${y(0)} ${pts} ${x(vals.length-1)},${y(0)}" fill="url(#rg)"/><polyline points="${pts}" fill="none" stroke="#ff6a00" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(vals.length-1)}" cy="${y(vals.at(-1))}" r="4.5" fill="#ff6a00" stroke="var(--pan)" stroke-width="2"/>${dots}${lab}</svg>`}
+function barChart(rows){const W=640,H=230,pl=34,pr=6,pt=12,pb=26,mx=Math.ceil(Math.max(...rows.map(r=>r[0]+r[1]))/20)*20;
+ const bw=(W-pl-pr)/rows.length,y=v=>pt+(H-pt-pb)*(1-v/mx);let g='';
+ for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
+ const b=rows.map(([a,c],i)=>{const x=pl+i*bw+bw*.2,w=bw*.6;return `<g><title>${fdd(ago(13-i))} · ${t('prepaid')} ${a} · ${t('debit')} ${c}</title><rect x="${x}" y="${y(a)}" width="${w}" height="${y(0)-y(a)}" rx="3" fill="#0f1d3d" class="bk"/><rect x="${x}" y="${y(a+c)}" width="${w}" height="${y(a)-y(a+c)-1.5}" rx="3" fill="#ff6a00"/>${i%3===0||i===rows.length-1?`<text x="${x+w/2}" y="${H-6}" text-anchor="middle">${fdd(ago(13-i)).slice(5)}</text>`:''}</g>`}).join('');
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('issChart')}">${g}${b}</svg>`}
+
+/* ---------- views ---------- */
+const V={},LIST={};
+V.dash=()=>{const c=CNT(),dToday=DEPS.filter(d=>d.status==='completed'&&NOW-d.time<864e5);
+ const float=USERS.reduce((s,u)=>s+u.bal+u.cardBal,0),rev=REV.reduce((a,b)=>a+b,0),act=CARDS.filter(x=>x.status==='active').length;
+ const binCount=BINS.map(b=>[b,CARDS.filter(x=>x.bin===b.bin).length]).sort((a,b)=>b[1]-a[1]).slice(0,5),bmx=binCount[0][1];
+ const mix=DM.map(m=>[m,DEPS.filter(d=>d.method===m&&d.status==='completed').reduce((s,d)=>s+d.amt,0)]),mt=mix.reduce((s,x)=>s+x[1],0)||1;
+ return head('dash','dashSub',`<a class="btn" href="index.html" target="_blank" rel="noopener">${I('ext')}${t('userApp')}</a>`)+
+ `<div class="kpis k6">${kpi('wallet',t('k_float'),kfmt(float),`<span class="up">▲ 6.4%</span> ${t('vsLast')}`,'hero')}${kpi('trend',t('k_rev'),kfmt(rev),`<span class="up">▲ 12.1%</span> ${t('vsLast')}`)}${kpi('users',t('k_users'),num(USERS.length*137+18),t('newToday',{n:42}))}${kpi('card',t('k_cards'),num(act*61),t('newToday',{n:ISS.at(-1)[0]+ISS.at(-1)[1]}))}${kpi('din',t('k_dep'),kfmt(dToday.reduce((s,d)=>s+d.amt,0)+48210),`${dToday.length+57} tx`)}${kpi('dout',t('k_wd'),kfmt(WDS.filter(w=>w.status==='pending').reduce((s,w)=>s+w.amt,0)),`${c.wd} tx`)}</div>
+ <div class="g2"><section class="pan"><div class="ph2"><h2>${t('revChart')}</h2><span class="mute sm">${t('last30')}</span></div><div class="pb">${lineChart(REV)}</div></section>
+ <section class="pan"><div class="ph2"><h2>${t('queues')}</h2></div><div class="pb q">${[['idc','q_kyc','kyc',c.kyc],['din','q_dep','deposits',c.dep],['dout','q_wd','withdrawals',c.wd],['alert','q_risk','risk',c.risk],['chat','q_tk','support',c.tk]].map(([ic,l,r,n])=>`<a class="qi" href="#${r}"><i>${I(ic)}</i><span>${t(l)}</span><span class="n num">${n}</span>${I('chev')}</a>`).join('')}</div></section></div>
+ <div class="g2"><section class="pan"><div class="ph2"><h2>${t('issChart')}</h2><div class="lg2"><span><i style="background:#0f1d3d" class="bk"></i>${t('prepaid')}</span><span><i style="background:#ff6a00"></i>${t('debit')}</span><span>${t('last14')}</span></div></div><div class="pb">${barChart(ISS)}</div></section>
+ <section class="pan"><div class="ph2"><h2>${t('topBins')}</h2><a href="#bins" class="sm">${t('viewAll')}</a></div><div class="pb hb">${binCount.map(([b,n])=>`<div><div class="row"><span><b class="num">${b.bin}</b> <span class="mute">· ${b.net} ${t(b.type)}</span></span><span class="num">${n*61}</span></div><div class="meter ${b.type==='debit'?'b':''}"><i style="width:${n/bmx*100}%"></i></div></div>`).join('')}</div></section></div>
+ <div class="g2e"><section class="pan"><div class="ph2"><h2>${t('depMix')}</h2></div><div class="pb hb">${mix.map(([m,v])=>`<div><div class="row"><span>${m}</span><span class="num">${kfmt(v)} · ${Math.round(v/mt*100)}%</span></div><div class="meter"><i style="width:${v/mt*100}%"></i></div></div>`).join('')}</div></section>
+ <section class="pan"><div class="ph2"><h2>${t('recent')}</h2><a href="#audit" class="sm">${t('viewAll')}</a></div><div class="pb feed">${AUD.slice(0,6).map(a=>`<div>${av(staffName(a.by),a.by)}<div><b>${esc(staffName(a.by))}</b> <span class="mute">${t(a.k)}</span> <span class="hash">${esc(a.tg)}</span></div><span class="tm">${fd(a.time).slice(5)}</span></div>`).join('')}</div></section></div>`};
+
+/* users */
+V.users=()=>head('users','usersSub',`<button class="btn" data-act="csv" data-k="users">${I('down')}${t('export')}</button>`)+`<section class="pan">${tabs('users',[['all',t('all'),USERS.length],['pending',t('pending'),USERS.filter(u=>u.kyc==='pending').length],['frozen',t('frozen'),USERS.filter(u=>u.status==='frozen').length]],'all')}<div class="bar">${inp('uq',t('searchPh'))}${sel('ukyc',[['','KYC · '+t('all')],['verified',t('verified')],['pending',t('pending')],['rejected',t('rejected')],['none',t('none')]])}${sel('utype',[['',t('type')+' · '+t('all')],['personal',t('personal')],['business',t('business')]])}${sel('uct',[['',t('country')+' · '+t('all')],...CO.map(c=>[c,c])])}</div><div id="lst">${LIST.users()}</div></section>`;
+const usersF=()=>{const tb=S.tab.users||'all';return USERS.filter(u=>(tb==='all'||(tb==='pending'?u.kyc==='pending':u.status==='frozen'))&&match(fv('uq'),u.name,u.email,u.id,u.company)&&(!fv('ukyc')||u.kyc===fv('ukyc'))&&(!fv('utype')||u.type===fv('utype'))&&(!fv('uct')||u.ctry===fv('uct')))};
+LIST.users=()=>{const a=usersF();return T([t('user'),'ID',t('country'),'KYC',t('type'),[t('balance'),'r'],[t('cards_n'),'r'],t('joined'),t('status'),['','r']],slice('users',a).map(u=>`<tr><td>${uc(u)}</td><td class="hash">${u.id}</td><td>${u.ctry}</td><td>${sp(u.kyc)}</td><td>${t(u.type)}${u.company?`<br><small class="mute">${esc(u.company)}</small>`:''}</td><td class="r num">${money(u.bal)}</td><td class="r num">${u.cards}</td><td class="sm">${fdd(u.joined)}</td><td>${sp(u.status)}</td><td class="r"><div class="acts"><button class="btn s" data-act="user" data-id="${u.id}">${t('view')}</button><button class="btn s ${u.status==='active'?'danger':''}" data-act="ufz" data-id="${u.id}">${t(u.status==='active'?'freeze':'unfreeze')}</button></div></td></tr>`))+pager('users',a.length)};
+function userModal(id){const u=U(id);if(!u)return;const tb=S.utab;const cs=CARDS.filter(c=>c.uid===id);
+ const body=`<div class="uc" style="gap:14px">${av(u.name,u.id).replace('class="av"','class="av" style="width:52px;height:52px;font-size:18px;border-radius:50%;background:'+AVC[parseInt(u.id.slice(1))%AVC.length]+'"')}<div><b style="font-size:18px">${esc(u.name)}</b><small>${esc(u.email)} · <span class="hash">${u.id}</span></small><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${sp(u.status)}${sp(u.kyc)}<span class="chip">${u.tier}</span><span class="chip">${u.ctry}</span></div></div></div>
+ <div class="tabs" style="padding:0">${[['profile',t('profile')],['wallet',t('wallet')],['cards',t('cards_n')+' ('+cs.length+')'],['limits',t('limits')]].map(([v,l])=>`<button aria-selected="${tb===v}" data-act="utab" data-v="${v}" data-id="${id}">${l}</button>`).join('')}</div>
+ ${tb==='profile'?`<dl class="kv"><dt>${t('type')}</dt><dd>${t(u.type)}${u.company?' · '+esc(u.company):''}</dd><dt>${t('dob')}</dt><dd>${u.dob}</dd><dt>${t('docNo')}</dt><dd class="hash">${u.docNo}</dd><dt>${t('joined')}</dt><dd>${fd(u.joined)}</dd><dt>${t('lastLogin')}</dt><dd>${fd(u.last)} · 113.161.${ri(1,250)}.${ri(1,250)}</dd><dt>${t('riskScore')}</dt><dd><div class="risk" style="justify-content:flex-end"><div class="meter" style="max-width:140px"><i style="width:${u.risk}%;background:${u.risk>60?'var(--bad)':u.risk>35?'var(--warn)':'var(--ok)'}"></i></div><b class="num">${u.risk}</b></div></dd></dl>`:''}
+ ${tb==='wallet'?`<div class="kpis" style="margin:0">${kpi('wallet',t('main'),money(u.bal))}${kpi('card',t('vccW'),money(u.cardBal))}</div><button class="btn pri" data-act="uadj" data-id="${id}">${I('coin')}${t('adjust')}</button>`:''}
+ ${tb==='cards'?(cs.length?`<div class="scroll"><table><thead><tr><th>${t('card')}</th><th>${t('type')}</th><th class="r">${t('balance')}</th><th>${t('status')}</th></tr></thead><tbody>${cs.slice(0,8).map(c=>`<tr><td><button class="lnk hash" data-act="card" data-id="${c.id}">${mask(c.num)}</button></td><td>${c.net} ${t(c.type)}</td><td class="r num">${money(c.bal)}</td><td>${sp(c.status)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="mute">${t('noData')}</p>`):''}
+ ${tb==='limits'?`<form data-form="ulim" data-id="${id}" class="fg"><label class="f">${t('lim_day')}<input class="in" name="day" type="number" min="0" value="${u.lim.day}"></label><label class="f">${t('lim_dep')}<input class="in" name="dep" type="number" min="0" value="${u.lim.dep}"></label><label class="f">${t('lim_cards')}<input class="in" name="cards" type="number" min="0" value="${u.lim.cards}"></label><div style="align-self:end"><button class="btn pri" style="width:100%">${t('save')}</button></div></form>`:''}
+ <div class="acts" style="justify-content:flex-start;border-top:1px solid var(--line);padding-top:14px"><button class="btn s" data-act="uimp" data-id="${id}">${I('eye')}${t('impersonate')}</button><button class="btn s" data-act="u2fa" data-id="${id}">${I('key')}${t('reset2fa')}</button><button class="btn s ${u.status==='active'?'danger':''}" data-act="ufz" data-id="${id}">${I('lock')}${t(u.status==='active'?'freeze':'unfreeze')}</button></div>`;
+ modal(t('user'),body,true)}
+
+/* kyc */
+V.kyc=()=>{const tb=S.tab.kyc||'pending';const a=USERS.filter(u=>tb==='pending'?u.kyc==='pending':tb==='approved'?u.kyc==='verified':u.kyc==='rejected').sort((a,b)=>tb==='pending'?a.sub-b.sub:b.sub-a.sub);
+ return head('kyc','kycSub')+`<section class="pan">${tabs('kyc',[['pending',t('pending'),USERS.filter(u=>u.kyc==='pending').length],['approved',t('approved')],['rejected',t('rejected')]],'pending')}
+ ${tb==='pending'?(a.length?`<div class="kycg">${a.map(u=>`<article class="kc"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">${uc(u)}<span class="mode-tag">${u.type==='business'?'KYB':'KYC'}</span></div>
+ <div class="docs">${(u.type==='business'?[['d_reg','bill'],['d_ubo','bill'],['d_id','']]:[['d_id',''],['d_selfie','selfie'],['d_poa','bill']]).map(([k,c])=>`<button class="doc ${c}" data-act="doc" data-id="${u.id}" data-k="${k}" data-c="${c}" aria-label="${t(k)}"><span>${t(k)}</span></button>`).join('')}</div>
+ <dl class="kv"><dt>${u.type==='business'?t('company'):t('dob')}</dt><dd>${u.type==='business'?esc(u.company):u.dob}</dd><dt>${t('country')}</dt><dd>${u.ctry}</dd><dt>${t('docNo')}</dt><dd class="hash">${u.docNo}</dd><dt>${t('submitted')}</dt><dd>${fd(u.sub)}</dd></dl>
+ <div class="risk"><span class="mute">${t('riskScore')}</span><div class="meter"><i style="width:${u.risk}%;background:${u.risk>60?'var(--bad)':u.risk>35?'var(--warn)':'var(--ok)'}"></i></div><b class="num">${u.risk}</b></div>
+ <div class="acts" style="justify-content:stretch"><button class="btn" style="flex:1" data-act="kycno" data-id="${u.id}">${t('reject')}</button><button class="btn pri" style="flex:1" data-act="kycok" data-id="${u.id}">${I('check')}${t('approve')}</button></div></article>`).join('')}</div>`:`<p class="mute" style="padding:40px;text-align:center">${t('noData')}</p>`)
+ :T([t('user'),t('type'),t('country'),t('submitted'),t('status')],slice('kyc'+tb,a).map(u=>`<tr><td>${uc(u)}</td><td>${u.type==='business'?'KYB':'KYC'}</td><td>${u.ctry}</td><td class="sm">${fd(u.sub)}</td><td>${sp(u.kyc)}</td></tr>`))+pager('kyc'+tb,a.length)}</section>`};
+
+/* cards */
+V.cards=()=>head('cards','cardsSub',`<button class="btn" data-act="csv" data-k="cards">${I('down')}${t('export')}</button>`)+`<div class="kpis">${kpi('card',t('active'),num(CARDS.filter(c=>c.status==='active').length))}${kpi('lock',t('frozen'),num(CARDS.filter(c=>c.status==='frozen').length))}${kpi('wallet',t('balance'),kfmt(CARDS.reduce((s,c)=>s+c.bal,0)))}${kpi('trend',t('spent'),kfmt(CARDS.reduce((s,c)=>s+c.spent,0)))}</div><section class="pan"><div class="bar">${inp('cq',t('searchPh'))}${sel('cst',[['',t('status')+' · '+t('all')],['active',t('active')],['frozen',t('frozen')],['cancelled',t('cancelled')]])}${sel('ctp',[['',t('type')+' · '+t('all')],['prepaid',t('prepaid')],['debit',t('debit')]])}${sel('cbin',[['','BIN · '+t('all')],...BINS.map(b=>[b.bin,b.bin+' · '+b.net])])}</div><div id="lst">${LIST.cards()}</div></section>`;
+const cardsF=()=>CARDS.filter(c=>match(fv('cq'),c.num,c.holder,c.id,c.uid,U(c.uid)?.email)&&(!fv('cst')||c.status===fv('cst'))&&(!fv('ctp')||c.type===fv('ctp'))&&(!fv('cbin')||c.bin===fv('cbin')));
+LIST.cards=()=>{const a=cardsF();return T([t('card'),t('holder'),'BIN',t('type'),[t('balance'),'r'],[t('spent'),'r'],t('created'),t('status'),['','r']],slice('cards',a).map(c=>`<tr><td><button class="lnk hash" data-act="card" data-id="${c.id}">${mask(c.num)}</button></td><td>${uc(U(c.uid))}</td><td class="hash">${c.bin}</td><td>${c.net} · ${t(c.type)}</td><td class="r num">${money(c.bal)}</td><td class="r num">${money(c.spent)}</td><td class="sm">${fdd(c.created)}</td><td>${sp(c.status)}</td><td class="r"><div class="acts">${c.status==='cancelled'?'':`<button class="btn s" data-act="cfz" data-id="${c.id}">${t(c.status==='active'?'freeze':'unfreeze')}</button><button class="btn s danger" data-act="ctm" data-id="${c.id}">${t('terminate')}</button>`}</div></td></tr>`))+pager('cards',a.length)};
+function cardModal(id){const c=CARDS.find(x=>x.id===id),u=U(c.uid);
+ const tx=Array.from({length:5},(_,i)=>({m:MER[(parseInt(id.slice(1))+i*3)%MER.length],a:r2(((parseInt(id.slice(-3))*7+i*131)%900)+9.9),tm:ago(i,i*3+1)}));
+ modal(t('card'),`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center"><div class="mini ${c.type==='debit'?'blue':''} ${c.status}"><div class="lg">${LOGOW()}Woopay<span style="margin-inline-start:auto;font-size:11px;opacity:.8">${t(c.type)}</span></div><div class="pn">${c.num.replace(/(\d{4})(?=\d)/g,'$1 ').replace(/^(\d{4} \d{2})\d{2} \d{4}/,'$1•• ••••')}</div><div class="bt"><span>${esc(c.holder)}<br>${c.exp}</span><b>${c.net}</b></div></div>
+ <dl class="kv" style="flex:1;min-width:220px"><dt>ID</dt><dd class="hash">${c.id}</dd><dt>${t('user')}</dt><dd>${esc(u.name)}</dd><dt>BIN</dt><dd class="hash">${c.bin}</dd><dt>${t('balance')}</dt><dd class="num">${money(c.bal)}</dd><dt>${t('spent')}</dt><dd class="num">${money(c.spent)}</dd><dt>${t('status')}</dt><dd>${sp(c.status)}</dd></dl></div>
+ <h3>${t('recentTx')}</h3><div class="scroll"><table><thead><tr><th>${t('merchant')}</th><th>${t('time')}</th><th class="r">${t('amount')}</th></tr></thead><tbody>${tx.map(x=>`<tr><td>${x.m}</td><td class="sm">${fd(x.tm)}</td><td class="r num">-${money(x.a)}</td></tr>`).join('')}</tbody></table></div>
+ ${c.status==='cancelled'?'':`<div class="acts"><button class="btn" data-act="cfz" data-id="${c.id}">${I('lock')}${t(c.status==='active'?'freeze':'unfreeze')}</button><button class="btn danger" data-act="ctm" data-id="${c.id}">${t('terminate')}</button></div>`}`,true)}
+
+/* bins */
+V.bins=()=>head('bins','binsSub',`<button class="btn pri" data-act="binedit">${I('plus')}${t('addBin')}</button>`)+`<div class="binsg" style="margin-bottom:16px">${BINS.map((b,i)=>`<article class="binc"><div class="binh ${b.type==='debit'?'blue':''}"><div class="tp"><span style="display:flex;align-items:center;gap:6px;font-weight:700">${LOGOW()}Woopay</span><span class="net">${b.net}</span></div><div class="bn" style="margin:18px 0 8px">${b.bin} ••</div><div class="tp"><span>${t(b.type)} · ${b.cur} · ${b.reg}</span><span>${num(CARDS.filter(c=>c.bin===b.bin).length*61)} ${t('issued').toLowerCase()}</span></div></div>
+ <div class="binb"><dl class="kv"><dt>${t('openFee')}</dt><dd class="num">${money(b.open)}</dd><dt>${t('topFee')}</dt><dd class="num">${b.top}%</dd><dt>${t('monthFee')}</dt><dd class="num">${money(b.month)}</dd></dl><div class="setr" style="padding:8px 0 0;border-top:1px solid var(--line)"><span class="sm" style="font-weight:600">${t('enabled')}</span>${sw('bin'+i,b.on,`data-bin="${i}"`)}</div><button class="btn s" data-act="binedit" data-i="${i}">${t('editBin')}</button></div></article>`).join('')}</div>
+ <section class="pan"><div class="ph2"><h2>${t('gFees')}</h2></div><form class="pb fg" data-form="fees">${[['depC',t('f_depC'),'%'],['depB',t('f_depB'),'%'],['wd',t('f_wd'),'%'],['wdFix',t('f_wdFix'),'$'],['fx',t('f_fx'),'%']].map(([k,l,u])=>`<label class="f">${l} <span class="mute">(${u})</span><input class="in" type="number" step="0.01" min="0" name="${k}" value="${FEES[k]}"></label>`).join('')}<div style="align-self:end"><button class="btn pri" style="width:100%">${t('save')}</button></div></form></section>`;
+function binModal(i){const b=i!=null?BINS[i]:{bin:'',net:'Mastercard',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.5,month:0,on:true};
+ modal(t(i!=null?'editBin':'addBin'),`<form data-form="bin" data-i="${i??''}" class="fg"><label class="f">BIN<input class="in hash" name="bin" value="${b.bin}" inputmode="numeric" maxlength="6" ${i!=null?'readonly':''} required></label><label class="f">${t('network')}<select class="in" name="net">${opts([['Mastercard','Mastercard'],['Visa','Visa']],b.net)}</select></label><label class="f">${t('type')}<select class="in" name="type">${opts([['prepaid',t('prepaid')],['debit',t('debit')]],b.type)}</select></label><label class="f">${t('currency')}<select class="in" name="cur">${opts([['USD','USD'],['HKD','HKD'],['EUR','EUR']],b.cur)}</select></label><label class="f">${t('region')}<select class="in" name="reg">${opts(['US','HK','GB','SG'].map(x=>[x,x]),b.reg)}</select></label><label class="f">${t('openFee')} ($)<input class="in" type="number" step="0.01" min="0" name="open" value="${b.open}"></label><label class="f">${t('topFee')} (%)<input class="in" type="number" step="0.01" min="0" name="top" value="${b.top}"></label><label class="f">${t('monthFee')} ($)<input class="in" type="number" step="0.01" min="0" name="month" value="${b.month}"></label><div class="acts" style="grid-column:1/-1"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn pri">${t('save')}</button></div></form>`,true)}
+
+/* deposits / withdrawals */
+function fundsView(kind){const D=kind==='dep'?DEPS:WDS,k=kind==='dep'?'deposits':'withdrawals',tb=S.tab[k]||'pending';const pend=D.filter(d=>d.status==='pending'),today=D.filter(d=>d.status==='completed'&&NOW-d.time<864e5);
+ return head(k,kind==='dep'?'depSub':'wdSub',`<button class="btn" data-act="csv" data-k="${k}">${I('down')}${t('export')}</button>`)+`<div class="kpis">${kpi('refresh',t('pending'),num(pend.length))}${kpi('wallet',t('pendAmt'),money(pend.reduce((s,d)=>s+d.amt,0)))}${kpi('check',t('todayDone'),num(today.length+(kind==='dep'?57:31)))}${kpi('cal',t('avgTime'),kind==='dep'?'6 min':'18 min')}</div>
+ <section class="pan">${tabs(k,[['pending',t('pending'),pend.length],['completed',t('completed')],['rejected',t('rejected')],['all',t('all')]],'pending')}<div class="bar">${inp(kind+'q',t('searchPh'))}${sel(kind+'m',[['',t('method')+' · '+t('all')],...[...new Set(D.map(d=>d.method))].map(m=>[m,m])])}</div><div id="lst">${LIST[k]()}</div></section>`}
+const fundsF=kind=>{const D=kind==='dep'?DEPS:WDS,tb=S.tab[kind==='dep'?'deposits':'withdrawals']||'pending';return D.filter(d=>(tb==='all'||d.status===tb)&&match(fv(kind+'q'),d.id,d.ref,d.addr,U(d.uid)?.email,U(d.uid)?.name)&&(!fv(kind+'m')||d.method===fv(kind+'m'))).sort((a,b)=>b.time-a.time)};
+V.deposits=()=>fundsView('dep');V.withdrawals=()=>fundsView('wd');
+LIST.deposits=()=>{const a=fundsF('dep'),rows=slice('deposits',a),pend=rows.filter(d=>d.status==='pending');
+ return T([pend.length?`<input type="checkbox" class="ck" data-act="selall" aria-label="all" ${pend.length&&pend.every(d=>S.sel.has(d.id))?'checked':''}>`:'',t('user'),t('method'),[t('amount'),'r'],t('ref'),t('confS'),t('time'),t('status'),['','r']],rows.map(d=>`<tr><td>${d.status==='pending'?`<input type="checkbox" class="ck" data-act="selone" data-id="${d.id}" ${S.sel.has(d.id)?'checked':''} aria-label="${d.id}">`:''}</td><td>${uc(U(d.uid))}</td><td class="nw">${d.method}<br><small class="hash mute">${d.id}</small></td><td class="r num">${money(d.amt)}<br><small class="mute">${t('fee')} ${money(d.fee)}</small></td><td class="hash">${d.ref}</td><td>${d.conf==null?'—':`<span class="num ${d.conf>=20?'up':''}">${d.conf}/20</span>`}</td><td class="sm">${fd(d.time).slice(5)}</td><td>${sp(d.status)}</td><td class="r">${d.status==='pending'?`<div class="acts"><button class="btn s" data-act="depno" data-id="${d.id}">${t('reject')}</button><button class="btn s pri" data-act="depok" data-id="${d.id}">${t('approve')}</button></div>`:''}</td></tr>`))+(S.sel.size?`<div class="sel"><span>${t('selected',{n:S.sel.size})}</span><button class="btn s pri" data-act="bulkdep">${I('check')}${t('approveSel')}</button></div>`:'')+pager('deposits',a.length)};
+LIST.withdrawals=()=>{const a=fundsF('wd');return T([t('user'),t('method'),[t('amount'),'r'],t('address'),t('riskScore'),t('time'),t('status'),['','r']],slice('withdrawals',a).map(d=>`<tr><td>${uc(U(d.uid))}</td><td class="nw">${d.method}<br><small class="hash mute">${d.id}</small></td><td class="r num">${money(d.amt)}<br><small class="mute">${t('fee')} ${money(d.fee)}</small></td><td class="hash">${d.addr}${d.hash?`<br><span class="mute">↳ ${esc(d.hash)}</span>`:''}</td><td><div class="risk" style="min-width:90px"><div class="meter"><i style="width:${d.risk}%;background:${d.risk>60?'var(--bad)':d.risk>35?'var(--warn)':'var(--ok)'}"></i></div><b class="num">${d.risk}</b></div></td><td class="sm">${fd(d.time).slice(5)}</td><td>${sp(d.status)}</td><td class="r">${d.status==='pending'?`<div class="acts"><button class="btn s" data-act="wdno" data-id="${d.id}">${t('reject')}</button><button class="btn s pri" data-act="wdok" data-id="${d.id}">${t('approve')}</button></div>`:''}</td></tr>`))+pager('withdrawals',a.length)};
+
+/* risk */
+V.risk=()=>{const tb=S.tab.risk||'alerts';return head('risk','riskSub')+`<section class="pan">${tabs('risk',[['alerts',t('alerts'),ALERTS.filter(a=>a.status==='open').length],['cb',t('chargebacks'),CBS.filter(c=>c.status==='open').length],['rules',t('rules')]],'alerts')}
+ ${tb==='alerts'?`<div class="bar">${sel('asev',[['',t('sev')+' · '+t('all')],['high',t('high')],['med',t('med')],['low',t('low')]])}${sel('ast',[['open',t('open')],['',t('status')+' · '+t('all')],['resolved',t('resolved')],['escalated',t('escalated')]])}</div><div id="lst">${LIST.risk()}</div>`:''}
+ ${tb==='cb'?T(['ID',t('card'),t('merchant'),[t('amount'),'r'],t('cbReason'),t('deadline'),t('status'),['','r']],CBS.map(c=>`<tr><td class="hash">${c.id}</td><td><button class="lnk hash" data-act="card" data-id="${c.cid}">${mask(CARDS.find(x=>x.id===c.cid).num)}</button></td><td>${c.mer}</td><td class="r num">${money(c.amt)}</td><td class="sm">${c.code}</td><td class="sm ${c.status==='open'&&c.dl-NOW<3*864e5?'dn':''}">${fdd(c.dl)}</td><td>${sp(c.status)}</td><td class="r">${c.status==='open'?`<div class="acts"><button class="btn s" data-act="cbacc" data-id="${c.id}">${t('accept')}</button><button class="btn s pri" data-act="cbdis" data-id="${c.id}">${t('dispute')}</button></div>`:''}</td></tr>`)):''}
+ ${tb==='rules'?`<form data-form="rules">${T([t('rule'),t('threshold'),t('action'),[t('enabled'),'r']],RULES.map((r,i)=>`<tr><td><b>${t(r.k)}</b></td><td><input class="in" style="max-width:130px;min-height:38px" type="number" min="1" name="th${i}" value="${r.th}" aria-label="${t('threshold')}"></td><td><select class="in" style="max-width:200px;min-height:38px" name="act${i}" aria-label="${t('action')}">${opts(['a_alert','a_block','a_freeze'].map(x=>[x,t(x)]),r.act)}</select></td><td class="r"><label class="sw" style="display:inline-block"><input type="checkbox" name="on${i}" ${r.on?'checked':''} aria-label="${t('enabled')}"><i></i></label></td></tr>`))}<div class="pgr" style="justify-content:flex-end"><button class="btn pri">${t('save')}</button></div></form>`:''}</section>`};
+LIST.risk=()=>{const st=S.f.ast??'open';const a=ALERTS.filter(x=>(!fv('asev')||x.sev===fv('asev'))&&(!st||x.status===st));
+ return T([t('sev'),t('rule'),t('user'),t('card'),[t('amount'),'r'],t('time'),t('status'),['','r']],slice('risk',a).map(x=>`<tr><td>${sp(x.sev)}</td><td style="min-width:190px">${t(x.rule)}</td><td>${uc(U(x.uid))}</td><td><button class="lnk hash" data-act="card" data-id="${x.cid}">${mask(CARDS.find(c=>c.id===x.cid).num)}</button><br><small class="mute">${x.mer}</small></td><td class="r num">${money(x.amt)}</td><td class="sm">${fd(x.time).slice(5)}</td><td>${sp(x.status)}</td><td class="r" style="min-width:200px">${x.status==='open'?`<div class="acts" style="flex-wrap:wrap"><button class="btn s" data-act="alres" data-id="${x.id}">${t('resolve')}</button><button class="btn s" data-act="alesc" data-id="${x.id}">${t('escalate')}</button><button class="btn s danger" data-act="alfz" data-id="${x.id}">${t('freezeCard')}</button></div>`:''}</td></tr>`))+pager('risk',a.length)};
+
+/* support */
+V.support=()=>{const st=S.tab.support||'open';const a=TKS.filter(x=>st==='all'||x.status===st).sort((a,b)=>b.time-a.time);if(!S.tk||!a.find(x=>x.id===S.tk))S.tk=innerWidth>900?a[0]?.id:null;const tk=TKS.find(x=>x.id===S.tk);
+ const li=['en','ru','zh'].indexOf(L);
+ return head('support','supSub')+`<section class="pan" style="overflow:hidden">${tabs('support',[['open',t('open'),TKS.filter(x=>x.status==='open').length],['waiting',t('waiting')],['closed',t('closed')],['all',t('all')]],'open')}<div class="supg"><div class="tl"><div class="lst">${a.map(x=>{const u=U(x.uid);return `<button class="ti ${x.id===S.tk?'on':''}" data-act="tk" data-id="${x.id}"><div class="r1"><span class="hash">${x.id} · ${t(x.cat)}</span><span>${fd(x.time).slice(5)}</span></div><b>${esc(x.subj[li])}</b><div class="r1"><span>${esc(u.name)}</span>${sp(x.prio)}</div></button>`}).join('')||`<p class="mute" style="padding:24px">${t('noData')}</p>`}</div></div>
+ <div class="conv">${tk?`<div class="ph2" style="padding-bottom:12px;border-bottom:1px solid var(--line)"><div><h2>${esc(tk.subj[li])}</h2><p class="mute sm">${tk.id} · ${esc(U(tk.uid).name)} · ${esc(U(tk.uid).email)}</p></div><div class="acts"><select class="in" style="width:auto;min-height:38px" data-act-change="tkas" data-id="${tk.id}" aria-label="${t('assign')}">${opts([['','— '+t('assign')],...STAFF.filter(s=>s.on).map(s=>[s.id,s.name])],tk.as)}</select><select class="in" style="width:auto;min-height:38px" data-act-change="tkst" data-id="${tk.id}" aria-label="${t('status')}">${opts([['open',t('open')],['waiting',t('waiting')],['closed',t('closed')]],tk.status)}</select></div></div>
+ <div class="msgs" id="msgs">${tk.msgs.map(m=>`<div class="msg ${m.f==='a'?'me':m.f==='n'?'note':''}">${esc(m.x)}<small>${m.f==='u'?esc(U(tk.uid).name):esc(staffName(m.by))}${m.f==='n'?' · '+t('internal'):''} · ${fd(m.tm)}</small></div>`).join('')}</div>
+ <form class="reply" data-form="reply" data-id="${tk.id}"><div class="cann">${['can1','can2','can3'].map(c=>`<button type="button" data-act="canned" data-k="${c}t">${t(c)}</button>`).join('')}</div><textarea class="in" name="x" id="rx" placeholder="${t('replyPh')}" required></textarea><div class="acts" style="justify-content:space-between"><label class="sm" style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="ck" name="note"> ${t('internal')}</label><button class="btn pri">${I('send')}${t('sendReply')}</button></div></form>`:`<p class="mute" style="padding:40px;text-align:center">${t('pickTk')}</p>`}</div></div></section>`};
+
+/* broadcast */
+V.broadcast=()=>{const d=S.bc||(S.bc={title:t('bcPh1'),body:t('bcPh2'),au:'au_all',ch:'ch_app'});
+ return head('broadcast','bcSub')+`<div class="g2"><section class="pan"><div class="ph2"><h2>${t('compose')}</h2></div><form class="pb" style="display:grid;gap:14px" data-form="bc"><div class="fg"><label class="f">${t('audience')}<select class="in" name="au" data-act-change="bcp">${opts(['au_all','au_ver','au_biz','au_kyc'].map(x=>[x,t(x)+' · '+num(audN(x)*137)]),d.au)}</select></label><label class="f">${t('channel')}<select class="in" name="ch" data-act-change="bcp">${opts(['ch_app','ch_mail','ch_both'].map(x=>[x,t(x)]),d.ch)}</select></label></div><label class="f">${t('title')}<input class="in" name="title" maxlength="80" value="${esc(d.title)}" data-bcp></label><label class="f">${t('message')}<textarea class="in" name="body" maxlength="400" rows="4" data-bcp>${esc(d.body)}</textarea></label><div class="acts"><button class="btn pri">${I('mega')}${t('sendNow')}</button></div></form></section>
+ <section class="pan"><div class="ph2"><h2>${t('preview')}</h2><span class="mode-tag">${t(d.ch)}</span></div><div class="pb"><div class="prev"><div class="nt"><i>${I('bell')}</i><div><b id="pvt">${esc(d.title)}</b><p class="sm mute" id="pvb" style="margin-top:4px">${esc(d.body)}</p><small class="mute">Woopay · ${t('sent')} ${fd(new Date()).slice(11)}</small></div></div></div></div></section></div>
+ <section class="pan"><div class="ph2" style="padding-bottom:14px"><h2>${t('history')}</h2></div>${T(['ID',t('title'),t('audience'),t('channel'),[t('recips'),'r'],t('sent')],BCS.map(b=>`<tr><td class="hash">${b.id}</td><td><b>${esc(b.title)}</b></td><td>${t(b.au)}</td><td>${t(b.ch)}</td><td class="r num">${num(b.n)}</td><td class="sm">${fd(b.time)}</td></tr>`))}</section>`};
+
+/* staff */
+V.staff=()=>head('staff','staffSub',`<button class="btn pri" data-act="invite">${I('plus')}${t('invite')}</button>`)+`<section class="pan" style="margin-bottom:14px">${T([t('name'),t('role'),t('twofa'),t('lastLogin'),t('status'),['','r']],STAFF.map(s=>`<tr><td><div class="uc">${av(s.name,s.id)}<div><b>${esc(s.name)}${s.id===ME().id?' <span class="chip">you</span>':''}</b><small>${esc(s.email)}</small></div></div></td><td>${s.id===ME().id||s.role==='ro_super'?`<span class="chip">${t(s.role)}</span>`:`<select class="in" style="width:auto;min-height:36px;font-size:13px" data-act-change="srole" data-id="${s.id}" aria-label="${t('role')}">${opts(ROLES.filter(r=>r!=='ro_super').map(r=>[r,t(r)]),s.role)}</select>`}</td><td>${s.fa?pill('on','ok'):pill('off','warn')}</td><td class="sm">${fd(s.last)}</td><td>${s.on?sp('active'):pill('disabled','')}</td><td class="r">${s.id===ME().id||s.role==='ro_super'?'':`<button class="btn s ${s.on?'danger':''}" data-act="stog" data-id="${s.id}">${t(s.on?'disable':'enable')}</button>`}</td></tr>`))}</section>
+ <section class="pan"><div class="ph2"><h2>${t('perms')}</h2><span class="mute sm">${t('superLock')}</span></div><form data-form="perms" style="margin-top:12px">${T([t('action'),...ROLES.map(r=>t(r))],PERMS.map(p=>`<tr><td>${t(p)}</td>${ROLES.map(r=>`<td><input type="checkbox" name="${r}|${p}" ${MX[r].includes(p)?'checked':''} ${r==='ro_super'?'disabled':''} aria-label="${t(r)} · ${t(p)}"></td>`).join('')}</tr>`),'mx')}<div class="pgr" style="justify-content:flex-end"><button class="btn pri">${t('save')}</button></div></form></section>`;
+
+/* audit */
+V.audit=()=>head('audit','auditSub',`<button class="btn" data-act="csv" data-k="audit">${I('down')}${t('export')}</button>`)+`<section class="pan"><div class="bar">${inp('aq',t('search'))}${sel('aby',[['',t('allAdmins')],...STAFF.map(s=>[s.id,s.name])])}${sel('ak',[['',t('allActs')],...[...new Set(AUD.map(a=>a.k))].map(k=>[k,t(k)])])}</div><div id="lst">${LIST.audit()}</div></section>`;
+const audF=()=>AUD.filter(a=>(!fv('aby')||a.by===fv('aby'))&&(!fv('ak')||a.k===fv('ak'))&&match(fv('aq'),a.tg,t(a.k),staffName(a.by)));
+LIST.audit=()=>{const a=audF();return T([t('time'),t('admin'),t('action'),t('target'),'IP'],slice('audit',a,12).map(x=>`<tr><td class="sm">${fd(x.time)}</td><td><div class="uc">${av(staffName(x.by),x.by)}<b>${esc(staffName(x.by))}</b></div></td><td>${t(x.k)}</td><td class="hash">${esc(x.tg)}</td><td class="hash mute">${x.ip}</td></tr>`))+pager('audit',a.length,12)};
+
+/* settings */
+V.settings=()=>head('settings','setSub')+`<form data-form="set"><div class="g2e"><section class="pan"><div class="ph2"><h2>${t('plat')}</h2></div><div class="pb setg">${[['maint','maintP'],['reg','regP'],['capt','captP'],['kycReq','kycReqP']].map(([k,p])=>`<div class="setr"><div><b>${t(k)}</b><p>${t(p)}</p></div><label class="sw"><input type="checkbox" name="${k}" ${SET[k]?'checked':''} aria-label="${t(k)}"><i></i></label></div>`).join('')}</div></section>
+ <section class="pan"><div class="ph2"><h2>${t('lims')}</h2></div><div class="pb fg">${[['minDep'],['minWd'],['wdDay'],['autoWd']].map(([k])=>`<label class="f">${t(k)} ($)<input class="in" type="number" min="0" name="${k}" value="${SET[k]}"></label>`).join('')}</div>
+ <div class="ph2" style="padding-top:4px"><h2>${t('sec')}</h2></div><div class="pb" style="display:grid;gap:14px"><label class="f">${t('sess')}<input class="in" type="number" min="5" max="240" name="sess" value="${SET.sess}"></label><label class="f">${t('ipw')} <span class="mute">${t('ipwP')}</span><textarea class="in hash" name="ipw" rows="3" placeholder="203.0.113.0/24">${esc(SET.ipw)}</textarea></label></div></section></div>
+ <div class="acts"><button class="btn pri">${t('save')}</button></div></form>`;
+
+/* ---------- shell ---------- */
+const NAV=[['s_over',[['dash','home']]],['s_cust',[['users','users'],['kyc','idc','kyc']]],['s_cards',[['cards','card'],['bins','layers']]],['s_funds',[['deposits','din','dep'],['withdrawals','dout','wd']]],['s_risk',[['risk','shield','risk']]],['s_sup',[['support','chat','tk'],['broadcast','mega']]],['s_sys',[['staff','key'],['audit','list'],['settings','gear']]]];
+function shell(){const r=S.route,c=CNT();
+ $('#sb').innerHTML=`<a class="brand" href="#dash">${LOGO()}<span class="lbl">Woopay <span class="mode-tag" style="font-family:Inter;font-size:10px;vertical-align:middle">ADMIN</span></span></a>${NAV.map(([s,items])=>`<div class="sec">${t(s)}</div>${items.map(([k,ic,b])=>`<a class="nv ${r===k?'on':''}" href="#${k}" title="${t(k)}" ${r===k?'aria-current="page"':''}>${I(ic)}<span class="lbl">${t(k)}</span>${b&&c[b]?`<span class="badge">${c[b]}</span>`:''}</a>`).join('')}`).join('')}<div class="sbf"><a class="nv" href="index.html" target="_blank" rel="noopener">${I('ext')}<span class="lbl">${t('userApp')}</span></a></div>`;
+ const me=ME(),n=[c.kyc&&['kyc','idc',t('nKyc',{n:c.kyc})],c.dep&&['deposits','din',t('nDep',{n:c.dep})],c.wd&&['withdrawals','dout',t('nWd',{n:c.wd})],c.riskH&&['risk','alert',t('nRisk',{n:c.riskH})],c.tk&&['support','chat',t('nTk',{n:c.tk})]].filter(Boolean);
+ $('#hd').innerHTML=`<button class="ic mob" data-act="sb-open" aria-label="${t('menu')}">${I('menu')}</button><button class="ic" data-act="col" aria-label="${t('collapse')}" style="display:${innerWidth>900?'':'none'}">${I('side')}</button>
+ <div class="srch wrapd" id="srch">${I('search')}<input class="in" id="gq" type="search" placeholder="${t('searchPh')}" aria-label="${t('search')}" autocomplete="off"><div class="dd" id="gres" hidden></div></div>
+ <div class="hsp"><span class="envp">${t('demo')}</span><button class="ic msr" data-act="msr" aria-label="${t('search')}">${I('search')}</button><select class="in" style="width:auto;min-height:44px" data-act-change="lang" aria-label="${t('lang')}">${opts([['en','EN'],['ru','RU'],['zh','中文']],L)}</select><button class="ic" data-act="theme" aria-label="${t('theme')}">${I(document.documentElement.dataset.theme==='dark'?'sun':'moon')}</button>
+ <div class="wrapd"><button class="ic" data-act="dd" data-k="ntf" aria-label="${t('notif')}" aria-expanded="false">${I('bell')}${n.length?`<span class="dot">${n.length}</span>`:''}</button><div class="dd" id="ntf" hidden>${n.map(([h,ic,x])=>`<a class="di" href="#${h}"><span class="qi" style="padding:0;border:0;background:none"><i>${I(ic)}</i></span><span>${x}</span></a>`).join('')||`<p class="mute" style="padding:12px">${t('noData')}</p>`}</div></div>
+ <div class="wrapd"><button class="usr" data-act="dd" data-k="um" aria-expanded="false">${av(me.name,me.id).replace('class="av"','class="av" style="border-radius:10px;background:linear-gradient(135deg,#ff7a1a,#c2410c)"')}<span class="lbl" style="text-align:start"><b style="font-size:14px;display:block;line-height:1.2">${esc(me.name)}</b><span class="adm-role">${t(me.role)}</span></span></button><div class="dd" id="um" hidden style="min-width:240px"><div style="padding:10px"><b>${esc(me.name)}</b><div class="mute sm">${esc(me.email)}</div></div><a class="di" href="#staff">${I('key')}<span>${t('staff')}</span></a><a class="di" href="#settings">${I('gear')}<span>${t('settings')}</span></a><button class="di" data-act="logout" style="color:var(--bad)">${I('logout')}<span>${t('signOut')}</span></button></div></div></div>`}
+function render(){document.documentElement.lang=L==='zh'?'zh-CN':L;
+ if(!S.me){$('#app').hidden=true;$('#auth').hidden=false;renderAuth();return}
+ $('#auth').hidden=true;$('#auth').innerHTML='';$('#app').hidden=false;
+ let r=location.hash.slice(1)||'dash';if(!V[r])r='dash';if(S.route!==r){S.sel.clear()}S.route=r;document.title=t(r)+' · Woopay Admin';
+ shell();$('#main').innerHTML=V[r]();const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
+const relist=()=>{const el=$('#lst');if(el&&LIST[S.route]){el.innerHTML=LIST[S.route]()}else render()};
+function renderAuth(){document.title='Woopay Admin';$('#auth').innerHTML=`<div class="aauth"><form class="abox" data-form="login"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="brand">${LOGOW()}Woopay</span><select class="in" style="width:auto;min-height:40px" data-act-change="lang" aria-label="${t('lang')}">${opts([['en','EN'],['ru','RU'],['zh','中文']],L)}</select></div><span class="shield">${I('shield')}${t('adminConsole')}</span><div><h1 style="font-size:26px">${t('signInAdmin')}</h1><p class="mute" style="margin-top:6px">${t('signInSub')}</p></div>
+ <label class="f">${t('email')}<input class="in" name="email" type="email" value="admin@woopay.example" autocomplete="username"></label><label class="f">${t('password')}<input class="in" name="pw" type="password" value="woopay-demo" autocomplete="current-password"></label><label class="f">${t('otp')}<input class="in otp" name="otp" inputmode="numeric" maxlength="6" value="246810" autocomplete="one-time-code"></label>
+ <button class="btn pri">${I('shield')}${t('signIn')}</button><p class="mute sm" style="text-align:center">${t('demoNote')}</p></form></div>`}
+
+/* ---------- actions ---------- */
+const A={
+ close:closeModal,
+ pg:el=>{S.pg[el.dataset.k]=+el.dataset.v;relist()},
+ tab:el=>{S.tab[el.dataset.k]=el.dataset.v;S.pg={};S.sel.clear();render()},
+ col:()=>$('#app').classList.toggle('col'),'sb-open':()=>$('#app').classList.add('open'),'sb-close':()=>$('#app').classList.remove('open'),
+ theme:()=>{const d=document.documentElement,n=(d.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark';d.dataset.theme=n;store.set('theme',n);shell()},
+ dd:el=>{const d=$('#'+el.dataset.k),o=d.hidden;$$('.dd').forEach(x=>x.hidden=true);$$('[data-act=dd]').forEach(x=>x.setAttribute('aria-expanded','false'));d.hidden=!o;el.setAttribute('aria-expanded',String(o))},
+ msr:()=>{$('#srch').classList.add('show');$('#gq').focus()},
+ logout:()=>{S.me=null;store.del('me');location.hash='';render()},
+ user:el=>{S.utab='profile';userModal(el.dataset.id)},
+ utab:el=>{S.utab=el.dataset.v;userModal(el.dataset.id)},
+ ufz:el=>{const u=U(el.dataset.id);const go=()=>{u.status=u.status==='active'?'frozen':'active';log(u.status==='frozen'?'act_freeze':'act_unfreeze',u.id);toast(t(u.status==='frozen'?'frozenT':'unfrozenT'));render();};
+  if(u.status==='active')ask(t('freezeQ',{u:u.name}),t('freezeM'),()=>{go();closeModal()},{danger:true,okLabel:t('freeze')});else{go();if(!$('#modal').hidden)userModal(u.id)}},
+ uadj:el=>{const u=U(el.dataset.id);modal(t('adjust'),`<form data-form="adj" data-id="${u.id}" style="display:grid;gap:14px"><p class="mute">${esc(u.name)} · ${t('main')}: <b class="num">${money(u.bal)}</b></p><div class="fg"><label class="f">${t('type')}<select class="in" name="dir">${opts([['1',t('credit')],['-1',t('debit2')]],'1')}</select></label><label class="f">${t('amount')} ($)<input class="in" name="amt" type="number" step="0.01" min="0.01" required></label></div><label class="f">${t('reason')}<textarea class="in" name="reason" placeholder="${t('reasonPh')}" required></textarea></label><div class="acts"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn pri">${t('confirm')}</button></div></form>`)},
+ uimp:el=>{const u=U(el.dataset.id);log('act_imp',u.id);toast(t('impT',{u:u.name}))},
+ u2fa:el=>{const u=U(el.dataset.id);ask(t('reset2fa')+' · '+u.name,t('r2faT'),()=>{log('act_2fa',u.id);toast(t('done'));closeModal()})},
+ doc:el=>{const u=U(el.dataset.id);modal(t(el.dataset.k)+' · '+esc(u.name),`<div class="doc docbig ${el.dataset.c}" style="cursor:default"><span>${t(el.dataset.k)} · ${u.docNo}</span></div><p class="mute sm">${t('demoNote')}</p>`,true)},
+ kycok:el=>{const u=U(el.dataset.id);u.kyc='verified';log('act_kyc_ok',u.id);toast(t('kycOk',{u:u.name}));render()},
+ kycno:el=>{const u=U(el.dataset.id);ask(t('rejectQ',{u:u.name}),'',f=>{if(!f.get('reason').trim()){toast(t('needReason'),1);return}u.kyc='rejected';log('act_kyc_no',u.id);toast(t('kycNo',{u:u.name}));closeModal();render()},{reason:true,danger:true,okLabel:t('reject')})},
+ card:el=>cardModal(el.dataset.id),
+ cfz:el=>{const c=CARDS.find(x=>x.id===el.dataset.id);c.status=c.status==='active'?'frozen':'active';log(c.status==='frozen'?'act_cfz':'act_cuf',c.id);toast(t(c.status==='frozen'?'cardFz':'cardUf'));if(!$('#modal').hidden)cardModal(c.id);relist()},
+ ctm:el=>{const c=CARDS.find(x=>x.id===el.dataset.id);ask(t('termQ',{n:c.num.slice(-4)}),t('termM'),()=>{const u=U(c.uid);u.cardBal=r2(Math.max(0,u.cardBal-c.bal));u.bal=r2(u.bal+c.bal);c.bal=0;c.status='cancelled';log('act_ctm',c.id);toast(t('cardTm'));closeModal();render()},{danger:true,okLabel:t('terminate')})},
+ binedit:el=>binModal(el.dataset.i!=null&&el.dataset.i!==''?+el.dataset.i:null),
+ depok:el=>{const d=DEPS.find(x=>x.id===el.dataset.id);credit(d);toast(t('depOk',{id:d.id}));render()},
+ depno:el=>{const d=DEPS.find(x=>x.id===el.dataset.id);ask(t('reject')+' '+d.id,`${money(d.amt)} · ${d.method} · <span class="hash">${d.ref}</span>`,f=>{if(!f.get('reason').trim()){toast(t('needReason'),1);return}d.status='rejected';S.sel.delete(d.id);log('act_dep_no',d.id);toast(t('depNo',{id:d.id}));closeModal();render()},{reason:true,danger:true,okLabel:t('reject')})},
+ selone:el=>{el.checked?S.sel.add(el.dataset.id):S.sel.delete(el.dataset.id);relist()},
+ selall:el=>{$$('[data-act=selone]').forEach(x=>el.checked?S.sel.add(x.dataset.id):S.sel.delete(x.dataset.id));relist()},
+ bulkdep:()=>{const n=S.sel.size;[...S.sel].forEach(id=>{const d=DEPS.find(x=>x.id===id);if(d&&d.status==='pending')credit(d)});S.sel.clear();toast(t('bulkOk',{n}));render()},
+ wdok:el=>{const d=WDS.find(x=>x.id===el.dataset.id);ask(t('payQ',{id:d.id}),`${money(d.amt)} → <span class="hash">${d.addr}</span>`,f=>{const v=f.get('v').trim();if(!v){toast(t('needReason'),1);return}d.status='completed';d.hash=v;log('act_wd_ok',d.id);toast(t('wdOk',{id:d.id}));closeModal();render()},{input:{label:t('txHash'),value:d.method.startsWith('USDT')?'0x'+hex(12)+'…'+hex(6):'SWIFT'+ri(100000,999999)}})},
+ wdno:el=>{const d=WDS.find(x=>x.id===el.dataset.id);ask(t('reject')+' '+d.id,`${money(d.amt)} · ${d.method}`,f=>{if(!f.get('reason').trim()){toast(t('needReason'),1);return}d.status='rejected';const u=U(d.uid);u.bal=r2(u.bal+d.amt+d.fee);log('act_wd_no',d.id);toast(t('wdNo',{id:d.id}));closeModal();render()},{reason:true,danger:true,okLabel:t('reject')})},
+ alres:el=>{const a=ALERTS.find(x=>x.id===el.dataset.id);a.status='resolved';log('act_al',a.id);toast(t('alRes'));render()},
+ alesc:el=>{const a=ALERTS.find(x=>x.id===el.dataset.id);a.status='escalated';log('act_al',a.id);toast(t('alEsc'));render()},
+ alfz:el=>{const a=ALERTS.find(x=>x.id===el.dataset.id),c=CARDS.find(x=>x.id===a.cid);if(c.status==='active')c.status='frozen';a.status='resolved';log('act_cfz',c.id);toast(t('cardFz'));render()},
+ cbacc:el=>{const c=CBS.find(x=>x.id===el.dataset.id);c.status='lost';log('act_cb',c.id);toast(t('cbAcc'));render()},
+ cbdis:el=>{const c=CBS.find(x=>x.id===el.dataset.id);c.status='inReview';log('act_cb',c.id);toast(t('cbDis'));render()},
+ tk:el=>{S.tk=el.dataset.id;render();if(innerWidth<=900)$('.conv')?.scrollIntoView({behavior:'smooth'})},
+ canned:el=>{const r=$('#rx');r.value=t(el.dataset.k);r.focus()},
+ invite:()=>modal(t('invite'),`<form data-form="invite" style="display:grid;gap:14px"><label class="f">${t('name')}<input class="in" name="name" required></label><label class="f">${t('email')}<input class="in" name="email" type="email" required></label><label class="f">${t('role')}<select class="in" name="role">${opts(ROLES.filter(r=>r!=='ro_super').map(r=>[r,t(r)]),'ro_sup')}</select></label><div class="acts"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn pri">${t('invite')}</button></div></form>`),
+ stog:el=>{const s=STAFF.find(x=>x.id===el.dataset.id);s.on=!s.on;log('act_staff',s.email);toast(t('saved'));render()},
+ csv:el=>{const k=el.dataset.k;const rows=k==='users'?[['id','name','email','country','kyc','type','balance','cards','status'],...usersF().map(u=>[u.id,u.name,u.email,u.ctry,u.kyc,u.type,u.bal,u.cards,u.status])]:k==='cards'?[['id','card','user','bin','type','balance','spent','status'],...cardsF().map(c=>[c.id,mask(c.num),c.uid,c.bin,c.type,c.bal,c.spent,c.status])]:k==='audit'?[['time','admin','action','target','ip'],...audF().map(a=>[fd(a.time),staffName(a.by),t(a.k),a.tg,a.ip])]:[['id','user','method','amount','fee','status','time'],...fundsF(k==='deposits'?'dep':'wd').map(d=>[d.id,d.uid,d.method,d.amt,d.fee,d.status,fd(d.time)])];
+  const csv=rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=`woopay-${k}-${fdd(new Date())}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast(t('csvOk'))},
+};
+function credit(d){d.status='completed';d.conf=d.conf==null?null:20;const u=U(d.uid);u.bal=r2(u.bal+d.amt-d.fee);S.sel.delete(d.id);log('act_dep_ok',d.id)}
+const AC={
+ lang:el=>{L=el.value;store.set('lang',L);closeModal();render()},
+ tkst:el=>{const x=TKS.find(k=>k.id===el.dataset.id);x.status=el.value;log('act_tk',x.id);toast(t('saved'));render()},
+ tkas:el=>{const x=TKS.find(k=>k.id===el.dataset.id);x.as=el.value;log('act_tk',x.id);toast(t('saved'))},
+ srole:el=>{const s=STAFF.find(x=>x.id===el.dataset.id);s.role=el.value;log('act_staff',s.email);toast(t('saved'))},
+ bcp:el=>{S.bc[el.name]=el.value;render()},
+};
+const F={
+ login:f=>{const e=f.get('email').trim(),p=f.get('pw'),o=f.get('otp').trim();if(!e||!p||!/^\d{6}$/.test(o)){toast(t('badLogin'),1);return}
+  const s=STAFF.find(x=>x.email===e.toLowerCase())||STAFF[0];S.me={email:s.email};store.set('me',JSON.stringify(S.me));s.last=new Date();log('a_login','—');location.hash='#dash';render()},
+ ask:f=>{const fn=S.pend;if(fn)fn(f)},
+ adj:(f,el)=>{const u=U(el.dataset.id),a=+f.get('amt'),dir=+f.get('dir');if(!(a>0)){toast(t('needAmt'),1);return}if(!f.get('reason').trim()){toast(t('needReason'),1);return}u.bal=r2(u.bal+dir*a);log('act_adj',`${u.id} ${dir>0?'+':'-'}${money(a)}`);toast(t('done'));S.utab='wallet';userModal(u.id);relist()},
+ ulim:(f,el)=>{const u=U(el.dataset.id);u.lim={day:+f.get('day'),dep:+f.get('dep'),cards:+f.get('cards')};log('act_lim',u.id);toast(t('saved'))},
+ bin:(f,el)=>{const o=Object.fromEntries(f);if(!/^\d{6}$/.test(o.bin)){toast(t('binBad'),1);return}const i=el.dataset.i;const b={bin:o.bin,net:o.net,type:o.type,cur:o.cur,reg:o.reg,open:+o.open,top:+o.top,month:+o.month,on:i!==''?BINS[+i].on:true};
+  if(i!=='')BINS[+i]=b;else BINS.push(b);log('act_bin',b.bin);toast(t('binSaved',{b:b.bin}));closeModal();render()},
+ fees:f=>{for(const k in FEES)FEES[k]=+f.get(k);log('act_fee','—');toast(t('saved'))},
+ rules:f=>{RULES.forEach((r,i)=>{r.th=+f.get('th'+i);r.act=f.get('act'+i);r.on=f.get('on'+i)==='on'});log('act_rule','—');toast(t('ruleSaved'))},
+ reply:(f,el)=>{const x=TKS.find(k=>k.id===el.dataset.id),txt=f.get('x').trim();if(!txt)return;const note=f.get('note')==='on';x.msgs.push({f:note?'n':'a',x:txt,tm:new Date(),by:ME().id});if(!note&&x.status==='open')x.status='waiting';log('act_tk',x.id);toast(t(note?'noted':'replied'));render()},
+ bc:f=>{const o=Object.fromEntries(f);if(!o.title.trim()||!o.body.trim()){toast(t('needTitle'),1);return}const n=audN(o.au)*137+ri(10,90);BCS.unshift({id:'B'+(106+BCS.length-5),title:o.title,au:o.au,ch:o.ch,n,time:new Date()});log('act_bc',o.title);toast(t('bcSent',{n:num(n)}));S.bc=null;render()},
+ invite:f=>{const e=f.get('email').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){toast(t('needEmail'),1);return}STAFF.push({id:'S'+(STAFF.length+1),name:f.get('name').trim(),email:e,role:f.get('role'),fa:false,last:new Date(),on:true});log('act_inv',e);toast(t('invited',{e}));closeModal();render()},
+ perms:f=>{ROLES.filter(r=>r!=='ro_super').forEach(r=>MX[r]=PERMS.filter(p=>f.get(r+'|'+p)==='on'));log('act_perm','—');toast(t('permSaved'))},
+ set:f=>{['maint','reg','capt','kycReq'].forEach(k=>SET[k]=f.get(k)==='on');['minDep','minWd','wdDay','autoWd','sess'].forEach(k=>SET[k]=+f.get(k));SET.ipw=f.get('ipw');log('act_set','—');toast(t('setSaved'))},
+};
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');
+ if(!e.target.closest('.wrapd'))$$('.dd').forEach(x=>x.hidden=true);
+ if(e.target.id==='modal'){closeModal();return}
+ if(!el)return;if(el.matches('[data-act-change]'))return;const k=el.dataset.act;if(A[k]){if(el.tagName!=='INPUT')e.preventDefault();A[k](el)}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.actChange&&AC[el.dataset.actChange]){AC[el.dataset.actChange](el);return}
+ if(el.dataset.f!=null&&el.tagName==='SELECT'){S.f[el.dataset.f]=el.value;S.pg={};relist()}
+ if(el.dataset.bin!=null){const b=BINS[+el.dataset.bin];b.on=el.checked;log('act_bin',b.bin);toast(t(b.on?'binOn':'binOff',{b:b.bin}))}});
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.dataset.f!=null&&el.tagName==='INPUT'){S.f[el.dataset.f]=el.value;S.pg={};relist()}
+ if(el.hasAttribute('data-bcp')){S.bc[el.name]=el.value;$('#pv'+(el.name==='title'?'t':'b')).textContent=el.value}
+ if(el.id==='gq'){const q=el.value.trim(),d=$('#gres');if(q.length<2){d.hidden=true;return}
+  const us=USERS.filter(u=>match(q,u.name,u.email,u.id,u.company)).slice(0,5),cs=CARDS.filter(c=>c.num.includes(q.replace(/\s/g,''))||c.id.toLowerCase().includes(q.toLowerCase())).slice(0,3);
+  d.innerHTML=[...us.map(u=>`<button class="di" data-act="user" data-id="${u.id}">${av(u.name,u.id)}<span><b>${esc(u.name)}</b><br><small class="mute">${esc(u.email)} · ${u.id}</small></span></button>`),...cs.map(c=>`<button class="di" data-act="card" data-id="${c.id}">${I('card')}<span class="hash">${mask(c.num)}</span></button>`)].join('')||`<p class="mute" style="padding:12px">${t('noRes')}</p>`;d.hidden=false}});
+document.addEventListener('submit',e=>{const el=e.target;const k=el.dataset.form;if(!F[k])return;e.preventDefault();F[k](new FormData(el),el)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden)closeModal();$$('.dd').forEach(x=>x.hidden=true);$('#srch')?.classList.remove('show')}});
+window.addEventListener('hashchange',()=>{$('#app').classList.remove('open');closeModal();render();window.scrollTo(0,0)});
+const th=store.get('theme');if(th)document.documentElement.dataset.theme=th;
+render();
+
+}
+</script>
+</body>
+</html>
