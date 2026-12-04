@@ -233,7 +233,7 @@ signInSub:['Staff only. Every action is recorded in the audit log.','Тольк�
 email:['Email','Эл. почта','邮箱'],password:['Password','Пароль','密码'],otp:['2FA code','Код 2FA','双重验证码'],
 signIn:['Sign in','Войти','登录'],signOut:['Sign out','Выйти','退出登录'],
 demoNote:['Demo build · sample data only · nothing leaves your browser','Демо-версия · тестовые данные · ничего не покидает браузер','演示版本 · 仅示例数据 · 数据不会离开浏览器'],
-badLogin:['Fill in email, password and a 6-digit code','Заполните почту, пароль и 6-значный код','请填写邮箱、密码和6位验证码'],
+badLogin:['Enter your email and password','Введите почту и пароль','请输入邮箱和密码'],wrongPw:['Incorrect email or password','Неверная почта или пароль','邮箱或密码错误'],locked:['Too many attempts. Try again in {s}s','Слишком много попыток. Повторите через {s} с','尝试次数过多，请 {s} 秒后再试'],expired:['Session expired — please sign in again','Сеанс истёк — войдите снова','会话已过期，请重新登录'],showPw:['Show password','Показать пароль','显示密码'],forgot:['Forgot your password? Ask a super admin to reset it.','Забыли пароль? Обратитесь к суперадмину.','忘记密码？请联系超级管理员重置。'],
 userApp:['Open user app','Открыть клиентское приложение','打开用户端'],
 demo:['DEMO','ДЕМО','演示'],
 s_over:['Overview','Обзор','概览'],s_cust:['Customers','Клиенты','客户'],s_cards:['Cards','Карты','卡片'],s_funds:['Funds','Средства','资金'],s_risk:['Risk','Риски','风控'],s_sup:['Support','Поддержка','支持'],s_sys:['System','Система','系统'],
@@ -433,7 +433,13 @@ const ISS=Array.from({length:14},()=>[ri(30,90),ri(10,45)]);
 
 /* ---------- state ---------- */
 const S={me:null,pg:{},f:{},tab:{},sel:new Set(),tk:null,utab:'profile',pend:null};
-try{const m=store.get('me');if(m)S.me=JSON.parse(m)}catch(e){}
+const AUTH={s:'7d02601df72228e3f7311b8e4f9b17c1',h:'8fc35ce4e584cccd5ad1e6c417ffa6ff47791e1710c1b5a96e6cd0a9d81a2f42',it:210000};
+const hx=u=>[...new Uint8Array(u)].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function kdf(e,p){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(e+'\n'+p),'PBKDF2',false,['deriveBits']);return hx(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new Uint8Array(AUTH.s.match(/../g).map(x=>parseInt(x,16))),iterations:AUTH.it,hash:'SHA-256'},k,256))}
+store.del('me');
+try{const ss=JSON.parse(store.get('sess')||'null');if(ss&&ss.h===AUTH.h&&Date.now()-ss.t<(SET.sess||30)*6e4)S.me={email:ss.e};else store.del('sess')}catch(e){}
+setInterval(()=>{if(!S.me)return;try{const ss=JSON.parse(store.get('sess')||'null');if(!ss||Date.now()-ss.t>SET.sess*6e4){store.del('sess');S.me=null;closeModal();render();toast(t('expired'),1)}}catch(e){}},30000);
+['click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(!S.me)return;try{const ss=JSON.parse(store.get('sess'));ss.t=Date.now();store.set('sess',JSON.stringify(ss))}catch(e){}},true));
 const ME=()=>STAFF.find(s=>s.email===S.me?.email)||STAFF[0];
 function log(k,tg){AUD.unshift({id:Date.now(),by:ME().id,k,tg,ip:'10.20.1.14',time:new Date()})}
 const staffName=id=>STAFF.find(s=>s.id===id)?.name||'—';
@@ -589,7 +595,7 @@ function shell(){const r=S.route,c=CNT();
  const me=ME(),n=[c.kyc&&['kyc','idc',t('nKyc',{n:c.kyc})],c.dep&&['deposits','din',t('nDep',{n:c.dep})],c.wd&&['withdrawals','dout',t('nWd',{n:c.wd})],c.riskH&&['risk','alert',t('nRisk',{n:c.riskH})],c.tk&&['support','chat',t('nTk',{n:c.tk})]].filter(Boolean);
  $('#hd').innerHTML=`<button class="ic mob" data-act="sb-open" aria-label="${t('menu')}">${I('menu')}</button><button class="ic" data-act="col" aria-label="${t('collapse')}" style="display:${innerWidth>900?'':'none'}">${I('side')}</button>
  <div class="srch wrapd" id="srch">${I('search')}<input class="in" id="gq" type="search" placeholder="${t('searchPh')}" aria-label="${t('search')}" autocomplete="off"><div class="dd" id="gres" hidden></div></div>
- <div class="hsp"><span class="envp">${t('demo')}</span><button class="ic msr" data-act="msr" aria-label="${t('search')}">${I('search')}</button><select class="in" style="width:auto;min-height:44px" data-act-change="lang" aria-label="${t('lang')}">${opts([['en','EN'],['ru','RU'],['zh','中文']],L)}</select><button class="ic" data-act="theme" aria-label="${t('theme')}">${I(document.documentElement.dataset.theme==='dark'?'sun':'moon')}</button>
+ <div class="hsp"><button class="ic msr" data-act="msr" aria-label="${t('search')}">${I('search')}</button><select class="in" style="width:auto;min-height:44px" data-act-change="lang" aria-label="${t('lang')}">${opts([['en','EN'],['ru','RU'],['zh','中文']],L)}</select><button class="ic" data-act="theme" aria-label="${t('theme')}">${I(document.documentElement.dataset.theme==='dark'?'sun':'moon')}</button>
  <div class="wrapd"><button class="ic" data-act="dd" data-k="ntf" aria-label="${t('notif')}" aria-expanded="false">${I('bell')}${n.length?`<span class="dot">${n.length}</span>`:''}</button><div class="dd" id="ntf" hidden>${n.map(([h,ic,x])=>`<a class="di" href="#${h}"><span class="qi" style="padding:0;border:0;background:none"><i>${I(ic)}</i></span><span>${x}</span></a>`).join('')||`<p class="mute" style="padding:12px">${t('noData')}</p>`}</div></div>
  <div class="wrapd"><button class="usr" data-act="dd" data-k="um" aria-expanded="false">${av(me.name,me.id).replace('class="av"','class="av" style="border-radius:10px;background:linear-gradient(135deg,#ff7a1a,#c2410c)"')}<span class="lbl" style="text-align:start"><b style="font-size:14px;display:block;line-height:1.2">${esc(me.name)}</b><span class="adm-role">${t(me.role)}</span></span></button><div class="dd" id="um" hidden style="min-width:240px"><div style="padding:10px"><b>${esc(me.name)}</b><div class="mute sm">${esc(me.email)}</div></div><a class="di" href="#staff">${I('key')}<span>${t('staff')}</span></a><a class="di" href="#settings">${I('gear')}<span>${t('settings')}</span></a><button class="di" data-act="logout" style="color:var(--bad)">${I('logout')}<span>${t('signOut')}</span></button></div></div></div>`}
 function render(){document.documentElement.lang=L==='zh'?'zh-CN':L;
@@ -598,20 +604,21 @@ function render(){document.documentElement.lang=L==='zh'?'zh-CN':L;
  let r=location.hash.slice(1)||'dash';if(!V[r])r='dash';if(S.route!==r){S.sel.clear()}S.route=r;document.title=t(r)+' · Woopay Admin';
  shell();$('#main').innerHTML=V[r]();const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
 const relist=()=>{const el=$('#lst');if(el&&LIST[S.route]){el.innerHTML=LIST[S.route]()}else render()};
-function renderAuth(){document.title='Woopay Admin';$('#auth').innerHTML=`<div class="aauth"><form class="abox" data-form="login"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="brand">${LOGOW()}Woopay</span><select class="in" style="width:auto;min-height:40px" data-act-change="lang" aria-label="${t('lang')}">${opts([['en','EN'],['ru','RU'],['zh','中文']],L)}</select></div><span class="shield">${I('shield')}${t('adminConsole')}</span><div><h1 style="font-size:26px">${t('signInAdmin')}</h1><p class="mute" style="margin-top:6px">${t('signInSub')}</p></div>
- <label class="f">${t('email')}<input class="in" name="email" type="email" value="admin@woopay.example" autocomplete="username"></label><label class="f">${t('password')}<input class="in" name="pw" type="password" value="woopay-demo" autocomplete="current-password"></label><label class="f">${t('otp')}<input class="in otp" name="otp" inputmode="numeric" maxlength="6" value="246810" autocomplete="one-time-code"></label>
- <button class="btn pri">${I('shield')}${t('signIn')}</button><p class="mute sm" style="text-align:center">${t('demoNote')}</p></form></div>`}
+function renderAuth(){document.title='Woopay Admin';$('#auth').innerHTML=`<div class="aauth"><form class="abox" data-form="login" novalidate><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="brand">${LOGOW()}Woopay</span><select class="in" style="width:auto;min-height:40px" data-act-change="lang" aria-label="${t('lang')}">${opts([['en','EN'],['ru','RU'],['zh','中文']],L)}</select></div><span class="shield">${I('shield')}${t('adminConsole')}</span><div><h1 style="font-size:26px">${t('signInAdmin')}</h1><p class="mute" style="margin-top:6px">${t('signInSub')}</p></div>
+ <label class="f">${t('email')}<input class="in" name="email" type="email" autocomplete="username" required></label><label class="f">${t('password')}<span style="position:relative;display:block"><input class="in" name="pw" type="password" autocomplete="current-password" required style="padding-inline-end:48px"><button type="button" class="ic" data-act="pwv" aria-label="${t('showPw')}" style="position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);min-height:36px;width:36px;border:0;background:none;color:#aeb8cc">${I('eye')}</button></span></label>
+ <p class="sm" id="aerr" role="alert" style="color:#ff8a8a;min-height:18px"></p><button class="btn pri" id="abtn">${I('shield')}${t('signIn')}</button><p class="mute sm" style="text-align:center">${t('forgot')}</p></form></div>`}
 
 /* ---------- actions ---------- */
 const A={
  close:closeModal,
+ pwv:el=>{const i=el.previousElementSibling;i.type=i.type==='password'?'text':'password'},
  pg:el=>{S.pg[el.dataset.k]=+el.dataset.v;relist()},
  tab:el=>{S.tab[el.dataset.k]=el.dataset.v;S.pg={};S.sel.clear();render()},
  col:()=>$('#app').classList.toggle('col'),'sb-open':()=>$('#app').classList.add('open'),'sb-close':()=>$('#app').classList.remove('open'),
  theme:()=>{const d=document.documentElement,n=(d.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark';d.dataset.theme=n;store.set('theme',n);shell()},
  dd:el=>{const d=$('#'+el.dataset.k),o=d.hidden;$$('.dd').forEach(x=>x.hidden=true);$$('[data-act=dd]').forEach(x=>x.setAttribute('aria-expanded','false'));d.hidden=!o;el.setAttribute('aria-expanded',String(o))},
  msr:()=>{$('#srch').classList.add('show');$('#gq').focus()},
- logout:()=>{S.me=null;store.del('me');location.hash='';render()},
+ logout:()=>{S.me=null;store.del('sess');location.hash='';render()},
  user:el=>{S.utab='profile';userModal(el.dataset.id)},
  utab:el=>{S.utab=el.dataset.v;userModal(el.dataset.id)},
  ufz:el=>{const u=U(el.dataset.id);const go=()=>{u.status=u.status==='active'?'frozen':'active';log(u.status==='frozen'?'act_freeze':'act_unfreeze',u.id);toast(t(u.status==='frozen'?'frozenT':'unfrozenT'));render();};
@@ -654,8 +661,13 @@ const AC={
  bcp:el=>{S.bc[el.name]=el.value;render()},
 };
 const F={
- login:f=>{const e=f.get('email').trim(),p=f.get('pw'),o=f.get('otp').trim();if(!e||!p||!/^\d{6}$/.test(o)){toast(t('badLogin'),1);return}
-  const s=STAFF.find(x=>x.email===e.toLowerCase())||STAFF[0];S.me={email:s.email};store.set('me',JSON.stringify(S.me));s.last=new Date();log('a_login','—');location.hash='#dash';render()},
+ login:async f=>{const e=String(f.get('email')||'').trim().toLowerCase(),p=String(f.get('pw')||''),er=$('#aerr'),bt=$('#abtn');
+  const lk=+store.get('lk')||0;if(Date.now()<lk){er.textContent=t('locked',{s:Math.ceil((lk-Date.now())/1000)});return}
+  if(!e||!p){er.textContent=t('badLogin');return}
+  bt.disabled=true;er.textContent='';let ok=false;try{ok=(await kdf(e,p))===AUTH.h}catch(x){}
+  bt.disabled=false;
+  if(!ok){const n=(+store.get('fails')||0)+1;store.set('fails',n);if(n>=5){store.set('lk',Date.now()+60000*Math.min(15,2**(n-5)));er.textContent=t('locked',{s:60*Math.min(15,2**(n-5))})}else er.textContent=t('wrongPw');$('[name=pw]').value='';$('[name=pw]').focus();return}
+  store.del('fails');store.del('lk');const s=STAFF.find(x=>x.email===e)||STAFF[0];S.me={email:s.email};store.set('sess',JSON.stringify({e:s.email,h:AUTH.h,t:Date.now()}));s.last=new Date();log('a_login','—');location.hash='#dash';render()},
  ask:f=>{const fn=S.pend;if(fn)fn(f)},
  adj:(f,el)=>{const u=U(el.dataset.id),a=+f.get('amt'),dir=+f.get('dir');if(!(a>0)){toast(t('needAmt'),1);return}if(!f.get('reason').trim()){toast(t('needReason'),1);return}u.bal=r2(u.bal+dir*a);log('act_adj',`${u.id} ${dir>0?'+':'-'}${money(a)}`);toast(t('done'));S.utab='wallet';userModal(u.id);relist()},
  ulim:(f,el)=>{const u=U(el.dataset.id);u.lim={day:+f.get('day'),dep:+f.get('dep'),cards:+f.get('cards')};log('act_lim',u.id);toast(t('saved'))},
