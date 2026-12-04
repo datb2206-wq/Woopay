@@ -107,10 +107,28 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace
 .trust b{display:block;font-family:'Space Grotesk';font-size:18px}.trust span{font-size:12px;color:#aeb8cc}
 .demo{font-size:12px;color:#8f9ab0;text-align:center}
 @media(max-width:960px){.auth-mid{grid-template-columns:minmax(0,1fr)}.stage{height:clamp(240px,62vw,380px);margin-top:56px}.fc{width:min(340px,62%)}.ahero{text-align:center}.ahero p{margin-inline:auto}.aplats{justify-content:center}}
+.aptr{display:flex;flex-wrap:wrap;gap:8px}.aptr .dup{display:none}
+@keyframes mq{to{transform:translateX(calc(-50% - 4px))}}
+@media(max-width:600px){
+.auth-bar{padding:14px 16px}
+.auth-mid{padding:4px 16px 28px;gap:22px}
+.ahero h1{font-size:clamp(30px,9vw,38px)}
+.ahero p{font-size:15px;margin-top:12px}
+.stage{height:64vw;margin-top:44px;perspective:900px}
+.fc{width:60%}
+.fc.f1{left:2%;top:25vw}.fc.f2{left:18%;top:12vw}.fc.f3{left:36%;top:1vw;transform:rotate(12deg) translate(calc(var(--px)*-5px),calc(var(--py)*-4px))}
+.aplats{margin-inline:-16px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.aptr{flex:none;flex-wrap:nowrap;width:max-content;animation:mq 22s linear infinite}.aptr .dup{display:inline-block}.aptr span{white-space:nowrap}
+.aform{padding:24px 18px;border-radius:22px}
+.aform .hd2 h2{font-size:24px}
+.trust b{font-size:16px}.trust span{font-size:11px}
+}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){.aptr{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.aptr .dup{display:none}.aplats{-webkit-mask:none;mask:none;margin-inline:0}}
 </style>
 <div id="auth"></div>
 
 <style>
+[hidden]{display:none!important}
 .app{display:grid;grid-template-columns:var(--sbw,252px) minmax(0,1fr);min-height:100vh}.app.col{--sbw:78px}
 .sb{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--pan);border-right:1px solid var(--line);padding:14px 12px;display:flex;flex-direction:column;gap:4px}
 .brand svg,.alogo svg{color:var(--ink)}.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;font:700 21px 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:var(--ink);text-decoration:none}.brand svg{width:34px;height:34px;flex:none}
@@ -538,7 +556,7 @@ function renderAuth(){
  <div class="auth-bar"><span class="alogo">${LOGO()}<span>Woopay</span></span><div style="display:flex;gap:10px;align-items:center"><div class="wrapd"><button type="button" class="pillb" data-act="dd" data-d="dlang" aria-label="Language">${I('globe')}${L.toUpperCase()}${I('chev','dn')}</button><div class="dd" id="dlang" hidden style="min-width:170px">${LANGS.map(([k,l])=>`<button type="button" class="di" data-act="lang" data-l="${k}">${l}${L===k?' ✓':''}</button>`).join('')}</div></div></div></div>
  <section class="auth-mid"><div class="ahero"><h1>${t('hero1')}<br><span class="gl">${t('hero2')}</span></h1><p>${t('heroP')}</p>
  <div class="stage" id="fan" aria-hidden="true"><div class="fc f3">${fanCard('prepaid','4288 52•• •••• 8031','Visa','orange')}</div><div class="fc f2">${fanCard('debit','5449 37•• •••• 2615','Mastercard','blue')}</div><div class="fc f1">${fanCard('prepaid','5516 93•• •••• 1206','Mastercard','gold')}</div></div>
- <div class="aplats">${['Facebook Ads','Google Ads','TikTok Ads','ChatGPT','AWS','Amazon','Apple Pay','USDT · TRC20 · ERC20'].map(x=>`<span>${x}</span>`).join('')}</div></div>
+ <div class="aplats"><div class="aptr">${(L=>L.map(x=>`<span>${x}</span>`).join('')+L.map(x=>`<span class="dup" aria-hidden="true">${x}</span>`).join(''))(['Facebook Ads','Google Ads','TikTok Ads','ChatGPT','AWS','Amazon','Apple Pay','USDT · TRC20 · ERC20'])}</div></div></div>
  <form class="aform" id="aform" novalidate><div class="hd2"><h2>${mode==='login'?t('welcome'):t('welcomeR')}</h2><p class="mute sm">${t('signSub')}</p></div>
  <div class="seg" role="group" style="width:100%"><button type="button" style="flex:1" data-act="mode" data-m="login" aria-pressed="${mode==='login'}">${t('login')}</button><button type="button" style="flex:1" data-act="mode" data-m="reg" aria-pressed="${mode==='reg'}">${t('register')}</button></div>
  <label class="f">${t('email')}<input class="in" id="a-email" type="email" autocomplete="email" value="${esc(em)}"></label>
