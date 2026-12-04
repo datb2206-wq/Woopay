@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Woopay Virtual Cards</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230f1d3d'/%3E%3Cpolygon%20points='36,4%2015,35%2029,35%2024,60%2049,27%2035,27%2044,4'%20fill='%23ff6a00'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -11,9 +12,9 @@
 /* VOICE: calm, exact fintech console — money first, actions obvious.
    IDEA: a card issuer's back office that behaves like a physical card wallet.
    PICTURE: real-looking cards (black prepaid, cobalt debit) carry every screen.
-   COLOUR and TYPE: white/cool grey ground, cobalt #1534d1, ink black; Space Grotesk figures + Inter.
+   COLOUR and TYPE: white/cool grey ground, navy #0f1d3d, brand orange #ff6a00 (#c2410c for text); Space Grotesk figures + Inter.
    LAYOUT: collapsible sidebar, sticky header, dense panels that stack below 900px. */
-:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0a0e18);--pan:light-dark(#fff,#111827);--pan2:light-dark(#f6f8fb,#162034);--ink:light-dark(#0d1424,#e9edf6);--mute:light-dark(#5a6377,#97a3bb);--line:light-dark(#e3e7ef,#243049);--acc:light-dark(#1534d1,#6d89ff);--accs:light-dark(#eaefff,#1a2547);--ok:light-dark(#0c8443,#43d083);--oks:light-dark(#e4f6ec,#123222);--bad:light-dark(#c92a31,#ff7277);--bads:light-dark(#fdeaea,#3a1619);--warn:light-dark(#9a5f05,#f2b84f);--warns:light-dark(#fdf2dc,#3a2a0c);--r:16px;--sh:0 1px 2px rgb(16 24 40/.05),0 8px 28px -12px rgb(16 24 40/.16)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0a0e18);--pan:light-dark(#fff,#111827);--pan2:light-dark(#f6f8fb,#162034);--ink:light-dark(#0f1d3d,#e9edf6);--mute:light-dark(#5a6377,#97a3bb);--line:light-dark(#e3e7ef,#243049);--acc:light-dark(#c2410c,#ff8a3d);--accs:light-dark(#fff1e6,#3a1e0c);--ok:light-dark(#0c8443,#43d083);--oks:light-dark(#e4f6ec,#123222);--bad:light-dark(#c92a31,#ff7277);--bads:light-dark(#fdeaea,#3a1619);--warn:light-dark(#9a5f05,#f2b84f);--warns:light-dark(#fdf2dc,#3a2a0c);--r:16px;--sh:0 1px 2px rgb(16 24 40/.05),0 8px 28px -12px rgb(16 24 40/.16)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -97,12 +98,12 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace
 <style>
 .app{display:grid;grid-template-columns:var(--sbw,252px) minmax(0,1fr);min-height:100vh}.app.col{--sbw:78px}
 .sb{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--pan);border-right:1px solid var(--line);padding:14px 12px;display:flex;flex-direction:column;gap:4px}
-.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;font:700 21px 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:var(--ink);text-decoration:none}.brand svg{width:34px;height:34px;flex:none}
+.brand svg,.alogo svg{color:var(--ink)}.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;font:700 21px 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:var(--ink);text-decoration:none}.brand svg{width:34px;height:34px;flex:none}
 .nv{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:0;background:none;color:var(--mute);font-weight:600;font-size:14px;cursor:pointer;text-align:start;text-decoration:none}
 .nv:hover{background:var(--pan2);color:var(--ink)}.nv.on{background:var(--accs);color:var(--acc)}.nv svg{width:20px;height:20px;flex:none}.nv .car{margin-inline-start:auto;transition:transform .2s;width:16px;height:16px}.nv[aria-expanded=true] .car{transform:rotate(90deg)}
 .sub{display:grid;gap:2px;padding:2px 0 6px 44px}.sub[hidden]{display:none}.sub a{display:flex;align-items:center;min-height:38px;padding:0 10px;border-radius:9px;color:var(--mute);text-decoration:none;font-size:14px}.sub a:hover{color:var(--ink);background:var(--pan2)}.sub a.on{color:var(--acc);font-weight:600}
 .sbf{margin-top:auto;padding-top:12px;display:grid;gap:8px}
-.sbcta{background:linear-gradient(150deg,#1534d1,#0a1a7a);color:#fff;border-radius:14px;padding:14px;display:grid;gap:10px}.sbcta .btn{background:#fff;color:#0d1424;border:0}
+.sbcta{background:linear-gradient(150deg,#1c2f5e,#0f1d3d);color:#fff;border-radius:14px;padding:14px;display:grid;gap:10px}.sbcta .btn{background:#fff;color:#0d1424;border:0}
 .app.col .lbl,.app.col .car,.app.col .sub,.app.col .sbcta{display:none}.app.col .nv{justify-content:center;padding:0}.app.col .brand{justify-content:center;padding-inline:0}
 .hd{position:sticky;top:0;z-index:20;min-height:64px;display:flex;align-items:center;gap:10px;padding:10px clamp(12px,2.5vw,28px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .ic{width:44px;height:44px;flex:none;display:inline-grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--pan);cursor:pointer;position:relative;color:var(--ink)}.ic svg{width:20px;height:20px}.ic:hover{border-color:var(--acc)}
@@ -113,7 +114,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace
 .di{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;cursor:pointer;border:0;background:none;text-align:start;width:100%;text-decoration:none;color:inherit}.di:hover{background:var(--pan2)}
 .wrapd{position:relative}
 .usr{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--pan);border-radius:12px;padding:4px 10px 4px 4px;cursor:pointer;min-height:44px}
-.av{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#1534d1,#0a1a7a);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.av{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff7a1a,#c2410c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
 .hsp{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
 main{padding:24px clamp(14px,3vw,32px) 56px;width:100%;max-width:1320px;margin:0 auto}
 .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}.ph p{margin-top:6px}
@@ -155,10 +156,10 @@ main{padding:24px clamp(14px,3vw,32px) 56px;width:100%;max-width:1320px;margin:0
 .ph2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 20px 14px}
 .bd{padding:0 20px 20px}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
-.balc{padding:24px;display:grid;gap:20px;background:linear-gradient(150deg,#0e1a6e,#1534d1 70%,#3554ff);color:#fff;border:0;position:relative;overflow:hidden}
+.balc{padding:24px;display:grid;gap:20px;background:linear-gradient(150deg,#0b1530,#0f1d3d 55%,#22386e);color:#fff;border:0;position:relative;overflow:hidden}
 .balc::after{content:"";position:absolute;right:-80px;bottom:-120px;width:320px;height:320px;border-radius:50%;border:1px solid rgb(255 255 255/.15);box-shadow:0 0 0 40px rgb(255 255 255/.03),0 0 0 80px rgb(255 255 255/.03)}
 .balc .big{font-size:clamp(34px,5vw,48px);font-weight:600;line-height:1}.balc .lbs{opacity:.75;font-size:13px}
-.balc .acts{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}.balc .btn{border:0}.balc .btn.w{background:#fff;color:#0d1424}.balc .btn.o{background:rgb(255 255 255/.14);color:#fff}
+.balc .acts{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}.balc .btn{border:0}.balc .btn.w{background:#ff6a00;color:#fff}.balc .btn.o{background:rgb(255 255 255/.14);color:#fff}
 .bstat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;position:relative;z-index:1}.bstat>div{background:rgb(255 255 255/.1);border-radius:12px;padding:12px 14px}
 .qa{display:grid;gap:10px;padding:16px}.qi{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--pan2);cursor:pointer;text-align:start;width:100%;min-height:72px}
 .qi:hover{border-color:var(--acc)}.qi .qx{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accs);color:var(--acc);flex:none}.qi .qx svg{width:22px;height:22px}.qi b{display:block}
@@ -298,8 +299,9 @@ const t=(k,p)=>{let s=(K[k]||[k])[{en:0,ru:1,zh:2}[L]]??K[k]?.[0]??k;if(p)for(co
 /* ---------- icons ---------- */
 const P={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',card:'M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM2 10h20M6 15h4',wallet:'M4 6h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11M16 13h.01M20 10h-4a3 3 0 0 0 0 6h4',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3',code:'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3',chev:'M9 6l6 6-6 6',menu:'M4 6h16M4 12h16M4 18h16',side:'M4 4h16v16H4zM9 4v16',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',coin:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9h4.5a1.5 1.5 0 0 1 0 3H9h5a1.5 1.5 0 0 1 0 3H9M11 7v2M11 15v2',bank:'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18',out:'M12 19V5M6 11l6-6 6 6M5 21h14',send:'M5 12h14M13 6l6 6-6 6',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',chat:'M4 5h16v11H8l-4 4z',copy:'M9 9h11v11H9zM5 15H4V4h11v1',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',check:'M5 12l5 5 9-10',alert:'M12 3l10 18H2zM12 10v4M12 17h.01',refresh:'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7',moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4',key:'M15 7a4 4 0 1 1-3.9 5H3v3h3v3h3v-3h2.1'};
 const I=(n,c='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="${c}" aria-hidden="true"><path d="${P[n]}"/></svg>`;
-const LOGO=`<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1534d1"/><path d="M9 13l5.2 15L20 16l5.8 12L31 13" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="13" r="2.6" fill="#7fe3ff"/></svg>`;
-const LOGOW=`<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="rgb(255 255 255/.16)"/><path d="M9 13l5.2 15L20 16l5.8 12L31 13" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="13" r="2.6" fill="#7fe3ff"/></svg>`;
+let lgN=0;const BP='33,5 17,33 27,33 21,61 40,27 30,27 38,5';
+const MARK=(body,bolt,clasp=true)=>{const id='wm'+(++lgN);return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><polygon points="${BP}" stroke="#000" stroke-width="6" stroke-linejoin="round"/>${clasp?'<rect x="41" y="29.5" width="21" height="16" rx="8"/><path d="M3 27.5H16M38 27.5H58" stroke="#000" stroke-width="2.6"/>':''}</mask></defs><rect x="4" y="19" width="52" height="37" rx="9" fill="${body}" mask="url(#${id})"/>${clasp?`<rect x="44" y="32" width="16" height="11" rx="5.5" fill="${body}"/><circle cx="52.5" cy="37.5" r="2.4" fill="${bolt}"/>`:''}<polygon points="${BP}" fill="${bolt}" stroke="${bolt}" stroke-width="1.4" stroke-linejoin="round"/></svg>`};
+const LOGO=()=>MARK('currentColor','#ff6a00'),LOGOW=()=>MARK('#fff','#ff7a1a');
 
 /* ---------- sample data ---------- */
 let sd=20261203;const rnd=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let x=Math.imul(sd^sd>>>15,1|sd);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
@@ -342,7 +344,7 @@ const binOf=b=>BINS.find(x=>x.bin===b);
 
 /* ---------- components ---------- */
 const pill=st=>{const m={active:'ok',success:'ok',frozen:'acc',declined:'bad',refund:'warn',pending:'warn',review:'warn',expired:'',used:'',disabled:''};return `<span class="pill ${m[st]??''}">${t('st_'+st)}</span>`};
-const vcard=(c,{full=false,w=''}={})=>`<div class="vcw" style="${w}"><div class="vc ${c.type==='debit'?'blue':''} ${c.status==='frozen'?'frozen':''}"><div class="top"><span class="lg">${LOGOW}Woopay</span><span class="tp">${c.type==='debit'?t('debit'):t('prepaid')}<br>${esc(c.cur)}</span></div><div class="chipm"></div><p class="pan">${full?spaced(c.num):mask(c.num)}</p><div class="bt"><div>${esc(c.label||'')}<b>${full?c.exp:'••/••'}</b></div><span class="net">${c.net}</span></div></div></div>`;
+const vcard=(c,{full=false,w=''}={})=>`<div class="vcw" style="${w}"><div class="vc ${c.type==='debit'?'blue':''} ${c.status==='frozen'?'frozen':''}"><div class="top"><span class="lg">${LOGOW()}Woopay</span><span class="tp">${c.type==='debit'?t('debit'):t('prepaid')}<br>${esc(c.cur)}</span></div><div class="chipm"></div><p class="pan">${full?spaced(c.num):mask(c.num)}</p><div class="bt"><div>${esc(c.label||'')}<b>${full?c.exp:'••/••'}</b></div><span class="net">${c.net}</span></div></div></div>`;
 const demoCard=(type,net='Mastercard')=>vcard({type,net,cur:'USD',num:type==='debit'?'5449370000004821':'5516930000001206',label:'WOOPAY',exp:'09/29',status:'active'});
 function toast(m,bad){const el=document.createElement('div');el.className='toast'+(bad?' bad':'');el.innerHTML=I(bad?'alert':'check')+`<span>${esc(m)}</span>`;$('#toasts').append(el);setTimeout(()=>el.remove(),3200)}
 function modal(title,body,wide){const m=$('#modal');m.innerHTML=`<div class="mbox ${wide?'wide':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mhd"><h2>${title}</h2><button class="ic" data-act="close" aria-label="${t('cancel')}">${I('x')}</button></div><div class="mbd">${body}</div></div>`;m.hidden=false;setTimeout(()=>$('input:not([type=checkbox]):not([type=file]),select',m)?.focus(),30)}
@@ -361,8 +363,8 @@ const NFC=`<svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke
 function renderAuth(){
  const em=$('#a-email')?.value??store.get('email')??'demo@woopay.example';
  $('#auth').innerHTML=`<div class="auth" id="authw"><canvas id="orb" aria-hidden="true"></canvas>
- <div class="auth-bar"><span class="alogo">${LOGO}<span>WOOPAY</span></span><div style="display:flex;gap:10px;align-items:center">${themeBtn('pillb r')}<div class="wrapd"><button type="button" class="pillb" data-act="dd" data-d="dlang" aria-label="Language">${I('globe')}${L.toUpperCase()}${I('chev','dn')}</button><div class="dd" id="dlang" hidden style="min-width:170px">${LANGS.map(([k,l])=>`<button type="button" class="di" data-act="lang" data-l="${k}">${l}${L===k?' ✓':''}</button>`).join('')}</div></div></div></div>
- <section class="auth-mid"><div class="stage" aria-hidden="true"><div class="hcard"><div class="vcw"><div class="vc" id="hvc">${WAVES}<span class="sheen"></span><div class="top"><span class="lg">${LOGOW}Woopay</span>${NFC}</div><div class="chipm"></div><p class="pan">5516 93•• •••• 1206</p><div class="bt"><div>WOOPAY<b>09/29</b></div><span class="net">Mastercard</span></div></div></div></div></div>
+ <div class="auth-bar"><span class="alogo">${LOGO()}<span>WOOPAY</span></span><div style="display:flex;gap:10px;align-items:center">${themeBtn('pillb r')}<div class="wrapd"><button type="button" class="pillb" data-act="dd" data-d="dlang" aria-label="Language">${I('globe')}${L.toUpperCase()}${I('chev','dn')}</button><div class="dd" id="dlang" hidden style="min-width:170px">${LANGS.map(([k,l])=>`<button type="button" class="di" data-act="lang" data-l="${k}">${l}${L===k?' ✓':''}</button>`).join('')}</div></div></div></div>
+ <section class="auth-mid"><div class="stage" aria-hidden="true"><div class="hcard"><div class="vcw"><div class="vc" id="hvc">${WAVES}<span class="sheen"></span><div class="top"><span class="lg">${LOGOW()}Woopay</span>${NFC}</div><div class="chipm"></div><p class="pan">5516 93•• •••• 1206</p><div class="bt"><div>WOOPAY<b>09/29</b></div><span class="net">Mastercard</span></div></div></div></div></div>
  <form class="pan aform" id="aform" novalidate><div class="hd2"><h2>${mode==='login'?t('welcome'):t('welcomeR')}</h2><p class="mute sm">${t('tagline')}</p></div>
  <div class="seg" role="group" style="width:100%"><button type="button" style="flex:1" data-act="mode" data-m="login" aria-pressed="${mode==='login'}">${t('login')}</button><button type="button" style="flex:1" data-act="mode" data-m="reg" aria-pressed="${mode==='reg'}">${t('register')}</button></div>
  <label class="f">${t('email')}<input class="in" id="a-email" type="email" autocomplete="email" value="${esc(em)}"></label>
@@ -425,7 +427,7 @@ const route=()=>{const h=location.hash.slice(1);return ROUTES.includes(h)?h:'ove
 const openSub={card:true,wallet:true};
 function renderShell(){
  const r=route(),unread=S.rem.filter(x=>!x.r).length;
- $('#sb').innerHTML=`<a class="brand" href="#overview">${LOGO}<span class="lbl">Woopay</span></a><nav style="display:grid;gap:2px" aria-label="Main">${NAV.map(([k,ic,sub])=>sub?`<button class="nv ${sub.includes(r)?'on':''}" data-act="tog" data-k="${k}" aria-expanded="${!!openSub[k]}" title="${t(k)}">${I(ic)}<span class="lbl">${t(k)}</span>${I('chev','car')}</button><div class="sub" ${openSub[k]?'':'hidden'}>${sub.map(s=>`<a href="#${s}" class="${s===r?'on':''}">${t(s)}</a>`).join('')}</div>`:`<a class="nv ${k===r?'on':''}" href="#${k}" title="${t(k)}">${I(ic)}<span class="lbl">${t(k)}</span>${k==='reminders'&&unread?`<span class="pill bad lbl" style="margin-inline-start:auto">${unread}</span>`:''}</a>`).join('')}</nav>
+ $('#sb').innerHTML=`<a class="brand" href="#overview">${LOGO()}<span class="lbl">Woopay</span></a><nav style="display:grid;gap:2px" aria-label="Main">${NAV.map(([k,ic,sub])=>sub?`<button class="nv ${sub.includes(r)?'on':''}" data-act="tog" data-k="${k}" aria-expanded="${!!openSub[k]}" title="${t(k)}">${I(ic)}<span class="lbl">${t(k)}</span>${I('chev','car')}</button><div class="sub" ${openSub[k]?'':'hidden'}>${sub.map(s=>`<a href="#${s}" class="${s===r?'on':''}">${t(s)}</a>`).join('')}</div>`:`<a class="nv ${k===r?'on':''}" href="#${k}" title="${t(k)}">${I(ic)}<span class="lbl">${t(k)}</span>${k==='reminders'&&unread?`<span class="pill bad lbl" style="margin-inline-start:auto">${unread}</span>`:''}</a>`).join('')}</nav>
  <div class="sbf"><div class="sbcta"><b>${t('needCard')}</b><span class="sm" style="opacity:.8">${t('needCardP')}</span><a class="btn s" href="#apply">${I('plus')}${t('issue')}</a></div><button class="nv colb" data-act="col">${I('side')}<span class="lbl">${t('collapse')}</span></button></div>`;
  const ini=S.prof.name.split(' ').map(x=>x[0]).join('').slice(0,2);
  $('#hd').innerHTML=`<button class="ic mob" data-act="sb-open" aria-label="Menu">${I('menu')}</button>
