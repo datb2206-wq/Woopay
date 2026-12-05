@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Woopay · SQL cho Supabase</title>
+<style>body{font:15px system-ui,sans-serif;margin:0;background:#0f1d3d;color:#fff}.w{max-width:980px;margin:0 auto;padding:24px}h1{font-size:22px;margin:0 0 6px}p{color:#c6cfe2;margin:0 0 16px}
+button{font:inherit;font-weight:700;background:#ff6a00;color:#fff;border:0;border-radius:10px;padding:14px 22px;cursor:pointer}#ok{margin-left:12px;color:#7ee2a8;font-weight:700}
+textarea{width:100%;height:65vh;margin-top:16px;box-sizing:border-box;background:#0a1430;color:#dfe6f5;border:1px solid #2a3a63;border-radius:10px;padding:14px;font:12px ui-monospace,Consolas,monospace}</style></head>
+<body><div class="w"><h1>SQL tạo cơ sở dữ liệu Woopay</h1>
+<p>1) Bấm <b>Copy toàn bộ</b>. 2) Mở <a style="color:#ffb27a" href="https://supabase.com/dashboard/project/ajrpnskntpwwtjefmxuz/sql/new" target="_blank" rel="noopener">Supabase SQL Editor</a>. 3) Dán vào (Ctrl+V) rồi bấm <b>Run</b>.</p>
+<button id="cp">Copy toàn bộ</button><span id="ok"></span>
+<textarea id="sql" readonly spellcheck="false">Đang tải…</textarea></div>
+<script>
+fetch('supabase/schema.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{document.getElementById('sql').value=t});
+document.getElementById('cp').onclick=async()=>{const a=document.getElementById('sql');try{await navigator.clipboard.writeText(a.value)}catch(e){a.select();document.execCommand('copy')}document.getElementById('ok').textContent='Đã copy ✓'};
+</script></body></html>
