@@ -1,21 +1,43 @@
 -- Woopay — Supabase schema
 -- Run once in Supabase → SQL Editor → New query → paste everything → Run.
--- Safe to run again: it drops and recreates the Woopay objects (NOT your auth users).
+-- Safe to run again at any time: data is kept; new columns, functions and rules are added or updated.
 
--- ───────────────────────── clean re-run ─────────────────────────
+-- ───────────────────────── safe re-run ─────────────────────────
+-- Keeps every table and its data. Functions, triggers and policies are rebuilt from scratch.
 drop trigger if exists on_auth_user_created on auth.users;
-drop table if exists public.audit_log, public.ticket_messages, public.tickets, public.announcements,
-  public.withdrawals, public.deposits, public.profiles cascade;
-drop function if exists public.handle_new_user, public.my_role, public.is_active_staff, public.has_perm(text),
-  public.log_action(text,text), public.submit_kyc, public.save_app_state(jsonb), public.spend_balance(numeric,text),
-  public.request_withdrawal(text,text,numeric), public.admin_set_role(text,text,boolean), public.admin_set_status(uuid,text),
-  public.admin_set_kyc(uuid,text,text), public.admin_adjust_balance(uuid,numeric,text), public.admin_deposit(bigint,boolean,text),
-  public.admin_withdrawal(bigint,boolean,text), public.deposit_defaults, public.ticket_msg_defaults, public.ticket_defaults,
-  public.clear_must_change, public.card_transfer(numeric), public.cancel_withdrawal(bigint),
-  public.admin_card_status(uuid,text,text) cascade;
+do $$ declare r record; begin
+  for r in select p.oid::regprocedure as f from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' loop
+    execute 'drop function if exists ' || r.f || ' cascade';
+  end loop;
+end $$;
+
+-- ───────────────────────── platform settings (one row) ─────────────────────────
+create table if not exists public.app_settings (
+  id int primary key default 1 check (id = 1),
+  data jsonb not null,
+  updated_at timestamptz not null default now(),
+  updated_by uuid
+);
+insert into public.app_settings (data) values ('{
+  "min_dep": 10, "dep_fee_pct": 1,
+  "min_wd": 20, "wd_fee": 1, "wd_fee_pct": 0, "bank_min_wd": 100, "bank_wd_fee": 15, "wd_day": 20000,
+  "maint": false, "reg": true, "capt": true, "kyc_req": false, "staff_2fa": false, "sess": 30, "auto_wd": 0, "ipw": ""
+}') on conflict (id) do nothing;
+alter table public.app_settings enable row level security;
+drop policy if exists "everyone reads settings" on public.app_settings;
+create policy "everyone reads settings" on public.app_settings for select using (true);
+
+create function public.setting(k text) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select data -> k from app_settings where id = 1
+$$;
+
+-- emails a super admin invited; they may sign up even while public registration is closed
+create table if not exists public.staff_invites (email text primary key, created_at timestamptz not null default now());
+alter table public.staff_invites enable row level security;
 
 -- ───────────────────────── profiles ─────────────────────────
-create table public.profiles (
+create table if not exists public.profiles (
   id          uuid primary key references auth.users on delete cascade,
   email       text unique not null,
   name        text,
@@ -23,6 +45,7 @@ create table public.profiles (
   status      text not null default 'active'   check (status in ('active','frozen','disabled')),
   kyc         text not null default 'none'     check (kyc in ('none','pending','verified','rejected')),
   kyc_note    text,
+  kyc_doc     jsonb not null default '{}'::jsonb,     -- what the customer submitted (paths in the private 'kyc' bucket)
   balance     numeric(14,2) not null default 0 check (balance >= 0),
   card_funds  numeric(14,2) not null default 0 check (card_funds >= 0), -- money moved onto the customer's cards
   card_flags  jsonb not null default '{}'::jsonb,   -- admin freezes / terminations, by card id
@@ -32,9 +55,19 @@ create table public.profiles (
   last_seen   timestamptz
 );
 
+-- columns added after the first version
+alter table public.profiles add column if not exists card_funds numeric(14,2) not null default 0;
+alter table public.profiles add column if not exists card_flags jsonb not null default '{}'::jsonb;
+alter table public.profiles add column if not exists kyc_doc jsonb not null default '{}'::jsonb;
+
 create function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if not coalesce((public.setting('reg'))::boolean, true)
+     and not exists (select 1 from public.staff_invites i where i.email = lower(new.email)) then
+    raise exception 'Registration is closed';
+  end if;
+  delete from public.staff_invites where email = lower(new.email);
   insert into public.profiles (id, email, name)
   values (new.id, lower(new.email), coalesce(new.raw_user_meta_data->>'name', split_part(new.email,'@',1)));
   return new;
@@ -47,9 +80,18 @@ insert into public.profiles (id, email, name)
   on conflict (id) do nothing;
 
 -- helpers
+-- staff who turned on 2FA must be signed in with it (aal2); when "staff_2fa" is on, every staff member must
+create function public.mfa_ok() returns boolean
+language sql stable security definer set search_path = public, auth as $$
+  select case
+    when exists (select 1 from auth.mfa_factors f where f.user_id = auth.uid() and f.status = 'verified')
+      then coalesce(auth.jwt() ->> 'aal', 'aal1') = 'aal2'
+    else not coalesce((public.setting('staff_2fa'))::boolean, false) end
+$$;
 create function public.my_role() returns text
 language sql stable security definer set search_path = public as $$
-  select role from profiles where id = auth.uid() and status = 'active'
+  select case when role = 'customer' or public.mfa_ok() then role else 'customer' end
+    from profiles where id = auth.uid() and status = 'active'
 $$;
 create function public.is_active_staff() returns boolean
 language sql stable security definer set search_path = public as $$
@@ -67,8 +109,10 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 alter table public.profiles enable row level security;
+drop policy if exists "own or staff can read" on public.profiles;
 create policy "own or staff can read" on public.profiles for select
   using (id = auth.uid() or public.has_perm('users.view'));
+drop policy if exists "own row update" on public.profiles;
 create policy "own row update" on public.profiles for update
   using (id = auth.uid()) with check (id = auth.uid());
 -- customers may only touch these columns directly; everything else goes through functions
@@ -76,7 +120,7 @@ revoke update on public.profiles from authenticated, anon;
 grant update (name, last_seen, app_state) on public.profiles to authenticated;
 
 -- ───────────────────────── audit log ─────────────────────────
-create table public.audit_log (
+create table if not exists public.audit_log (
   id bigserial primary key,
   actor uuid references public.profiles(id) on delete set null,
   actor_email text,
@@ -85,6 +129,7 @@ create table public.audit_log (
   created_at timestamptz not null default now()
 );
 alter table public.audit_log enable row level security;
+drop policy if exists "super reads audit" on public.audit_log;
 create policy "super reads audit" on public.audit_log for select using (public.my_role() = 'super');
 
 create function public.log_action(a text, tgt text) returns void
@@ -94,11 +139,39 @@ language sql security definer set search_path = public as $$
 $$;
 
 -- ───────────────────────── customer functions ─────────────────────────
-create function public.submit_kyc() returns void
+create function public.submit_kyc(doc jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+declare f text; uid text := auth.uid()::text;
+begin
+  if coalesce(trim(doc->>'name'),'') = '' or coalesce(trim(doc->>'number'),'') = '' then raise exception 'Name and document number are required'; end if;
+  if doc->'files'->>'front' is null or doc->'files'->>'selfie' is null then raise exception 'Document photo and selfie are required'; end if;
+  for f in select value from jsonb_each_text(doc->'files') loop
+    if split_part(f, '/', 1) <> uid then raise exception 'Bad file path'; end if;
+  end loop;
+  update profiles set kyc = 'pending', kyc_note = null,
+    kyc_doc = jsonb_build_object(
+      'type', left(doc->>'type', 20), 'name', left(doc->>'name', 120), 'number', left(doc->>'number', 40),
+      'dob', left(doc->>'dob', 10), 'country', left(doc->>'country', 2), 'files', doc->'files', 'submitted_at', now())
+   where id = auth.uid() and kyc in ('none','rejected');
+  if not found then raise exception 'Verification already submitted'; end if;
+end $$;
+
+-- every sign-in is recorded; staff sign-ins also appear in the audit log
+create table if not exists public.login_log (
+  id bigserial primary key,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  ua text,
+  created_at timestamptz not null default now()
+);
+alter table public.login_log enable row level security;
+drop policy if exists "own or super reads logins" on public.login_log;
+create policy "own or super reads logins" on public.login_log for select using (user_id = auth.uid() or public.my_role() = 'super');
+create function public.log_login(ua text) returns void
 language plpgsql security definer set search_path = public as $$
 begin
-  update profiles set kyc = 'pending', kyc_note = null
-   where id = auth.uid() and kyc in ('none','rejected');
+  insert into login_log(user_id, ua) values (auth.uid(), left(ua, 200));
+  update profiles set last_seen = now() where id = auth.uid();
+  if (select role from profiles where id = auth.uid()) <> 'customer' then perform log_action('a_login', left(ua, 80)); end if;
 end $$;
 
 create function public.clear_must_change() returns void
@@ -134,12 +207,12 @@ begin
 end $$;
 
 -- ───────────────────────── deposits ─────────────────────────
-create table public.deposits (
+create table if not exists public.deposits (
   id bigserial primary key,
   user_id uuid not null default auth.uid() references public.profiles(id) on delete cascade,
   network text not null check (length(network) between 2 and 40),
   manual boolean not null default false,
-  amount numeric(14,2) not null check (amount >= 10),
+  amount numeric(14,2) not null check (amount > 0),
   fee numeric(14,2) not null default 0,
   txid text,
   status text not null default 'pending' check (status in ('pending','completed','rejected')),
@@ -151,20 +224,30 @@ create table public.deposits (
 create function public.deposit_defaults() returns trigger
 language plpgsql as $$
 begin
-  new.user_id := auth.uid(); new.status := 'pending'; new.fee := round(new.amount * 0.01, 2);
+  if coalesce((public.setting('maint'))::boolean, false) then raise exception 'Woopay is under maintenance. Please try again later.'; end if;
+  if new.amount < coalesce((public.setting('min_dep'))::numeric, 10) then raise exception 'Minimum deposit is %', public.setting('min_dep'); end if;
+  new.user_id := auth.uid(); new.status := 'pending';
+  new.fee := round(new.amount * coalesce((public.setting('dep_fee_pct'))::numeric, 1) / 100, 2);
   new.reviewed_by := null; new.reviewed_at := null; new.note := null;
   return new;
 end $$;
+drop trigger if exists deposits_defaults on public.deposits;
 create trigger deposits_defaults before insert on public.deposits
   for each row execute function public.deposit_defaults();
+alter table public.deposits drop constraint if exists deposits_amount_check;
+alter table public.deposits add constraint deposits_amount_check check (amount > 0);
+alter table public.deposits drop constraint if exists deposits_network_check;
+alter table public.deposits add constraint deposits_network_check check (length(network) between 2 and 40);
 alter table public.deposits enable row level security;
+drop policy if exists "own or finance reads" on public.deposits;
 create policy "own or finance reads" on public.deposits for select
   using (user_id = auth.uid() or public.has_perm('funds'));
+drop policy if exists "customer creates own" on public.deposits;
 create policy "customer creates own" on public.deposits for insert
   with check (user_id = auth.uid());
 
 -- ───────────────────────── withdrawals ─────────────────────────
-create table public.withdrawals (
+create table if not exists public.withdrawals (
   id bigserial primary key,
   user_id uuid not null references public.profiles(id) on delete cascade,
   method text not null check (method in ('USDT-TRC20','BANK')),
@@ -178,17 +261,27 @@ create table public.withdrawals (
   created_at timestamptz not null default now(),
   reviewed_at timestamptz
 );
+alter table public.withdrawals drop constraint if exists withdrawals_status_check;
+alter table public.withdrawals add constraint withdrawals_status_check check (status in ('pending','completed','rejected','cancelled'));
 alter table public.withdrawals enable row level security;
+drop policy if exists "own or finance reads" on public.withdrawals;
 create policy "own or finance reads" on public.withdrawals for select
   using (user_id = auth.uid() or public.has_perm('funds'));
 
 -- the amount leaves the balance immediately and comes back if the request is rejected
 create function public.request_withdrawal(m text, addr text, amt numeric) returns bigint
 language plpgsql security definer set search_path = public as $$
-declare mn numeric; f numeric; nid bigint;
+declare mn numeric; f numeric; nid bigint; today numeric;
 begin
-  if m = 'BANK' then mn := 100; f := 15; elsif m = 'USDT-TRC20' then mn := 20; f := 1;
+  if coalesce((setting('maint'))::boolean, false) then raise exception 'Woopay is under maintenance. Please try again later.'; end if;
+  if m = 'BANK' then mn := coalesce((setting('bank_min_wd'))::numeric, 100); f := coalesce((setting('bank_wd_fee'))::numeric, 15);
+  elsif m = 'USDT-TRC20' then mn := coalesce((setting('min_wd'))::numeric, 20);
+    f := coalesce((setting('wd_fee'))::numeric, 1) + round(coalesce(amt,0) * coalesce((setting('wd_fee_pct'))::numeric, 0) / 100, 2);
   else raise exception 'Unknown method'; end if;
+  select coalesce(sum(amount), 0) into today from withdrawals
+   where user_id = auth.uid() and status in ('pending','completed') and created_at > now() - interval '1 day';
+  if today + coalesce(amt,0) > coalesce((setting('wd_day'))::numeric, 20000) then
+    raise exception 'Daily withdrawal limit is %', setting('wd_day'); end if;
   if amt is null or amt < mn then raise exception 'Minimum withdrawal is %', mn; end if;
   if length(coalesce(addr,'')) < 6 then raise exception 'Address required'; end if;
   update profiles set balance = balance - amt
@@ -211,6 +304,35 @@ begin
 end $$;
 
 -- ───────────────────────── admin functions ─────────────────────────
+create function public.admin_save_settings(d jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+declare k text; allowed text[] := array['min_dep','dep_fee_pct','min_wd','wd_fee','wd_fee_pct','bank_min_wd','bank_wd_fee','wd_day',
+  'maint','reg','capt','kyc_req','staff_2fa','sess','auto_wd','ipw'];
+begin
+  if my_role() is distinct from 'super' then raise exception 'Only a super admin can change settings'; end if;
+  for k in select jsonb_object_keys(d) loop
+    if not k = any(allowed) then raise exception 'Unknown setting %', k; end if;
+    if k in ('maint','reg','capt','kyc_req','staff_2fa') and jsonb_typeof(d->k) <> 'boolean' then raise exception '% must be true/false', k; end if;
+    if k not in ('maint','reg','capt','kyc_req','staff_2fa','ipw') and (jsonb_typeof(d->k) <> 'number' or (d->>k)::numeric < 0) then raise exception '% must be a positive number', k; end if;
+  end loop;
+  update app_settings set data = data || d, updated_at = now(), updated_by = auth.uid() where id = 1;
+  perform log_action('act_set', (select string_agg(x, ', ') from jsonb_object_keys(d) x));
+end $$;
+
+create function public.admin_invite(target_email text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if my_role() is distinct from 'super' then raise exception 'Only a super admin can invite staff'; end if;
+  insert into staff_invites(email) values (lower(target_email)) on conflict (email) do update set created_at = now();
+end $$;
+
+-- which staff members have 2FA turned on (for the staff list)
+create function public.staff_mfa() returns setof uuid
+language sql stable security definer set search_path = public, auth as $$
+  select distinct f.user_id from auth.mfa_factors f join public.profiles p on p.id = f.user_id
+   where f.status = 'verified' and p.role <> 'customer' and public.has_perm('users.view')
+$$;
+
 create function public.admin_card_status(target uuid, card_id text, new_status text) returns void
 language plpgsql security definer set search_path = public as $$
 begin
@@ -303,7 +425,7 @@ begin
 end $$;
 
 -- ───────────────────────── announcements ─────────────────────────
-create table public.announcements (
+create table if not exists public.announcements (
   id bigserial primary key,
   title text not null check (length(title) between 1 and 120),
   body text not null check (length(body) between 1 and 1000),
@@ -313,6 +435,7 @@ create table public.announcements (
   created_at timestamptz not null default now()
 );
 alter table public.announcements enable row level security;
+drop policy if exists "customers read theirs, staff read all" on public.announcements;
 create policy "customers read theirs, staff read all" on public.announcements for select using (
   public.is_active_staff() or (
     channel <> 'ch_mail' and (
@@ -320,11 +443,12 @@ create policy "customers read theirs, staff read all" on public.announcements fo
       or (audience = 'au_ver' and exists (select 1 from public.profiles p where p.id = auth.uid() and p.kyc = 'verified'))
       or (audience = 'au_kyc' and exists (select 1 from public.profiles p where p.id = auth.uid() and p.kyc <> 'verified'))
     )));
+drop policy if exists "broadcasters insert" on public.announcements;
 create policy "broadcasters insert" on public.announcements for insert
   with check (public.has_perm('broadcast') and created_by = auth.uid());
 
 -- ───────────────────────── tickets ─────────────────────────
-create table public.tickets (
+create table if not exists public.tickets (
   id bigserial primary key,
   user_id uuid not null default auth.uid() references public.profiles(id) on delete cascade,
   category text not null default 'c_card' check (category in ('c_card','c_dep','c_acc','c_api')),
@@ -342,14 +466,18 @@ begin
   new.updated_at := now();
   return new;
 end $$;
+drop trigger if exists tickets_defaults on public.tickets;
 create trigger tickets_defaults before insert or update on public.tickets
   for each row execute function public.ticket_defaults();
 alter table public.tickets enable row level security;
+drop policy if exists "own or support reads" on public.tickets;
 create policy "own or support reads" on public.tickets for select using (user_id = auth.uid() or public.has_perm('support'));
+drop policy if exists "customer opens own" on public.tickets;
 create policy "customer opens own" on public.tickets for insert with check (user_id = auth.uid());
+drop policy if exists "support updates" on public.tickets;
 create policy "support updates" on public.tickets for update using (public.has_perm('support'));
 
-create table public.ticket_messages (
+create table if not exists public.ticket_messages (
   id bigserial primary key,
   ticket_id bigint not null references public.tickets(id) on delete cascade,
   sender uuid default auth.uid() references public.profiles(id),
@@ -374,12 +502,15 @@ begin
   end if;
   return new;
 end $$;
+drop trigger if exists ticket_messages_defaults on public.ticket_messages;
 create trigger ticket_messages_defaults before insert on public.ticket_messages
   for each row execute function public.ticket_msg_defaults();
 alter table public.ticket_messages enable row level security;
+drop policy if exists "read own (public) or support" on public.ticket_messages;
 create policy "read own (public) or support" on public.ticket_messages for select using (
   public.has_perm('support')
   or (not internal and exists (select 1 from public.tickets t where t.id = ticket_id and t.user_id = auth.uid())));
+drop policy if exists "owner or support writes" on public.ticket_messages;
 create policy "owner or support writes" on public.ticket_messages for insert with check (
   public.has_perm('support')
   or exists (select 1 from public.tickets t where t.id = ticket_id and t.user_id = auth.uid()));
@@ -387,8 +518,11 @@ create policy "owner or support writes" on public.ticket_messages for insert wit
 -- ───────────────────────── table permissions ─────────────────────────
 -- explicit grants, so it works even if "Grant API access to new tables automatically" was left off
 grant usage on schema public to anon, authenticated;
+revoke all on public.app_settings, public.staff_invites, public.login_log from anon, authenticated;
 revoke all on public.profiles, public.audit_log, public.deposits, public.withdrawals,
   public.announcements, public.tickets, public.ticket_messages from anon, authenticated;
+grant select on public.app_settings to anon, authenticated;
+grant select on public.login_log to authenticated;
 grant select on public.profiles, public.audit_log, public.deposits, public.withdrawals,
   public.announcements, public.tickets, public.ticket_messages to authenticated;
 grant insert on public.deposits, public.announcements, public.tickets, public.ticket_messages to authenticated;
@@ -399,7 +533,8 @@ grant usage on all sequences in schema public to authenticated;
 -- ───────────────────────── function permissions ─────────────────────────
 revoke execute on all functions in schema public from public, anon;
 grant execute on function public.my_role, public.is_active_staff, public.has_perm(text) to authenticated;
-grant execute on function public.submit_kyc, public.spend_balance(numeric,text), public.clear_must_change,
+grant execute on function public.submit_kyc(jsonb), public.log_login(text), public.admin_save_settings(jsonb),
+  public.admin_invite(text), public.staff_mfa, public.setting(text), public.mfa_ok, public.spend_balance(numeric,text), public.clear_must_change,
   public.card_transfer(numeric), public.cancel_withdrawal(bigint), public.admin_card_status(uuid,text,text), public.request_withdrawal(text,text,numeric),
   public.admin_set_role(text,text,boolean), public.admin_set_status(uuid,text), public.admin_set_kyc(uuid,text,text),
   public.admin_adjust_balance(uuid,numeric,text), public.admin_deposit(bigint,boolean,text), public.admin_withdrawal(bigint,boolean,text)
@@ -407,8 +542,27 @@ grant execute on function public.submit_kyc, public.spend_balance(numeric,text),
 revoke execute on function public.log_action(text,text), public.handle_new_user from authenticated, public;
 
 -- ───────────────────────── realtime ─────────────────────────
-alter publication supabase_realtime add table public.profiles, public.deposits, public.withdrawals,
-  public.announcements, public.tickets, public.ticket_messages;
+do $$ declare t text; begin
+  foreach t in array array['app_settings', 'profiles', 'deposits', 'withdrawals', 'announcements', 'tickets', 'ticket_messages'] loop
+    if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t) then
+      execute format('alter publication supabase_realtime add table public.%I', t);
+    end if;
+  end loop;
+end $$;
+
+-- ───────────────────────── KYC files (private storage bucket) ─────────────────────────
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('kyc', 'kyc', false, 6291456, array['image/jpeg','image/png','image/webp','image/heic','application/pdf'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+drop policy if exists "kyc: upload own" on storage.objects;
+drop policy if exists "kyc: replace own" on storage.objects;
+drop policy if exists "kyc: read own or reviewers" on storage.objects;
+create policy "kyc: upload own" on storage.objects for insert to authenticated
+  with check (bucket_id = 'kyc' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "kyc: replace own" on storage.objects for update to authenticated
+  using (bucket_id = 'kyc' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "kyc: read own or reviewers" on storage.objects for select to authenticated
+  using (bucket_id = 'kyc' and ((storage.foldername(name))[1] = auth.uid()::text or public.has_perm('kyc')));
 
 -- ───────────────────────── first super admin ─────────────────────────
 -- 1) Sign up once in the customer app (or admin page) with your own email.

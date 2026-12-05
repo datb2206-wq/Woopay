@@ -467,7 +467,7 @@ uptime:['Uptime','Доступность','系统稳定性'],secure:['Card data 
 demoNote:['Demo build · sample data only · nothing leaves your browser','Демо-версия · тестовые данные · ничего не отправляется','演示版本 · 仅示例数据 · 数据不会离开浏览器'],
 errEmail:['Enter a valid email','Введите корректный email','请输入有效邮箱'],errPwd:['Password must be at least 8 characters','Пароль — минимум 8 символов','密码至少 8 位'],errMatch:['Passwords do not match','Пароли не совпадают','两次密码不一致'],errAgree:['Please accept the terms','Примите условия','请同意条款'],
 verifyT:['Security check','Проверка безопасности','安全验证'],verifyH:['Drag the slider so the piece fits the gap.','Перетащите ползунок, чтобы фрагмент встал на место.','拖动滑块，使拼图块对准缺口。'],slide:['Slide to verify →','Сдвиньте для проверки →','向右滑动验证 →'],verOk:['Verified. Signing you in…','Проверено. Входим…','验证通过，正在登录…'],verBad:['Not quite — try again','Не совсем — попробуйте снова','未对准，请重试'],
-resetT:['Reset password','Сброс пароля','重置密码'],resetH:['Enter your account email. In this demo no email is actually sent.','Укажите email аккаунта. В демо письмо не отправляется.','输入账户邮箱。演示版不会真正发送邮件。'],resetB:['Send reset link','Отправить ссылку','发送重置链接'],resetOk:['Demo: reset request recorded','Демо: запрос на сброс сохранён','演示：已记录重置请求'],
+resetT:['Reset password','Сброс пароля','重置密码'],resetH:['Enter your account email and we will send you a link to set a new password.','Укажите email аккаунта — мы пришлём ссылку для нового пароля.','输入账户邮箱，我们将发送设置新密码的链接。'],resetB:['Send reset link','Отправить ссылку','发送重置链接'],resetOk:['Demo: reset request recorded','Демо: запрос на сброс сохранён','演示：已记录重置请求'],
 overview:['Overview','Обзор','总览'],card:['Cards','Карты','卡片管理'],apply:['Card application','Выпуск карты','申请新卡'],'my-cards':['My cards','Мои карты','我的卡片'],'card-groups':['Card groups','Группы карт','卡片分组'],'card-tx':['Transaction history','История транзакций','交易记录'],'card-details':['Card details','Детали карты','卡片详情'],otp:['OTP / 3DS codes','Коды OTP / 3DS','OTP / 3DS 验证码'],
 wallet:['VCC wallet','Кошелёк VCC','VCC 钱包'],'wallet-tx':['Wallet transactions','Операции кошелька','钱包流水'],deposits:['Deposit records','История пополнений','充值记录'],withdrawals:['Withdrawal records','История выводов','提现记录'],
 'user-center':['User center','Личный кабинет','用户中心'],'sub-accounts':['Sub-accounts','Субаккаунты','子账户管理'],developer:['Developer','Разработчикам','开发者中心'],reminders:['Reminder center','Уведомления','提醒中心'],
@@ -537,6 +537,20 @@ r_cuf:['Card ••{c} was unfrozen','Карта ••{c} разморожен�
 r_depNo:['Deposit of {a} was rejected','Пополнение {a} отклонено','充值 {a} 被拒绝'],
 r_wdOk:['Withdrawal of {a} was sent','Вывод {a} отправлен','提现 {a} 已打款'],
 r_wdNo:['Withdrawal of {a} was rejected and refunded','Вывод {a} отклонён, средства возвращены','提现 {a} 被拒绝，已退回'],
+kycName:['Full name (as on the document)','ФИО (как в документе)','姓名（与证件一致）'],
+kycNo:['Document number','Номер документа','证件号码'],
+kycBack:['Back of the document','Оборот документа','证件背面'],
+kycSelfie:['Selfie holding the document','Селфи с документом','手持证件自拍'],
+kycSelfieH:['Face and document clearly visible','Лицо и документ хорошо видны','脸部与证件清晰可见'],
+kycNeed:['Fill in your name, document number, document photo and selfie.','Укажите ФИО, номер документа, фото документа и селфи.','请填写姓名、证件号码，并上传证件照片和自拍。'],
+kycBig:['Each file must be under 6 MB.','Каждый файл должен быть меньше 6 МБ.','每个文件需小于 6 MB。'],
+kycUp:['Uploading documents…','Загрузка документов…','正在上传资料…'],
+kycReqT:['Complete identity verification before ordering a card.','Пройдите верификацию перед заказом карты.','请先完成身份认证再申请卡片。'],
+maintBar:['Woopay is under maintenance. Deposits and withdrawals are paused for a short time.','Woopay на обслуживании. Пополнения и выводы временно приостановлены.','Woopay 正在维护，充值和提现暂时暂停。'],
+regClosed:['New registrations are closed right now.','Регистрация сейчас закрыта.','暂不开放新用户注册。'],
+resetSent:['If this email has an account, a reset link is on its way. Check your inbox (and spam).','Если аккаунт существует, ссылка уже отправлена. Проверьте почту и спам.','如该邮箱已注册，重置链接已发送，请查看收件箱（及垃圾邮件）。'],
+newPwT:['Set a new password','Новый пароль','设置新密码'],
+newPwOk:['Password updated. You are signed in.','Пароль обновлён. Вы вошли.','密码已更新，已为您登录。'],
 r_kyc:['Complete level 2 KYC to raise your limits','Пройдите KYC уровня 2 для повышения лимитов','完成二级 KYC 以提升限额'],r_login:['New sign-in from Chrome on macOS','Новый вход: Chrome на macOS','新登录：macOS 上的 Chrome'],r_mnt:['Scheduled maintenance Sunday 02:00–03:00 UTC','Плановые работы в воскресенье 02:00–03:00 UTC','周日 02:00–03:00 UTC 例行维护'],r_wd:['Withdrawal of {a} completed','Вывод {a} выполнен','提现 {a} 已完成'],r_bin:['New BIN 556766 (HKD) is now available','Доступен новый BIN 556766 (HKD)','新卡段 556766（HKD）已上线'],
 tgCh:['Telegram channel','Канал в Telegram','Telegram 频道'],liveChat:['Live chat','Онлайн-чат','在线客服'],chanP:['Replies within 5 minutes, 24/7','Ответ в течение 5 минут, 24/7','7×24 小时，5 分钟内响应'],
 chatOpen:['Demo: live chat would open here','Демо: здесь откроется чат','演示：此处将打开在线客服'],kycBadge:['KYC L1','KYC ур.1','KYC 一级'],
@@ -597,7 +611,7 @@ S.orders.push({id:oid(),batch:bid(),type:'open',ctype:'prepaid',card:null,bin:'4
 S.orders.sort((a,b)=>b.time-a.time);
 const SERIES=[];for(let i=89;i>=0;i--)SERIES.push({d:ago(i),v:0});
 function syncSeries(){const m={};S.tx.forEach(x=>{if(x.st==='success'){const k=fdi(x.time);m[k]=(m[k]||0)+x.amt}});SERIES.forEach(d=>d.v=r2(m[fdi(d.d)]||0))}
-const dFee=(m,a)=>r2(m.startsWith('Bank')?Math.max(15,a*.005):a*.01);
+var SETX={};const dFee=(m,a)=>r2(m.startsWith('Bank')?Math.max(15,a*.005):a*(SETX.dep_fee_pct??1)/100);
 const NETS=['USDT-TRC20','USDT-ERC20','USDT-BEP20','USDT-TRC20'];
 for(let i=0;i<24;i++){const m=pick(NETS);S.dep.push({id:'DP'+(55310+i*13),m,amt:r2(ri(1500,12000)),txid:m.startsWith('Bank')?'SCB'+ri(1e7,9e7):(m.includes('TRC')?'':'0x')+Array.from({length:12},()=>'0123456789abcdef'[ri(0,15)]).join('')+'…',st:i===0?'pending':i===3?'review':i===6||i===11?'rejected':'success',fee:0,time:ago(i*5.5+rnd()*3)});if(i%5===2)S.dep[S.dep.length-1].m+=' · manual'}
 S.dep.forEach(d=>{d.fee=dFee(d.m,d.amt);if(d.st==='rejected')d.reason=d.m.startsWith('Bank')?'rj_name':'rj_tx'});
@@ -966,7 +980,7 @@ V['user-center']=()=>{const [cur,tb]=tabs('uc',['walletRec','security','kyc','ac
  <form class="pan" data-form="pwd"><div class="ph2"><h2>${t('chgPwd')}</h2></div><div class="bd g"><label class="f">${t('curPwd')}<input class="in" type="password" name="a" autocomplete="current-password"></label><label class="f">${t('newPwd')}<input class="in" type="password" name="b" autocomplete="new-password" data-pwm></label>${PWM()}<label class="f">${t('confirmPwd')}<input class="in" type="password" name="c" autocomplete="new-password"></label><button class="btn pri">${t('save')}</button></div></form></div>
  <section class="pan" style="margin-top:16px"><div class="ph2"><h2>${t('devices')}</h2></div><div class="bd">${[['Chrome · macOS','Bangkok, TH',ago(0),1],['Safari · iPhone','Bangkok, TH',ago(1,4)],['Edge · Windows','Singapore, SG',ago(6,2)]].map(([d,l,tm,me],i)=>`<div class="lrow" data-dev="${i}"><div><b>${d}</b> ${me?`<span class="pill ok">${t('thisDev')}</span>`:''}<div class="sm mute">${l} · ${fd(tm)}</div></div>${me?'':`<button class="btn s danger" data-act="rmrow">${t('signOutDev')}</button>`}</div>`).join('')}</div></section>`;
  if(cur==='kyc')b=`<section class="pan"><div class="ph2"><h2>${t('kycLevel')}: ${S.kyc}</h2>${S.kyc>=2?pill('review'):''}</div><div class="bd g"><div class="steps">${['kyc1','kyc2','kyc3'].map((k,i)=>`<div class="stp ${i<S.kyc?'done':''}"><div class="sm mute">L${i+1}</div><b>${t(k)}</b></div>`).join('')}</div><p class="mute">${t('kycP')}</p>
- ${S.kyc<2?`<form class="g" data-form="kyc" style="max-width:520px"><label class="f">${t('docType')}<select class="in" name="d">${opts([['p',t('passport')],['i',t('idcard')]],'p')}</select></label><label class="f">${t('front')} <span class="mute">${t('proofH')}</span><input class="in" type="file" name="f" accept="image/*,.pdf" style="padding:9px"></label><button class="btn pri" style="justify-self:start">${t('submit')}</button></form>`:`<p>${t('kycSub')}</p>`}</div></section>`;
+ ${S.kyc<2?`<form class="g" data-form="kyc" style="max-width:520px"><label class="f">${t('docType')}<select class="in" name="d">${opts([['p',t('passport')],['i',t('idcard')]],'p')}</select></label><label class="f">${t('kycName')}<input class="in" name="n" autocomplete="name" maxlength="120" value="${esc(S.prof.name||'')}"></label><div class="fg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px"><label class="f">${t('dob')}<input class="in" type="date" name="b"></label><label class="f">${t('country')}<select class="in" name="c">${opts(['VN','TH','SG','MY','PH','ID','HK','CN','RU','US','GB','AE','KR','JP'].map(c=>[c,c]),'VN')}</select></label></div><label class="f">${t('kycNo')}<input class="in" name="no" maxlength="40" autocomplete="off"></label><label class="f">${t('front')} <span class="mute">${t('proofH')}</span><input class="in" type="file" name="f" accept="image/*,.pdf" style="padding:9px"></label><label class="f">${t('kycBack')} <span class="mute">(${t('optional')})</span><input class="in" type="file" name="bk" accept="image/*,.pdf" style="padding:9px"></label><label class="f">${t('kycSelfie')} <span class="mute">${t('kycSelfieH')}</span><input class="in" type="file" name="sf" accept="image/*" capture="user" style="padding:9px"></label><button class="btn pri" style="justify-self:start">${t('submit')}</button></form>`:`<p>${t('kycSub')}</p>`}</div></section>`;
  if(cur==='acctSet')b=`<form class="pan" data-form="prof"><div class="ph2"><h2>${t('acctSet')}</h2></div><div class="bd g" style="max-width:560px"><label class="f">${t('name')}<input class="in" name="n" value="${esc(S.prof.name)}"></label><label class="f">${t('email')}<input class="in" value="${esc(S.user)}" disabled></label><label class="f">${t('tz')}<select class="in" name="tz">${opts(['Asia/Bangkok','Asia/Shanghai','Asia/Hong_Kong','Europe/Moscow','UTC','America/New_York'].map(z=>[z,z]),S.prof.tz)}</select></label><label class="f">${t('lang')}<select class="in" name="l">${opts([['en','English'],['ru','Русский'],['zh','中文']],L)}</select></label><fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend class="sm" style="font-weight:600;margin-bottom:6px">${t('notifPref')}</legend>${['np1','np2','np3'].map((k,i)=>`<label class="chk"><input type="checkbox" name="np${i}" ${S.np[i]?'checked':''}>${t(k)}</label>`).join('')}</fieldset><button class="btn pri" style="justify-self:start">${t('save')}</button></div></form>`;
  const fr=S.wd.filter(w=>w.st==='pending').reduce((a,w)=>a+w.amt,0),ini=S.prof.name.split(' ').map(x=>x[0]).join('').slice(0,2);
  const top=`<div class="hero ucr" style="margin-bottom:16px"><section class="pan"><div class="ph2"><h2>${t('userInfo')}</h2><span class="pill acc">${t('roleAdmin')}</span></div><div class="bd g"><div style="display:flex;gap:16px;align-items:center"><div class="avw"><label class="avup" title="${t('changePhoto')}">${avHtml(ini,'width:72px;height:72px;border-radius:50%;font-size:24px')}<span class="avcam">${I('cam')}</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-avatar="1" aria-label="${t('changePhoto')}"></label><button class="linkb sm" style="padding:2px 0" data-act="avpick">${t('changePhoto')}</button>${S.prof.avatar?`<button class="linkb sm" style="padding:0;color:var(--bad)" data-act="avdel">${t('removePhoto')}</button>`:''}</div><dl class="kv" style="margin:0;flex:1;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;row-gap:10px"><dt class="sm">${t('email')}</dt><dd class="mono sm" style="text-align:start">${esc(S.user)}</dd><span></span><dt class="sm">${t('nickname')}</dt><dd style="text-align:start"><b>${esc(S.prof.name)}</b></dd><button class="btn s" data-act="nick">${t('change')}</button><dt class="sm">${t('password')}</dt><dd class="mono" style="text-align:start">••••••••••</dd><button class="btn s" data-act="tab" data-k="uc" data-v="security">${t('change')}</button></dl></div>
@@ -1354,12 +1368,14 @@ async function authSubmit(){const em=$('#a-email').value.trim().toLowerCase();if
  const pw=$('#a-pwd').value,er=$('#a-err');er.textContent='';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return er.textContent=t('errEmail');if(mode==='reg'?!pwOk(pw):pw.length<8)return er.textContent=t(mode==='reg'?'errWeak':'errPwd');
  const lk=Math.min(+store.get('lk')||0,Date.now()+20000);if(mode!=='reg'&&Date.now()<lk)return er.textContent=t('errLock',{s:Math.ceil((lk-Date.now())/1000)});
+ if(mode==='reg'&&SETX.reg===false)return er.textContent=t('regClosed');
  if(mode==='reg'){if($('#a-pwd2').value!==pw)return er.textContent=t('errMatch');if(!$('#a-agree').checked)return er.textContent=t('errAgree')}
  const btn=$('#aform .btn.pri');authBusy=true;btn.disabled=true;let res;
  try{res=mode==='reg'?await sb.auth.signUp({email:em,password:pw,options:{data:{name:em.split('@')[0]}}}):await sb.auth.signInWithPassword({email:em,password:pw})}
  catch(e){res={error:e}}finally{authBusy=false;btn.disabled=false}
  if(res.error){const m=String(res.error.message||'');
   if(/registered|exists/i.test(m))return er.textContent=t('errTaken');
+  if(mode==='reg'&&/database error|closed/i.test(m))return er.textContent=t('regClosed');
   if(/confirm/i.test(m))return er.textContent=t('errConfirm');
   if(/fetch|network/i.test(m))return er.textContent=t('netErr');
   if(mode!=='reg'){const n=(+store.get('fails')||0)+1;store.set('fails',n);if(n>=5){const w=20;store.set('lk',Date.now()+w*1000);store.set('fails',0);er.textContent=t('errLock',{s:w})}else er.textContent=t('errLogin');$('#a-pwd').value='';return}
@@ -1367,7 +1383,7 @@ async function authSubmit(){const em=$('#a-email').value.trim().toLowerCase();if
  if(mode==='reg'&&!res.data.session)return er.textContent=t('errConfirm');
  store.set('fails',0);if(mode!=='reg'){if($('#a-rem').checked)store.set('email',em);else store.set('email','')}
  const user=res.data.user||res.data.session.user;
- captcha(async()=>{if(await liveEnter(user)){if(!location.hash)location.hash='overview';render()}})}
+ (SETX.capt===false?cb=>cb():captcha)(async()=>{if(await liveEnter(user)){sb.rpc('log_login',{ua:navigator.userAgent}).then(()=>{});if(!location.hash)location.hash='overview';render()}})}
 
 /* live versions of money, KYC, password and support actions */
 {const _dep=F.dep,_wd=F.wd,_kyc=F.kyc,_pwd=F.pwd,_tknew=F.tknew,_tkrep=F.tkrep,_wdc=A.wdc,_logout=A.logout;
@@ -1398,6 +1414,43 @@ async function authSubmit(){const em=$('#a-email').value.trim().toLowerCase();if
 
 /* reopen a saved session */
 if(sb)sb.auth.getSession().then(async({data})=>{const u=data&&data.session&&data.session.user;if(!u||S.user)return;if(await liveEnter(u)){if(!location.hash)location.hash='overview';render()}}).catch(()=>{});
+
+/* ---------- platform settings from the server (fees, limits, maintenance, registration) ---------- */
+function applySettings(d){if(!d)return;SETX=d;
+ WALLET.min_deposit=+d.min_dep||WALLET.min_deposit;
+ WALLET.withdraw.usdt.min=d.min_wd??WALLET.withdraw.usdt.min;WALLET.withdraw.usdt.fee=d.wd_fee??WALLET.withdraw.usdt.fee;
+ WALLET.withdraw.bank.min=d.bank_min_wd??WALLET.withdraw.bank.min;WALLET.withdraw.bank.fee=d.bank_wd_fee??WALLET.withdraw.bank.fee;
+ let bar=document.getElementById('maintbar');
+ if(d.maint){if(!bar){bar=document.createElement('div');bar.id='maintbar';bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9999;background:#b45309;color:#fff;font:600 13px/1.4 system-ui,sans-serif;padding:8px 14px;text-align:center';document.body.append(bar)}bar.textContent='⚠ '+t('maintBar')}else if(bar)bar.remove()}
+async function loadSettings(){try{const {data}=await sb.from('app_settings').select('data').eq('id',1).single();if(data)applySettings(data.data)}catch(e){}}
+if(sb){loadSettings();try{sb.channel('settings').on('postgres_changes',{event:'*',schema:'public',table:'app_settings'},p=>{applySettings(p.new&&p.new.data);if(S.user)render()}).subscribe()}catch(e){}}
+{const _order=F.order;F.order=f=>{if(LV&&SETX.kyc_req&&S.kyc<3){toast(t('kycReqT'),1);return}return _order(f)}}
+{const _wd2=F.wd;F.wd=f=>{if(LV&&SETX.maint)return toast(t('maintBar'),1);return _wd2(f)}}
+{const _dep2=F.dep;F.dep=f=>{if(LV&&SETX.maint)return toast(t('maintBar'),1);return _dep2(f)}}
+
+/* ---------- identity verification with real document upload ---------- */
+{const _kyc2=F.kyc;F.kyc=async f=>{if(!LV)return _kyc2(f);
+ const name=f.n.value.trim(),no=f.no.value.trim(),fr=f.f.files[0],bk=f.bk&&f.bk.files[0],sf=f.sf&&f.sf.files[0];
+ if(!name||!no||!fr||!sf)return toast(t('kycNeed'),1);
+ if([fr,bk,sf].some(x=>x&&x.size>6*1024*1024))return toast(t('kycBig'),1);
+ const btn=f.querySelector('button.pri');btn.disabled=true;const old=btn.textContent;btn.textContent=t('kycUp');
+ try{const files={};const ts=Date.now();
+  for(const [k,file] of [['front',fr],['back',bk],['selfie',sf]]){if(!file)continue;const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'jpg';
+   const path=`${LV.id}/${ts}-${k}.${ext}`;const {error}=await sb.storage.from('kyc').upload(path,file,{upsert:true,contentType:file.type||undefined});if(error)throw error;files[k]=path}
+  const {error}=await sb.rpc('submit_kyc',{doc:{type:f.d.value,name,number:no,dob:f.b.value||null,country:f.c.value,files}});if(error)throw error;
+  S.kyc=2;S.rem.unshift({k:'r_kyc',ty:'acc',time:new Date(),r:true});toast(t('kycSub'));render()}
+ catch(e){toast(sbErr(e),1)}finally{btn.disabled=false;btn.textContent=old}}}
+
+/* ---------- forgot password: email link → set a new password ---------- */
+{const _reset=F.reset;F.reset=async f=>{const em=(f.e.value||'').trim().toLowerCase();if(!sb||em===DEMO.e)return _reset(f);
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return toast(t('errEmail'),1);
+ const b=f.querySelector('button');b.disabled=true;const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});b.disabled=false;
+ if(error&&!/not found|user/i.test(error.message))return toast(sbErr(error),1);closeModal();toast(t('resetSent'))}}
+function newPwModal(){modal(t('newPwT'),`<form class="g" data-form="newpw" novalidate><label class="f">${t('newPwd')}<input class="in" type="password" name="b" autocomplete="new-password" data-pwm></label>${PWM()}<label class="f">${t('confirmPwd')}<input class="in" type="password" name="c" autocomplete="new-password"></label><button class="btn pri">${t('save')}</button></form>`)}
+F.newpw=async f=>{if(!pwOk(f.b.value))return ferr(f,'errWeak',t('errWeak'));if(f.b.value!==f.c.value)return ferr(f,'errMatch',t('errMatch'));
+ const {data,error}=await sb.auth.updateUser({password:f.b.value});if(error)return toast(sbErr(error),1);closeModal();toast(t('newPwOk'));
+ if(!S.user&&data.user&&await liveEnter(data.user)){location.hash='overview';render()}};
+if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPwModal,300)});
 /*LIVE-END*/
 render();
 }

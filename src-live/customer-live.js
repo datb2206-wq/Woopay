@@ -79,12 +79,14 @@ async function authSubmit(){const em=$('#a-email').value.trim().toLowerCase();if
  const pw=$('#a-pwd').value,er=$('#a-err');er.textContent='';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return er.textContent=t('errEmail');if(mode==='reg'?!pwOk(pw):pw.length<8)return er.textContent=t(mode==='reg'?'errWeak':'errPwd');
  const lk=Math.min(+store.get('lk')||0,Date.now()+20000);if(mode!=='reg'&&Date.now()<lk)return er.textContent=t('errLock',{s:Math.ceil((lk-Date.now())/1000)});
+ if(mode==='reg'&&SETX.reg===false)return er.textContent=t('regClosed');
  if(mode==='reg'){if($('#a-pwd2').value!==pw)return er.textContent=t('errMatch');if(!$('#a-agree').checked)return er.textContent=t('errAgree')}
  const btn=$('#aform .btn.pri');authBusy=true;btn.disabled=true;let res;
  try{res=mode==='reg'?await sb.auth.signUp({email:em,password:pw,options:{data:{name:em.split('@')[0]}}}):await sb.auth.signInWithPassword({email:em,password:pw})}
  catch(e){res={error:e}}finally{authBusy=false;btn.disabled=false}
  if(res.error){const m=String(res.error.message||'');
   if(/registered|exists/i.test(m))return er.textContent=t('errTaken');
+  if(mode==='reg'&&/database error|closed/i.test(m))return er.textContent=t('regClosed');
   if(/confirm/i.test(m))return er.textContent=t('errConfirm');
   if(/fetch|network/i.test(m))return er.textContent=t('netErr');
   if(mode!=='reg'){const n=(+store.get('fails')||0)+1;store.set('fails',n);if(n>=5){const w=20;store.set('lk',Date.now()+w*1000);store.set('fails',0);er.textContent=t('errLock',{s:w})}else er.textContent=t('errLogin');$('#a-pwd').value='';return}
@@ -92,7 +94,7 @@ async function authSubmit(){const em=$('#a-email').value.trim().toLowerCase();if
  if(mode==='reg'&&!res.data.session)return er.textContent=t('errConfirm');
  store.set('fails',0);if(mode!=='reg'){if($('#a-rem').checked)store.set('email',em);else store.set('email','')}
  const user=res.data.user||res.data.session.user;
- captcha(async()=>{if(await liveEnter(user)){if(!location.hash)location.hash='overview';render()}})}
+ (SETX.capt===false?cb=>cb():captcha)(async()=>{if(await liveEnter(user)){sb.rpc('log_login',{ua:navigator.userAgent}).then(()=>{});if(!location.hash)location.hash='overview';render()}})}
 
 /* live versions of money, KYC, password and support actions */
 {const _dep=F.dep,_wd=F.wd,_kyc=F.kyc,_pwd=F.pwd,_tknew=F.tknew,_tkrep=F.tkrep,_wdc=A.wdc,_logout=A.logout;
@@ -123,3 +125,40 @@ async function authSubmit(){const em=$('#a-email').value.trim().toLowerCase();if
 
 /* reopen a saved session */
 if(sb)sb.auth.getSession().then(async({data})=>{const u=data&&data.session&&data.session.user;if(!u||S.user)return;if(await liveEnter(u)){if(!location.hash)location.hash='overview';render()}}).catch(()=>{});
+
+/* ---------- platform settings from the server (fees, limits, maintenance, registration) ---------- */
+function applySettings(d){if(!d)return;SETX=d;
+ WALLET.min_deposit=+d.min_dep||WALLET.min_deposit;
+ WALLET.withdraw.usdt.min=d.min_wd??WALLET.withdraw.usdt.min;WALLET.withdraw.usdt.fee=d.wd_fee??WALLET.withdraw.usdt.fee;
+ WALLET.withdraw.bank.min=d.bank_min_wd??WALLET.withdraw.bank.min;WALLET.withdraw.bank.fee=d.bank_wd_fee??WALLET.withdraw.bank.fee;
+ let bar=document.getElementById('maintbar');
+ if(d.maint){if(!bar){bar=document.createElement('div');bar.id='maintbar';bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9999;background:#b45309;color:#fff;font:600 13px/1.4 system-ui,sans-serif;padding:8px 14px;text-align:center';document.body.append(bar)}bar.textContent='⚠ '+t('maintBar')}else if(bar)bar.remove()}
+async function loadSettings(){try{const {data}=await sb.from('app_settings').select('data').eq('id',1).single();if(data)applySettings(data.data)}catch(e){}}
+if(sb){loadSettings();try{sb.channel('settings').on('postgres_changes',{event:'*',schema:'public',table:'app_settings'},p=>{applySettings(p.new&&p.new.data);if(S.user)render()}).subscribe()}catch(e){}}
+{const _order=F.order;F.order=f=>{if(LV&&SETX.kyc_req&&S.kyc<3){toast(t('kycReqT'),1);return}return _order(f)}}
+{const _wd2=F.wd;F.wd=f=>{if(LV&&SETX.maint)return toast(t('maintBar'),1);return _wd2(f)}}
+{const _dep2=F.dep;F.dep=f=>{if(LV&&SETX.maint)return toast(t('maintBar'),1);return _dep2(f)}}
+
+/* ---------- identity verification with real document upload ---------- */
+{const _kyc2=F.kyc;F.kyc=async f=>{if(!LV)return _kyc2(f);
+ const name=f.n.value.trim(),no=f.no.value.trim(),fr=f.f.files[0],bk=f.bk&&f.bk.files[0],sf=f.sf&&f.sf.files[0];
+ if(!name||!no||!fr||!sf)return toast(t('kycNeed'),1);
+ if([fr,bk,sf].some(x=>x&&x.size>6*1024*1024))return toast(t('kycBig'),1);
+ const btn=f.querySelector('button.pri');btn.disabled=true;const old=btn.textContent;btn.textContent=t('kycUp');
+ try{const files={};const ts=Date.now();
+  for(const [k,file] of [['front',fr],['back',bk],['selfie',sf]]){if(!file)continue;const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'jpg';
+   const path=`${LV.id}/${ts}-${k}.${ext}`;const {error}=await sb.storage.from('kyc').upload(path,file,{upsert:true,contentType:file.type||undefined});if(error)throw error;files[k]=path}
+  const {error}=await sb.rpc('submit_kyc',{doc:{type:f.d.value,name,number:no,dob:f.b.value||null,country:f.c.value,files}});if(error)throw error;
+  S.kyc=2;S.rem.unshift({k:'r_kyc',ty:'acc',time:new Date(),r:true});toast(t('kycSub'));render()}
+ catch(e){toast(sbErr(e),1)}finally{btn.disabled=false;btn.textContent=old}}}
+
+/* ---------- forgot password: email link → set a new password ---------- */
+{const _reset=F.reset;F.reset=async f=>{const em=(f.e.value||'').trim().toLowerCase();if(!sb||em===DEMO.e)return _reset(f);
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return toast(t('errEmail'),1);
+ const b=f.querySelector('button');b.disabled=true;const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});b.disabled=false;
+ if(error&&!/not found|user/i.test(error.message))return toast(sbErr(error),1);closeModal();toast(t('resetSent'))}}
+function newPwModal(){modal(t('newPwT'),`<form class="g" data-form="newpw" novalidate><label class="f">${t('newPwd')}<input class="in" type="password" name="b" autocomplete="new-password" data-pwm></label>${PWM()}<label class="f">${t('confirmPwd')}<input class="in" type="password" name="c" autocomplete="new-password"></label><button class="btn pri">${t('save')}</button></form>`)}
+F.newpw=async f=>{if(!pwOk(f.b.value))return ferr(f,'errWeak',t('errWeak'));if(f.b.value!==f.c.value)return ferr(f,'errMatch',t('errMatch'));
+ const {data,error}=await sb.auth.updateUser({password:f.b.value});if(error)return toast(sbErr(error),1);closeModal();toast(t('newPwOk'));
+ if(!S.user&&data.user&&await liveEnter(data.user)){location.hash='overview';render()}};
+if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPwModal,300)});

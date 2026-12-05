@@ -325,6 +325,28 @@ td.sm,td.nw{white-space:nowrap}td .acts{flex-wrap:nowrap}
 <script>
 {
 const K={
+tfa:['Two-step verification (2FA)','Двухэтапная проверка (2FA)','两步验证 (2FA)'],
+tfaOn:['2FA is on','2FA включена','已开启 2FA'],
+tfaReq:['Require 2FA for all staff','Обязательная 2FA для сотрудников','所有员工必须开启 2FA'],
+tfaReqP:['Staff without an authenticator app must set one up before they can work.','Сотрудники без приложения-аутентификатора должны настроить его перед работой.','未绑定验证器的员工需先完成设置才能操作。'],
+tfaIntro:['Scan this QR code with Google Authenticator, Microsoft Authenticator or Authy, then enter the 6-digit code.','Отсканируйте QR-код в Google Authenticator, Microsoft Authenticator или Authy и введите 6-значный код.','用 Google Authenticator、Microsoft Authenticator 或 Authy 扫描二维码，然后输入 6 位验证码。'],
+tfaKey:['Or enter this key manually','Или введите ключ вручную','或手动输入此密钥'],
+tfaCode:['6-digit code','6-значный код','6 位验证码'],
+tfaBad:['That code is not right. Check the time on your phone and try again.','Код неверный. Проверьте время на телефоне и повторите.','验证码不正确，请检查手机时间后重试。'],
+tfaDone:['2FA is on. You will need the code at every sign-in.','2FA включена. Код потребуется при каждом входе.','已开启 2FA，每次登录都需要验证码。'],
+tfaOff:['Turn off 2FA','Отключить 2FA','关闭 2FA'],
+tfaOffDone:['2FA turned off','2FA отключена','已关闭 2FA'],
+tfaIsOn:['2FA is on for your account. Every sign-in asks for a code from your authenticator app.','2FA включена. При каждом входе нужен код из приложения.','您的账户已开启 2FA，每次登录都需要验证器中的验证码。'],
+tfaMust:['Your organisation requires 2FA. Set it up to continue.','В организации обязательна 2FA. Настройте её, чтобы продолжить.','贵组织要求开启 2FA，请先完成设置。'],
+tfaAsk:['Enter the 6-digit code from your authenticator app.','Введите 6-значный код из приложения-аутентификатора.','请输入验证器中的 6 位验证码。'],
+verify:['Verify','Подтвердить','验证'],
+resetSent:['If this email has an account, a reset link is on its way. Check your inbox (and spam).','Если аккаунт существует, ссылка отправлена. Проверьте почту и спам.','如该邮箱已注册，重置链接已发送，请查看收件箱（及垃圾邮件）。'],
+needEmailFirst:['Type your email above first.','Сначала введите email выше.','请先在上方输入邮箱。'],
+newPwT:['Set a new password','Новый пароль','设置新密码'],
+loginsT:['Recent sign-ins','Последние входы','最近登录'],
+noFile:['Not provided','Не загружено','未提供'],
+openFile:['Open file','Открыть файл','打开文件'],
+newItems:['New items need review','Есть новые заявки на проверку','有新的待审核事项'],
 netErr:['Cannot reach the server. Check your connection and try again.','Сервер недоступен. Проверьте подключение.','无法连接服务器，请检查网络。'],
 notStaff:['This account has no admin access.','У этого аккаунта нет доступа администратора.','此账户没有管理员权限。'],
 staffOff:['This admin account is disabled.','Этот аккаунт администратора отключён.','此管理员账户已停用。'],
@@ -353,7 +375,7 @@ signInSub:['Staff only. Every action is recorded in the audit log.','Тольк�
 email:['Email','Эл. почта','邮箱'],password:['Password','Пароль','密码'],otp:['2FA code','Код 2FA','双重验证码'],
 signIn:['Sign in','Войти','登录'],signOut:['Sign out','Выйти','退出登录'],
 demoNote:['Demo build · sample data only · nothing leaves your browser','Демо-версия · тестовые данные · ничего не покидает браузер','演示版本 · 仅示例数据 · 数据不会离开浏览器'],
-badLogin:['Enter your email and password','Введите почту и пароль','请输入邮箱和密码'],wrongPw:['Incorrect email or password','Неверная почта или пароль','邮箱或密码错误'],locked:['Too many attempts. Try again in {s}s','Слишком много попыток. Повторите через {s} с','尝试次数过多，请 {s} 秒后再试'],expired:['Session expired — please sign in again','Сеанс истёк — войдите снова','会话已过期，请重新登录'],showPw:['Show password','Показать пароль','显示密码'],forgot:['Forgot your password? Ask a super admin to reset it.','Забыли пароль? Обратитесь к суперадмину.','忘记密码？请联系超级管理员重置。'],
+badLogin:['Enter your email and password','Введите почту и пароль','请输入邮箱和密码'],wrongPw:['Incorrect email or password','Неверная почта или пароль','邮箱或密码错误'],locked:['Too many attempts. Try again in {s}s','Слишком много попыток. Повторите через {s} с','尝试次数过多，请 {s} 秒后再试'],expired:['Session expired — please sign in again','Сеанс истёк — войдите снова','会话已过期，请重新登录'],showPw:['Show password','Показать пароль','显示密码'],forgot:['Forgot your password? Email me a reset link','Забыли пароль? Прислать ссылку на почту','忘记密码？发送重置链接到邮箱'],
 userApp:['Open user app','Открыть клиентское приложение','打开用户端'],
 demo:['DEMO','ДЕМО','演示'],
 s_over:['Overview','Обзор','概览'],s_cust:['Customers','Клиенты','客户'],s_cards:['Cards','Карты','卡片'],s_funds:['Funds','Средства','资金'],s_risk:['Risk','Риски','风控'],s_sup:['Support','Поддержка','支持'],s_sys:['System','Система','系统'],
@@ -468,6 +490,28 @@ csvOk:['CSV downloaded','CSV загружен','CSV 已下载'],
 };
 
 const VI={
+tfa:'Xác thực 2 lớp (2FA)',
+tfaOn:'Đã bật 2FA',
+tfaReq:'Bắt buộc 2FA cho mọi nhân viên',
+tfaReqP:'Nhân viên chưa cài ứng dụng xác thực phải cài xong mới làm việc được.',
+tfaIntro:'Quét mã QR bằng Google Authenticator, Microsoft Authenticator hoặc Authy, rồi nhập mã 6 số.',
+tfaKey:'Hoặc nhập khóa này bằng tay',
+tfaCode:'Mã 6 số',
+tfaBad:'Mã chưa đúng. Kiểm tra giờ trên điện thoại rồi thử lại.',
+tfaDone:'Đã bật 2FA. Mỗi lần đăng nhập sẽ cần nhập mã.',
+tfaOff:'Tắt 2FA',
+tfaOffDone:'Đã tắt 2FA',
+tfaIsOn:'Tài khoản của bạn đã bật 2FA. Mỗi lần đăng nhập cần mã từ ứng dụng xác thực.',
+tfaMust:'Hệ thống yêu cầu bật 2FA. Hãy cài đặt để tiếp tục.',
+tfaAsk:'Nhập mã 6 số trong ứng dụng xác thực.',
+verify:'Xác nhận',
+resetSent:'Nếu email này có tài khoản, link đặt lại mật khẩu đang được gửi. Kiểm tra hộp thư (cả mục Spam).',
+needEmailFirst:'Nhập email ở trên trước đã.',
+newPwT:'Đặt mật khẩu mới',
+loginsT:'Lần đăng nhập gần đây',
+noFile:'Chưa tải lên',
+openFile:'Mở file',
+newItems:'Có mục mới cần duyệt',
 netErr:'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.',
 notStaff:'Tài khoản này không có quyền quản trị.',
 staffOff:'Tài khoản quản trị này đã bị tắt.',
@@ -493,7 +537,7 @@ adminConsole:'Trang quản trị',signInAdmin:'Đăng nhập trang quản trị'
 email:'Email',password:'Mật khẩu',otp:'Mã 2FA',signIn:'Đăng nhập',signOut:'Đăng xuất',
 demoNote:'Bản demo · dữ liệu mẫu · không gửi dữ liệu ra ngoài trình duyệt',badLogin:'Nhập email và mật khẩu',wrongPw:'Sai email hoặc mật khẩu',
 locked:'Thử quá nhiều lần. Thử lại sau {s} giây',expired:'Hết phiên đăng nhập — vui lòng đăng nhập lại',showPw:'Hiện mật khẩu',
-forgot:'Quên mật khẩu? Nhờ quản trị viên cấp cao đặt lại.',userApp:'Mở app khách hàng',demo:'DEMO',
+forgot:'Quên mật khẩu? Gửi link đặt lại qua email',userApp:'Mở app khách hàng',demo:'DEMO',
 s_over:'Tổng quan',s_cust:'Khách hàng',s_cards:'Thẻ',s_funds:'Tiền',s_risk:'Rủi ro',s_sup:'Hỗ trợ',s_sys:'Hệ thống',
 dash:'Bảng điều khiển',users:'Người dùng',kyc:'Duyệt KYC / KYB',cards:'Tất cả thẻ',bins:'BIN và phí',deposits:'Nạp tiền',withdrawals:'Rút tiền',
 risk:'Giao dịch và rủi ro',support:'Ticket hỗ trợ',broadcast:'Thông báo',staff:'Nhân viên và vai trò',audit:'Nhật ký thao tác',settings:'Cài đặt nền tảng',
@@ -642,7 +686,7 @@ const PERMS=['p_uv','p_ue','p_kyc','p_card','p_bin','p_fund','p_risk','p_sup','p
 const ROLES=['ro_super','ro_fin','ro_comp','ro_sup'];
 const MX={ro_super:PERMS.slice(),ro_fin:['p_uv','p_fund','p_bin','p_card'],ro_comp:['p_uv','p_ue','p_kyc','p_risk','p_card'],ro_sup:['p_uv','p_sup','p_bc']};
 const FEES={depC:1,wd:1,wdFix:2,fx:.8};
-const SET={maint:false,reg:true,capt:true,kycReq:true,minDep:20,minWd:50,wdDay:20000,autoWd:200,sess:30,ipw:''};
+const SET={tfaReq:false,maint:false,reg:true,capt:true,kycReq:true,minDep:20,minWd:50,wdDay:20000,autoWd:200,sess:30,ipw:''};
 const BCS=[{id:'B105',title:'New Visa prepaid BIN 428852',au:'au_ver',ch:'ch_both',n:0,time:ago(3,4)},{id:'B104',title:'TRC20 deposits now confirm in ~2 minutes',au:'au_all',ch:'ch_app',n:0,time:ago(9)},{id:'B103',title:'Finish KYC to unlock card issuing',au:'au_kyc',ch:'ch_mail',n:0,time:ago(15)},{id:'B102',title:'Scheduled maintenance completed',au:'au_all',ch:'ch_app',n:0,time:ago(26)},{id:'B101',title:'Business accounts: bulk card API v2',au:'au_biz',ch:'ch_both',n:0,time:ago(41)}];
 const audN=k=>({au_all:USERS.length,au_ver:verified.length,au_biz:USERS.filter(u=>u.type==='business').length,au_kyc:USERS.filter(u=>u.kyc!=='verified').length}[k]);
 BCS.forEach(b=>b.n=audN(b.au)*137+ri(10,90));
@@ -812,7 +856,7 @@ V.broadcast=()=>{const d=S.bc||(S.bc={title:t('bcPh1'),body:t('bcPh2'),au:'au_al
 function inviteModal(n,e){modal(t('invite'),`<form data-form="invite" style="display:grid;gap:14px" novalidate><p class="sm mute">${t('inviteP')}</p><label class="f">${t('name')}<input class="in" name="name" value="${esc(n)}" required></label><label class="f">${t('email')}<input class="in" name="email" type="email" value="${esc(e)}" required></label><fieldset class="rolep"><legend>${t('role')}</legend>${ROLES.map(r=>`<label class="rc ${r==='ro_super'?'sup':''}"><input type="radio" name="role" value="${r}" ${r==='ro_sup'?'checked':''}><span><b>${t(r)}</b><small>${t('rd_'+r)}</small></span></label>`).join('')}</fieldset><label class="f">${t('tempPw')}<span style="display:flex;gap:8px"><input class="in hash" name="pw" type="text" value="${genPw()}" autocomplete="off" style="flex:1"><button type="button" class="btn" data-act="sgen">${I('refresh')}${t('generate')}</button></span><small class="mute">${t('pwRule')}</small></label><p class="sm" id="ierr" style="color:var(--bad)" role="alert"></p><div class="acts"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn pri">${I('shield')}${t('grant')}</button></div></form>`)}
 function credModal(s,pw){const url=location.origin+location.pathname,txt=`${t('adminConsole')}: ${url}\n${t('email')}: ${s.email}\n${t('tempPw')}: ${pw}`;modal(t('credT'),`<p class="sm" style="background:var(--warns);color:var(--warn);padding:10px 12px;border-radius:10px">${t('credWarn')}</p><dl class="kv"><dt>${t('name')}</dt><dd>${esc(s.name)}</dd><dt>${t('role')}</dt><dd>${t(s.role)}</dd><dt>URL</dt><dd class="hash">${esc(url)}</dd><dt>${t('email')}</dt><dd class="hash">${esc(s.email)}</dd><dt>${t('tempPw')}</dt><dd class="hash"><b>${esc(pw)}</b></dd></dl><div class="acts"><button class="btn" data-act="close">${t('close')}</button><button class="btn pri" data-act="cpcred" data-v="${esc(txt)}">${I('copy')}${t('copyAll')}</button></div>`)}
 function pwModal(first){modal(t(first?'firstPwT':'chPw'),`<form data-form="chpw" ${first?'data-first="1"':''} style="display:grid;gap:14px" novalidate>${first?`<p class="sm mute">${t('firstPwP')}</p>`:`<label class="f">${t('curPw')}<input class="in" name="cur" type="password" autocomplete="current-password"></label>`}<label class="f">${t('newPw')}<input class="in" name="a" type="password" autocomplete="new-password"></label><label class="f">${t('newPw2')}<input class="in" name="b" type="password" autocomplete="new-password"></label><small class="mute">${t('pwRule')}</small><p class="sm" id="perr" style="color:var(--bad)" role="alert"></p><div class="acts">${first?'':`<button type="button" class="btn" data-act="close">${t('cancel')}</button>`}<button class="btn pri">${t('save')}</button></div></form>`)}
-V.staff=()=>head('staff','staffSub',`<button class="btn pri" data-act="invite">${I('plus')}${t('invite')}</button>`)+`<section class="pan" style="margin-bottom:14px">${T([t('name'),t('role'),t('access'),t('lastLogin'),t('status'),['','r']],STAFF.map(s=>`<tr><td><div class="uc">${av(s.name,s.id)}<div><b>${esc(s.name)}${s.id===ME().id?` <span class="chip">${t('you')}</span>`:''}</b><small>${esc(s.email)}</small></div></div></td><td>${s.id===ME().id||s.email===SUPER_EMAIL||ME().role!=='ro_super'?`<span class="rchip ${s.role}">${t(s.role)}</span>`:`<select class="in rsel ${s.role}" data-act-change="srole" data-id="${s.id}" aria-label="${t('role')}">${opts(ROLES.map(r=>[r,t(r)]),s.role)}</select>`}</td><td>${s.h||s.email===SUPER_EMAIL?pill('canLogin','ok'):pill('noLogin','')}${s.must?`<br><small class="mute">${t('mustCh')}</small>`:''}</td><td class="sm">${s.last?fd(s.last):'—'}</td><td>${s.on?sp('active'):pill('disabled','')}</td><td class="r">${s.id===ME().id||s.email===SUPER_EMAIL?'':`<div class="acts" style="flex-wrap:nowrap">${s.h?`<button class="btn s" data-act="sreset" data-id="${s.id}">${I('key')}${t('resetPw')}</button>`:''}<button class="btn s ${s.on?'danger':''}" data-act="stog" data-id="${s.id}">${t(s.on?'disable':'enable')}</button>${s.h?`<button class="btn s danger" data-act="sdel" data-id="${s.id}" aria-label="${t('remove')}">${I('x')}</button>`:''}</div>`}</td></tr>`))}</section>
+V.staff=()=>head('staff','staffSub',`<button class="btn pri" data-act="invite">${I('plus')}${t('invite')}</button>`)+`<section class="pan" style="margin-bottom:14px">${T([t('name'),t('role'),t('access'),t('lastLogin'),t('status'),['','r']],STAFF.map(s=>`<tr><td><div class="uc">${av(s.name,s.id)}<div><b>${esc(s.name)}${s.id===ME().id?` <span class="chip">${t('you')}</span>`:''}</b><small>${esc(s.email)}</small></div></div></td><td>${s.id===ME().id||s.email===SUPER_EMAIL||ME().role!=='ro_super'?`<span class="rchip ${s.role}">${t(s.role)}</span>`:`<select class="in rsel ${s.role}" data-act-change="srole" data-id="${s.id}" aria-label="${t('role')}">${opts(ROLES.map(r=>[r,t(r)]),s.role)}</select>`}</td><td>${s.h||s.email===SUPER_EMAIL?pill('canLogin','ok'):pill('noLogin','')}${s.fa?` <span class="chip" title="${t('tfaOn')}">2FA</span>`:''}${s.must?`<br><small class="mute">${t('mustCh')}</small>`:''}</td><td class="sm">${s.last?fd(s.last):'—'}</td><td>${s.on?sp('active'):pill('disabled','')}</td><td class="r">${s.id===ME().id||s.email===SUPER_EMAIL?'':`<div class="acts" style="flex-wrap:nowrap">${s.h?`<button class="btn s" data-act="sreset" data-id="${s.id}">${I('key')}${t('resetPw')}</button>`:''}<button class="btn s ${s.on?'danger':''}" data-act="stog" data-id="${s.id}">${t(s.on?'disable':'enable')}</button>${s.h?`<button class="btn s danger" data-act="sdel" data-id="${s.id}" aria-label="${t('remove')}">${I('x')}</button>`:''}</div>`}</td></tr>`))}</section>
  <section class="pan"><div class="ph2"><h2>${t('perms')}</h2><span class="mute sm">${t('superLock')}</span></div><form data-form="perms" style="margin-top:12px">${T([t('action'),...ROLES.map(r=>t(r))],PERMS.map(p=>`<tr><td>${t(p)}</td>${ROLES.map(r=>`<td><input type="checkbox" name="${r}|${p}" ${MX[r].includes(p)?'checked':''} ${r==='ro_super'?'disabled':''} aria-label="${t(r)} · ${t(p)}"></td>`).join('')}</tr>`),'mx')}<div class="pgr" style="justify-content:flex-end"><button class="btn pri">${t('save')}</button></div></form></section>`;
 
 /* audit */
@@ -821,7 +865,7 @@ const audF=()=>AUD.filter(a=>(!fv('aby')||a.by===fv('aby'))&&(!fv('ak')||a.k===f
 LIST.audit=()=>{const a=audF();return T([t('time'),t('admin'),t('action'),t('target'),'IP'],slice('audit',a,12).map(x=>`<tr><td class="sm">${fd(x.time)}</td><td><div class="uc">${av(staffName(x.by),x.by)}<b>${esc(staffName(x.by))}</b></div></td><td>${t(x.k)}</td><td class="hash">${esc(x.tg)}</td><td class="hash mute">${x.ip}</td></tr>`))+pager('audit',a.length,12)};
 
 /* settings */
-V.settings=()=>head('settings','setSub')+`<form data-form="set"><div class="g2e"><section class="pan"><div class="ph2"><h2>${t('plat')}</h2></div><div class="pb setg">${[['maint','maintP'],['reg','regP'],['capt','captP'],['kycReq','kycReqP']].map(([k,p])=>`<div class="setr"><div><b>${t(k)}</b><p>${t(p)}</p></div><label class="sw"><input type="checkbox" name="${k}" ${SET[k]?'checked':''} aria-label="${t(k)}"><i></i></label></div>`).join('')}</div></section>
+V.settings=()=>head('settings','setSub')+`<form data-form="set"><div class="g2e"><section class="pan"><div class="ph2"><h2>${t('plat')}</h2></div><div class="pb setg">${[['maint','maintP'],['reg','regP'],['capt','captP'],['kycReq','kycReqP'],['tfaReq','tfaReqP']].map(([k,p])=>`<div class="setr"><div><b>${t(k)}</b><p>${t(p)}</p></div><label class="sw"><input type="checkbox" name="${k}" ${SET[k]?'checked':''} aria-label="${t(k)}"><i></i></label></div>`).join('')}</div></section>
  <section class="pan"><div class="ph2"><h2>${t('lims')}</h2></div><div class="pb fg">${[['minDep'],['minWd'],['wdDay'],['autoWd']].map(([k])=>`<label class="f">${t(k)} ($)<input class="in" type="number" min="0" name="${k}" value="${SET[k]}"></label>`).join('')}</div>
  <div class="ph2" style="padding-top:4px"><h2>${t('sec')}</h2></div><div class="pb" style="display:grid;gap:14px"><label class="f">${t('sess')}<input class="in" type="number" min="5" max="240" name="sess" value="${SET.sess}"></label><label class="f">${t('ipw')} <span class="mute">${t('ipwP')}</span><textarea class="in hash" name="ipw" rows="3" placeholder="203.0.113.0/24">${esc(SET.ipw)}</textarea></label></div></section></div>
  <div class="acts"><button class="btn pri">${t('save')}</button></div></form>`;
@@ -835,7 +879,7 @@ function shell(){const r=S.route,c=CNT();
  <div class="srch wrapd" id="srch">${I('search')}<input class="in" id="gq" type="search" placeholder="${t('searchPh')}" aria-label="${t('search')}" autocomplete="off"><div class="dd" id="gres" hidden></div></div>
  <div class="hsp"><button class="ic msr" data-act="msr" aria-label="${t('search')}">${I('search')}</button><select class="in" style="width:auto;min-height:44px" data-act-change="lang" aria-label="${t('lang')}">${opts([['vi','VI'],['en','EN'],['ru','RU'],['zh','中文']],L)}</select><button class="ic" data-act="theme" aria-label="${t('theme')}">${I(document.documentElement.dataset.theme==='dark'?'sun':'moon')}</button>
  <div class="wrapd"><button class="ic" data-act="dd" data-k="ntf" aria-label="${t('notif')}" aria-expanded="false">${I('bell')}${n.length?`<span class="dot">${n.length}</span>`:''}</button><div class="dd" id="ntf" hidden>${n.map(([h,ic,x])=>`<a class="di" href="#${h}"><span class="qi" style="padding:0;border:0;background:none"><i>${I(ic)}</i></span><span>${x}</span></a>`).join('')||`<p class="mute" style="padding:12px">${t('noData')}</p>`}</div></div>
- <div class="wrapd"><button class="usr" data-act="dd" data-k="um" aria-expanded="false">${av(me.name,me.id).replace('class="av"','class="av" style="border-radius:10px;background:linear-gradient(135deg,#ff7a1a,#c2410c)"')}<span class="lbl" style="text-align:start"><b style="font-size:14px;display:block;line-height:1.2">${esc(me.name)}</b><span class="adm-role">${t(me.role)}</span></span></button><div class="dd" id="um" hidden style="min-width:240px"><div style="padding:10px"><b>${esc(me.name)}</b><div class="mute sm">${esc(me.email)}</div></div><button class="di" data-act="mypw">${I('lock')}<span>${t('chPw')}</span></button>${can('p_staff')?`<a class="di" href="#staff">${I('key')}<span>${t('staff')}</span></a>`:''}${can('p_set')?`<a class="di" href="#settings">${I('gear')}<span>${t('settings')}</span></a>`:''}<button class="di" data-act="logout" style="color:var(--bad)">${I('logout')}<span>${t('signOut')}</span></button></div></div></div>`}
+ <div class="wrapd"><button class="usr" data-act="dd" data-k="um" aria-expanded="false">${av(me.name,me.id).replace('class="av"','class="av" style="border-radius:10px;background:linear-gradient(135deg,#ff7a1a,#c2410c)"')}<span class="lbl" style="text-align:start"><b style="font-size:14px;display:block;line-height:1.2">${esc(me.name)}</b><span class="adm-role">${t(me.role)}</span></span></button><div class="dd" id="um" hidden style="min-width:240px"><div style="padding:10px"><b>${esc(me.name)}</b><div class="mute sm">${esc(me.email)}</div></div><button class="di" data-act="mypw">${I('lock')}<span>${t('chPw')}</span></button><button class="di" data-act="my2fa">${I('shield')}<span>${t('tfa')}</span></button>${can('p_staff')?`<a class="di" href="#staff">${I('key')}<span>${t('staff')}</span></a>`:''}${can('p_set')?`<a class="di" href="#settings">${I('gear')}<span>${t('settings')}</span></a>`:''}<button class="di" data-act="logout" style="color:var(--bad)">${I('logout')}<span>${t('signOut')}</span></button></div></div></div>`}
 function render(){document.documentElement.lang=L==='zh'?'zh-CN':L;
  if(!S.me){$('#app').hidden=true;$('#auth').hidden=false;renderAuth();return}
  $('#auth').hidden=true;$('#auth').innerHTML='';$('#app').hidden=false;
@@ -844,7 +888,7 @@ function render(){document.documentElement.lang=L==='zh'?'zh-CN':L;
 const relist=()=>{const el=$('#lst');if(el&&LIST[S.route]){el.innerHTML=LIST[S.route]()}else render()};
 function renderAuth(){document.title='Woopay Admin';$('#auth').innerHTML=`<div class="aauth"><form class="abox" data-form="login" novalidate><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="brand">${LOGOW()}Woopay</span><select class="in" style="width:auto;min-height:40px" data-act-change="lang" aria-label="${t('lang')}">${opts([['vi','VI'],['en','EN'],['ru','RU'],['zh','中文']],L)}</select></div><span class="shield">${I('shield')}${t('adminConsole')}</span><div><h1 style="font-size:26px">${t('signInAdmin')}</h1><p class="mute" style="margin-top:6px">${t('signInSub')}</p></div>
  <label class="f">${t('email')}<input class="in" name="email" type="email" autocomplete="username" required></label><label class="f">${t('password')}<span style="position:relative;display:block"><input class="in" name="pw" type="password" autocomplete="current-password" required style="padding-inline-end:48px"><button type="button" class="ic" data-act="pwv" aria-label="${t('showPw')}" style="position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);min-height:36px;width:36px;border:0;background:none;color:#aeb8cc">${I('eye')}</button></span></label>
- <p class="sm" id="aerr" role="alert" style="color:#ff8a8a;min-height:18px"></p><button class="btn pri" id="abtn">${I('shield')}${t('signIn')}</button><p class="mute sm" style="text-align:center">${t('forgot')}</p></form></div>`}
+ <p class="sm" id="aerr" role="alert" style="color:#ff8a8a;min-height:18px"></p><button class="btn pri" id="abtn">${I('shield')}${t('signIn')}</button><p class="mute sm" style="text-align:center"><button type="button" class="lnk" data-act="forgotpw" style="color:inherit;text-decoration:underline">${t('forgot')}</button></p></form></div>`}
 
 /* ---------- actions ---------- */
 const A={
@@ -963,24 +1007,28 @@ const sid=pid=>'S'+String(pid).slice(0,8).toUpperCase(),uidOf=pid=>'U'+String(pi
 const sbErr=e=>{const m=String(e&&(e.message||e)||'');return /fetch|network/i.test(m)?t('netErr'):m||t('netErr')};
 const reset=(arr,items)=>{arr.length=0;items.forEach(x=>arr.push(x))};
 const ISO=/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
-let LP=null;/* my profile */
+let LP=null,LSET={},LREVP=0;/* my profile, platform settings, fee revenue of the 30 days before */
+function applySet(d){LSET=d||{};const m={maint:'maint',reg:'reg',capt:'capt',kycReq:'kyc_req',tfaReq:'staff_2fa',minDep:'min_dep',minWd:'min_wd',wdDay:'wd_day',autoWd:'auto_wd',sess:'sess',ipw:'ipw'};for(const k in m)if(LSET[m[k]]!=null)SET[k]=LSET[m[k]];
+ if(LSET.dep_fee_pct!=null)FEES.depC=LSET.dep_fee_pct;if(LSET.wd_fee_pct!=null)FEES.wd=LSET.wd_fee_pct;if(LSET.wd_fee!=null)FEES.wdFix=LSET.wd_fee}
 const dt=v=>v?new Date(v):null;
 
 async function liveLoad(){
  const q=(tb,ord='id')=>sb.from(tb).select('*').order(ord,{ascending:false}).limit(2000);
- const [pr,dp,wd,an,tk,tm,au]=await Promise.all([q('profiles','created_at'),q('deposits'),q('withdrawals'),q('announcements'),q('tickets'),sb.from('ticket_messages').select('*').order('id').limit(5000),q('audit_log')]);
+ const [st,pr,dp,wd,an,tk,tm,au]=await Promise.all([sb.from('app_settings').select('data').eq('id',1).single(),q('profiles','created_at'),q('deposits'),q('withdrawals'),q('announcements'),q('tickets'),sb.from('ticket_messages').select('*').order('id').limit(5000),q('audit_log')]);
  if(pr.error)throw pr.error;
+ if(st.data)applySet(st.data.data);
  const P=pr.data||[],byPid={};
  const users=P.map(p=>{let st={};try{st=JSON.parse(JSON.stringify(p.app_state||{}),(k,v)=>typeof v==='string'&&ISO.test(v)?new Date(v):v)}catch(e){}
   const fl=p.card_flags||{},cards=(st.cards||[]).map(c=>({id:'C'+String(p.id).slice(0,4).toUpperCase()+'-'+c.id,cid:c.id,pid:p.id,num:String(c.num||''),uid:uidOf(p.id),holder:(p.name||p.email).toUpperCase(),bin:c.bin,net:c.net,type:c.type,bal:+(c.bal||0),spent:+(c.spent||0),status:fl[c.id]||c.status||'active',created:c.created instanceof Date?c.created:new Date(),exp:c.exp||'—'}));
-  const u={id:uidOf(p.id),pid:p.id,name:p.name||p.email.split('@')[0],email:p.email,ctry:'—',kyc:p.kyc,type:'personal',company:'',tier:'Standard',bal:+p.balance,cardBal:r2(cards.filter(c=>c.status!=='cancelled').reduce((a,c)=>a+c.bal,0)),cards:cards.length,
-   joined:new Date(p.created_at),last:dt(p.last_seen)||new Date(p.created_at),status:p.status==='active'?'active':'frozen',lim:{day:10000,dep:100000,cards:50},risk:10,dob:'—',docNo:'—',sub:new Date(p.created_at),role:p.role,_cards:cards,must:p.must_change_pw};
+  const u={id:uidOf(p.id),pid:p.id,name:p.name||p.email.split('@')[0],email:p.email,ctry:(p.kyc_doc&&p.kyc_doc.country)||'—',kyc:p.kyc,type:'personal',company:'',tier:'Standard',bal:+p.balance,cardBal:r2(cards.filter(c=>c.status!=='cancelled').reduce((a,c)=>a+c.bal,0)),cards:cards.length,
+   joined:new Date(p.created_at),last:dt(p.last_seen)||new Date(p.created_at),status:p.status==='active'?'active':'frozen',lim:{day:10000,dep:100000,cards:50},risk:10,dob:(p.kyc_doc&&p.kyc_doc.dob)||'—',docNo:(p.kyc_doc&&p.kyc_doc.number)||'—',sub:dt(p.kyc_doc&&p.kyc_doc.submitted_at)||new Date(p.created_at),kycDoc:p.kyc_doc||{},role:p.role,_cards:cards,must:p.must_change_pw};
   byPid[p.id]=u;return u});
  reset(USERS,users);reset(verified,users.filter(u=>u.kyc==='verified'));
  reset(CARDS,users.flatMap(u=>u._cards));
- reset(STAFF,P.filter(p=>p.role!=='customer').map(p=>({id:sid(p.id),pid:p.id,name:p.name||p.email,email:p.email,role:R2A[p.role],fa:false,last:dt(p.last_seen),created:new Date(p.created_at),on:p.status==='active',must:p.must_change_pw})));
+ const mfa=new Set(((await sb.rpc('staff_mfa')).data)||[]);
+ reset(STAFF,P.filter(p=>p.role!=='customer').map(p=>({id:sid(p.id),pid:p.id,h:'live',name:p.name||p.email,email:p.email,role:R2A[p.role],fa:mfa.has(p.id),last:dt(p.last_seen),created:new Date(p.created_at),on:p.status==='active',must:p.must_change_pw})));
  const staffOf=pid=>pid?sid(pid):'';
- if(dp.data)reset(DEPS,dp.data.map(d=>({id:'D'+d.id,dbid:d.id,uid:uidOf(d.user_id),method:'USDT · '+d.network+(d.manual?' · manual':''),amt:+d.amount,fee:+d.fee,ref:d.txid||'—',conf:null,status:d.status,time:new Date(d.created_at),note:d.note})));
+ if(dp.data)reset(DEPS,dp.data.map(d=>({id:'D'+d.id,dbid:d.id,uid:uidOf(d.user_id),method:'USDT · '+d.network,manual:d.manual,amt:+d.amount,fee:+d.fee,ref:d.txid||'—',conf:null,status:d.status,time:new Date(d.created_at),note:d.note})));
  if(wd.data)reset(WDS,wd.data.map(w=>({id:'W'+w.id,dbid:w.id,uid:uidOf(w.user_id),method:w.method==='BANK'?'Bank · SWIFT':'USDT · TRC20',amt:+w.amount,fee:+w.fee,addr:w.address,risk:10,status:w.status==='cancelled'?'cancelled':w.status,time:new Date(w.created_at),hash:w.payout_ref||''})));
  if(an.data)reset(BCS,an.data.map(b=>({id:'B'+b.id,title:b.title,au:b.audience,ch:b.channel,n:audN(b.audience),time:new Date(b.created_at)})));
  if(tk.data){const ms=tm.data||[];reset(TKS,tk.data.map(o=>({id:'T'+o.id,dbid:o.id,uid:uidOf(o.user_id),cat:o.category,subj:[o.subject,o.subject,o.subject,o.subject],prio:o.priority,status:o.status,as:staffOf(o.assignee),time:new Date(o.created_at),live:true,
@@ -991,6 +1039,7 @@ async function liveLoad(){
  const day=d=>{const x=new Date(d);x.setHours(0,0,0,0);return +x},today=day(new Date());
  const rev=Array(30).fill(0);DEPS.filter(d=>d.status==='completed').forEach(d=>{const i=29-Math.round((today-day(d.time))/864e5);if(i>=0&&i<30)rev[i]+=d.fee});WDS.filter(w=>w.status==='completed').forEach(w=>{const i=29-Math.round((today-day(w.time))/864e5);if(i>=0&&i<30)rev[i]+=w.fee});
  reset(REV,rev.map(r2));
+ LREVP=0;DEPS.concat(WDS).filter(x=>x.status==='completed').forEach(x=>{const a=(today-day(x.time))/864e5;if(a>=30&&a<60)LREVP+=x.fee});
  const iss=Array.from({length:14},()=>[0,0]);CARDS.forEach(c=>{const i=13-Math.round((today-day(c.created))/864e5);if(i>=0&&i<14)iss[i][c.type==='debit'?1:0]++});reset(ISS,iss);
  LP=P.find(p=>p.id===LP?.id)||LP;
 }
@@ -1010,10 +1059,13 @@ async function liveEnter(user,fresh){
  if(error||!p)return {err:t('netErr')};
  if(p.role==='customer')return {err:t('notStaff')};
  if(p.status!=='active')return {err:t('staffOff')};
+ if(!await mfaGate())return {err:t('tfaBad')};
  LP=p;await liveLoad();
  S.me={email:p.email};store.set('sess',JSON.stringify({e:p.email,h:'live',t:Date.now()}));
  sb.from('profiles').update({last_seen:new Date().toISOString()}).eq('id',p.id).then(()=>{});
  liveSub();if(fresh&&!location.hash)location.hash='#dash';render();
+ if(fresh)sb.rpc('log_login',{ua:navigator.userAgent}).then(()=>{});
+ if(LSET.staff_2fa&&!(await myFactor()))setTimeout(()=>enrollModal(true),80);
  if(p.must_change_pw)setTimeout(()=>pwModal(true),60);return {}}
 
 const rpc=async(fn,args,okMsg)=>{const {error}=await sb.rpc(fn,args);if(error){toast(sbErr(error),1);return false}if(okMsg)toast(okMsg);await liveLoad().catch(()=>{});render();return true};
@@ -1062,6 +1114,7 @@ if(LIVE){
   if(!n){er.textContent=t('needName');return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){er.textContent=t('needEmail');return}if(STAFF.some(x=>x.email===e)){er.textContent=t('staffExists');return}
   const exists=USERS.some(u=>u.email===e);let made=false;
   if(!exists){if(!pwOk(pw)){er.textContent=t('pwRule');return}
+   {const iv=await sb.rpc('admin_invite',{target_email:e});if(iv.error){er.textContent=sbErr(iv.error);return}}
    const tmp=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'wpa-tmp'}});
    const r=await tmp.auth.signUp({email:e,password:pw,options:{data:{name:n}}});
    if(r.error&&!/registered|exists/i.test(r.error.message)){er.textContent=sbErr(r.error);return}made=!r.error}
@@ -1074,13 +1127,98 @@ if(LIVE){
  A.stog=el=>{const s=STAFF.find(x=>x.id===el.dataset.id);rpc('admin_set_status',{target:s.pid,new_status:s.on?'disabled':'active'},t('saved'))};
  A.sreset=()=>toast(t('resetLive'));
  F.chpw=async(f,el)=>{const cur=String(f.get('cur')||'').trim(),a=String(f.get('a')||'').trim(),b=String(f.get('b')||'').trim(),er=$('#perr');er.textContent='';
-  if(!el.dataset.first){const chk=await sb.auth.signInWithPassword({email:LP.email,password:cur});if(chk.error){er.textContent=t('wrongPw');return}}
+  if(!el.dataset.first){const chk=await sb.auth.signInWithPassword({email:LP.email,password:cur});if(!chk.error&&!(await mfaGate()))return;if(chk.error){er.textContent=t('wrongPw');return}}
   if(!pwOk(a)){er.textContent=t('pwRule');return}if(a!==b){er.textContent=t('pwMatch');return}
   const {error}=await sb.auth.updateUser({password:a});if(error){er.textContent=sbErr(error);return}
-  await sb.rpc('clear_must_change');LP.must_change_pw=false;closeModal();toast(t('pwChanged'))};
+  await sb.rpc('clear_must_change');if(LP)LP.must_change_pw=false;closeModal();toast(t('pwChanged'));
+  if(!S.me){const {data:u}=await sb.auth.getUser();if(u&&u.user){const r=await liveEnter(u.user,true);if(r.err){await sb.auth.signOut();toast(r.err,1)}}}};
  /* reopen a saved session */
  sb.auth.getSession().then(async({data})=>{const u=data&&data.session&&data.session.user;if(!u||S.me)return;let ss=null;try{ss=JSON.parse(store.get('sess')||'null')}catch(e){}if(!ss||ss.h!=='live'||Date.now()-ss.t>(SET.sess||30)*6e4){store.del('sess');await sb.auth.signOut();return}const r=await liveEnter(u,false);if(r.err)await sb.auth.signOut()}).catch(()=>{});
 }
+
+/* ---------- 2FA (authenticator app codes) ---------- */
+async function myFactor(){try{const {data}=await sb.auth.mfa.listFactors();return (data&&data.totp||[]).find(f=>f.status==='verified')||null}catch(e){return null}}
+let mfaWait=null;
+async function mfaGate(){let al;try{al=(await sb.auth.mfa.getAuthenticatorAssuranceLevel()).data}catch(e){return true}
+ if(!al||al.nextLevel!=='aal2'||al.currentLevel==='aal2')return true;
+ return new Promise(res=>{mfaWait=res;modal(t('tfa'),`<form data-form="mfacode" style="display:grid;gap:14px" novalidate><p class="sm mute">${t('tfaAsk')}</p><label class="f">${t('tfaCode')}<input class="in hash" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="font-size:22px;letter-spacing:.3em;text-align:center"></label><p class="err" id="merr" role="alert"></p><button class="btn pri">${t('verify')}</button></form>`);
+  setTimeout(()=>$('[name=code]')?.focus(),50);
+  $('#modal [data-act=close]')?.addEventListener('click',()=>{if(mfaWait){mfaWait(false);mfaWait=null}},{once:true})})}
+F.mfacode=async f=>{const code=String(f.get('code')||'').replace(/\D/g,''),fa=await myFactor();if(!fa||code.length!==6){$('#merr').textContent=t('tfaBad');return}
+ const {error}=await sb.auth.mfa.challengeAndVerify({factorId:fa.id,code});if(error){$('#merr').textContent=t('tfaBad');return}
+ closeModal();if(mfaWait){mfaWait(true);mfaWait=null}};
+let enrollId=null,enrollMust=false;
+async function enrollModal(must){enrollMust=!!must;
+ try{const {data}=await sb.auth.mfa.listFactors();for(const f of (data&&data.all||[]))if(f.status!=='verified')await sb.auth.mfa.unenroll({factorId:f.id})}catch(e){}
+ const {data,error}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Woopay admin '+new Date().toISOString().slice(0,16)});if(error)return toast(sbErr(error),1);
+ enrollId=data.id;
+ modal(t('tfa'),`<form data-form="mfaenroll" style="display:grid;gap:14px;justify-items:center" novalidate>${must?`<p class="sm" style="color:var(--warn,#b45309)">${t('tfaMust')}</p>`:''}<p class="sm mute" style="text-align:center">${t('tfaIntro')}</p><img src="${data.totp.qr_code}" alt="QR" width="190" height="190" style="background:#fff;border-radius:12px;padding:8px"><details style="width:100%"><summary class="sm">${t('tfaKey')}</summary><code class="hash" style="word-break:break-all;user-select:all">${esc(data.totp.secret)}</code></details><label class="f" style="width:100%">${t('tfaCode')}<input class="in hash" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="font-size:22px;letter-spacing:.3em;text-align:center"></label><p class="err" id="merr" role="alert"></p><button class="btn pri" style="width:100%">${t('verify')}</button></form>`)}
+F.mfaenroll=async f=>{const code=String(f.get('code')||'').replace(/\D/g,'');if(code.length!==6){$('#merr').textContent=t('tfaBad');return}
+ const {error}=await sb.auth.mfa.challengeAndVerify({factorId:enrollId,code});if(error){$('#merr').textContent=t('tfaBad');return}
+ closeModal();toast(t('tfaDone'));await liveLoad().catch(()=>{});render()};
+A.my2fa=async()=>{if(!LIVE)return toast(t('demoNote'));const fa=await myFactor();
+ if(!fa)return enrollModal(false);
+ modal(t('tfa'),`<div style="display:grid;gap:14px"><p>${pill('tfaOn','ok')}</p><p class="sm mute">${t('tfaIsOn')}</p>${LSET.staff_2fa?'':`<button class="btn danger" data-act="mfaoff">${t('tfaOff')}</button>`}</div>`)};
+A.mfaoff=async()=>{const fa=await myFactor();if(!fa)return closeModal();if(!(await mfaGate()))return;const {error}=await sb.auth.mfa.unenroll({factorId:fa.id});if(error)return toast(sbErr(error),1);
+ await sb.auth.refreshSession().catch(()=>{});closeModal();toast(t('tfaOffDone'));await liveLoad().catch(()=>{});render()};
+/* if 2FA is mandatory, keep asking until it is set up */
+setInterval(async()=>{if(LIVE&&S.me&&LSET.staff_2fa&&$('#modal').hidden&&!(await myFactor()))enrollModal(true)},15000);
+
+/* ---------- forgot password ---------- */
+A.forgotpw=async()=>{if(!LIVE)return;const e=String($('[name=email]')?.value||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$('#aerr').textContent=t('needEmailFirst');$('[name=email]')?.focus();return}
+ const {error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});if(error&&!/not found|user/i.test(error.message)){$('#aerr').textContent=sbErr(error);return}
+ $('#aerr').textContent='';toast(t('resetSent'))};
+if(LIVE)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>pwModal(true),300)});
+
+/* ---------- settings saved on the server ---------- */
+if(LIVE){
+ F.set=async f=>{const b=k=>f.get(k)==='on',n=k=>Math.max(0,+f.get(k)||0);
+  const d={maint:b('maint'),reg:b('reg'),capt:b('capt'),kyc_req:b('kycReq'),staff_2fa:b('tfaReq'),min_dep:n('minDep'),min_wd:n('minWd'),wd_day:n('wdDay'),auto_wd:n('autoWd'),sess:Math.min(240,Math.max(5,n('sess'))),ipw:String(f.get('ipw')||'')};
+  if(d.staff_2fa&&!(await myFactor())){toast(t('tfaMust'),1);return enrollModal(true)}
+  const {error}=await sb.rpc('admin_save_settings',{d});if(error)return toast(sbErr(error),1);applySet({...LSET,...d});toast(t('setSaved'));await liveLoad().catch(()=>{});render()};
+ F.fees=async f=>{const d={dep_fee_pct:Math.max(0,+f.get('depC')||0),wd_fee_pct:Math.max(0,+f.get('wd')||0),wd_fee:Math.max(0,+f.get('wdFix')||0)};FEES.fx=+f.get('fx')||FEES.fx;
+  const {error}=await sb.rpc('admin_save_settings',{d});if(error)return toast(sbErr(error),1);applySet({...LSET,...d});toast(t('saved'));await liveLoad().catch(()=>{});render()};
+}
+
+/* ---------- KYC documents from the private bucket ---------- */
+if(LIVE){
+ A.doc=async el=>{const u=U(el.dataset.id),k=el.dataset.k,files=(u.kycDoc&&u.kycDoc.files)||{};
+  const path=files[{d_id:'front',d_selfie:'selfie',d_poa:'back',d_reg:'front',d_ubo:'back'}[k]||'front'];
+  if(!path)return modal(t(k)+' · '+esc(u.name),`<p class="mute" style="padding:30px;text-align:center">${t('noFile')}</p>`);
+  const {data,error}=await sb.storage.from('kyc').createSignedUrl(path,600);if(error)return toast(sbErr(error),1);
+  const pdf=/\.pdf$/i.test(path),d=u.kycDoc;
+  modal(t(k)+' · '+esc(u.name),`${pdf?`<p style="text-align:center;padding:20px"><a class="btn pri" href="${data.signedUrl}" target="_blank" rel="noopener">${t('openFile')}</a></p>`:`<a href="${data.signedUrl}" target="_blank" rel="noopener"><img src="${data.signedUrl}" alt="${t(k)}" style="width:100%;max-height:70vh;object-fit:contain;border-radius:12px;background:#0b1020"></a>`}
+   <dl class="kv" style="margin-top:12px"><dt>${t('name')}</dt><dd translate="no">${esc(d.name||u.name)}</dd><dt>${t('docNo')}</dt><dd class="hash" translate="no">${esc(d.number||'—')}</dd><dt>${t('dob')}</dt><dd>${esc(d.dob||'—')}</dd><dt>${t('country')}</dt><dd>${esc(d.country||'—')}</dd></dl>`,true)};
+ /* recent sign-ins in the customer window */
+ const _um=userModal;userModal=function(id){_um(id);const u=U(id);if(!u||!u.pid||ME().role!=='ro_super')return;
+  sb.from('login_log').select('ua,created_at').eq('user_id',u.pid).order('id',{ascending:false}).limit(5).then(({data})=>{const b=$('#modal .mbd');if(!b||!data||$('#modal [data-logins]'))return;
+   b.insertAdjacentHTML('beforeend',`<section data-logins style="margin-top:14px"><h3 class="sm" style="margin:0 0 8px">${t('loginsT')}</h3>${data.length?data.map(r=>`<div class="sm" style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)"><span class="mute" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(uaShort(r.ua))}</span><span>${fd(new Date(r.created_at))}</span></div>`).join(''):`<p class="mute sm">—</p>`}</section>`)})};
+}
+const uaShort=u=>{u=u||'';const b=/Edg\//.test(u)?'Edge':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser',o=/Windows/.test(u)?'Windows':/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iOS':/Mac OS/.test(u)?'macOS':/Linux/.test(u)?'Linux':'';return b+(o?' · '+o:'')};
+
+/* ---------- real dashboard ---------- */
+if(LIVE)V.dash=()=>{const c=CNT(),cust=USERS.filter(u=>u.role==='customer'),day0=new Date();day0.setHours(0,0,0,0);
+ const dToday=DEPS.filter(d=>d.status==='completed'&&d.time>=day0),float=cust.reduce((s,u)=>s+u.bal+u.cardBal,0),rev=REV.reduce((a,b)=>a+b,0),act=CARDS.filter(x=>x.status==='active').length;
+ const pct=(a,b)=>b?`<span class="${a>=b?'up':'down'}">${a>=b?'▲':'▼'} ${Math.abs((a-b)/b*100).toFixed(1)}%</span> ${t('vsLast')}`:'';
+ const binMap={};CARDS.forEach(x=>{binMap[x.bin]=(binMap[x.bin]||0)+1});const binCount=Object.entries(binMap).sort((a,b)=>b[1]-a[1]).slice(0,5),bmx=binCount[0]?binCount[0][1]:1;
+ const mixM={};DEPS.filter(d=>d.status==='completed').forEach(d=>{mixM[d.method]=(mixM[d.method]||0)+d.amt});const mix=Object.entries(mixM).sort((a,b)=>b[1]-a[1]),mt=mix.reduce((s,x)=>s+x[1],0)||1;
+ const empty=`<p class="mute sm" style="padding:24px;text-align:center">${t('noData')}</p>`;
+ return head('dash','dashSub',`<a class="btn" href="index.html" target="_blank" rel="noopener">${I('ext')}${t('userApp')}</a>`)+
+ `<div class="kpis k6">${kpi('wallet',t('k_float'),kfmt(float),`${num(cust.length)} ${t('users').toLowerCase()}`,'hero')}${kpi('trend',t('k_rev'),kfmt(rev),pct(rev,LREVP)||t('last30'))}${kpi('users',t('k_users'),num(cust.length),t('newToday',{n:cust.filter(u=>u.joined>=day0).length}))}${kpi('card',t('k_cards'),num(act),t('newToday',{n:ISS.at(-1)[0]+ISS.at(-1)[1]}))}${kpi('din',t('k_dep'),kfmt(dToday.reduce((s,d)=>s+d.amt,0)),`${dToday.length} ${t('txs')}`)}${kpi('dout',t('k_wd'),kfmt(WDS.filter(w=>w.status==='pending').reduce((s,w)=>s+w.amt,0)),`${c.wd} ${t('txs')}`)}</div>
+ <div class="g2"><section class="pan"><div class="ph2"><h2>${t('revChart')}</h2><span class="mute sm">${t('last30')}</span></div><div class="pb">${lineChart(REV)}</div></section>
+ <section class="pan"><div class="ph2"><h2>${t('queues')}</h2></div><div class="pb q">${[['idc','q_kyc','kyc',c.kyc],['din','q_dep','deposits',c.dep],['dout','q_wd','withdrawals',c.wd],['chat','q_tk','support',c.tk]].map(([ic,l,r,n])=>`<a class="qi" href="#${r}"><i>${I(ic)}</i><span>${t(l)}</span><span class="n num">${n}</span>${I('chev')}</a>`).join('')}</div></section></div>
+ <div class="g2"><section class="pan"><div class="ph2"><h2>${t('issChart')}</h2><div class="lg2"><span><i style="background:#0f1d3d" class="bk"></i>${t('prepaid')}</span><span><i style="background:#ff6a00"></i>${t('debit')}</span><span>${t('last14')}</span></div></div><div class="pb">${barChart(ISS)}</div></section>
+ <section class="pan"><div class="ph2"><h2>${t('topBins')}</h2><a href="#cards" class="sm">${t('viewAll')}</a></div><div class="pb hb">${binCount.length?binCount.map(([b,n])=>`<div><div class="row"><span><b class="num">${esc(b)}</b></span><span class="num">${n}</span></div><div class="meter"><i style="width:${n/bmx*100}%"></i></div></div>`).join(''):empty}</div></section></div>
+ <div class="g2e"><section class="pan"><div class="ph2"><h2>${t('depMix')}</h2></div><div class="pb hb">${mix.length?mix.map(([m,v])=>`<div><div class="row"><span>${esc(m)}</span><span class="num">${kfmt(v)} · ${Math.round(v/mt*100)}%</span></div><div class="meter"><i style="width:${v/mt*100}%"></i></div></div>`).join(''):empty}</div></section>
+ <section class="pan"><div class="ph2"><h2>${t('recent')}</h2><a href="#audit" class="sm">${t('viewAll')}</a></div><div class="pb feed">${AUD.length?AUD.slice(0,6).map(a=>`<div>${av(staffName(a.by),a.by)}<div><b>${esc(staffName(a.by))}</b> <span class="mute">${t(a.k)}</span> <span class="hash">${esc(a.tg)}</span></div><span class="tm">${fd(a.time).slice(5)}</span></div>`).join(''):empty}</div></section></div>`};
+
+/* ---------- sound + tab badge when something new needs review ---------- */
+let lastQ=null;
+function beep(){try{const ac=beep.ac||(beep.ac=new (window.AudioContext||window.webkitAudioContext)());[0,.18].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=i?1046:784;o.type='sine';g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.18,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.16);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.18)})}catch(e){}}
+function queueCheck(){if(!LIVE||!S.me)return;const c=CNT(),q={k:c.kyc,d:c.dep,w:c.wd,t:c.tk},n=q.k+q.d+q.w+q.t;
+ document.title=(n?`(${n}) `:'')+document.title.replace(/^\(\d+\)\s*/,'');
+ if(lastQ&&(q.k>lastQ.k||q.d>lastQ.d||q.w>lastQ.w||q.t>lastQ.t)){beep();toast(t('newItems'))}lastQ=q}
+setInterval(queueCheck,3000);
 
 }
 </script>
