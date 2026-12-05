@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
 /* VOICE: calm, exact fintech console — money first, actions obvious.
    IDEA: a card issuer's back office that behaves like a physical card wallet.
@@ -94,6 +95,13 @@ body{font-variant-numeric:tabular-nums}
 
 @media(min-width:761px){#main .scroll th{white-space:normal;line-height:1.25;vertical-align:bottom}#main .scroll th,#main .scroll td{padding-inline:10px}#main .scroll td:last-child>div:not(.wrapd),#main .scroll td:last-child>.acts{flex-direction:column;align-items:flex-end;gap:2px}#main .scroll td:last-child .btn{min-height:30px}}
 #main .scroll{scrollbar-width:thin;scrollbar-color:var(--mute) transparent}#main .scroll::-webkit-scrollbar{height:8px}#main .scroll::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--mute) 50%,transparent);border-radius:8px}
+
+.helpfab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:99px;background:linear-gradient(90deg,#ff7a1a,#c2410c);color:#fff;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(194,65,12,.7)}.helpfab svg{width:20px;height:20px}.helpfab:hover{filter:brightness(1.05);transform:translateY(-1px)}
+@media(max-width:600px){.helpfab span{display:none}.helpfab{padding:14px}}
+.tkrow{display:grid;gap:4px;text-align:start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--pan);cursor:pointer;font:inherit;color:inherit}.tkrow:hover{border-color:var(--acc)}
+.tkmsgs{display:flex;flex-direction:column;gap:10px;max-height:46vh;overflow-y:auto;padding:12px;background:var(--pan2);border-radius:14px}
+.tkm{max-width:85%;padding:10px 14px;border-radius:14px;background:var(--pan);border:1px solid var(--line);font-size:14px;white-space:pre-wrap}.tkm small{display:block;font-size:11px;color:var(--mute);margin-top:4px}
+.tkm.me{align-self:flex-end;background:var(--acc);color:#fff;border-color:transparent}.tkm.me small{color:rgb(255 255 255/.8)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>
@@ -317,6 +325,11 @@ td.sm,td.nw{white-space:nowrap}td .acts{flex-wrap:nowrap}
 <script>
 {
 const K={
+netErr:['Cannot reach the server. Check your connection and try again.','Сервер недоступен. Проверьте подключение.','无法连接服务器，请检查网络。'],
+notStaff:['This account has no admin access.','У этого аккаунта нет доступа администратора.','此账户没有管理员权限。'],
+staffOff:['This admin account is disabled.','Этот аккаунт администратора отключён.','此管理员账户已停用。'],
+grantedExisting:['{u} already has an account — admin access granted. They sign in with their current password.','У {u} уже есть аккаунт — доступ выдан. Вход с текущим паролем.','{u} 已有账户，已授予管理权限，使用原密码登录。'],
+resetLive:['Ask the staff member to change their password after signing in, or reset it in Supabase → Authentication → Users.','Попросите сотрудника сменить пароль после входа или сбросьте его в Supabase → Authentication → Users.','请让员工登录后自行改密，或在 Supabase → Authentication → Users 中重置。'],
 newTk:['New customer ticket','Новое обращение клиента','新的客户工单'],
 you:['you','вы','你'],txs:['tx','опер.','笔'],
 rd_ro_super:['Full access, including staff and settings','Полный доступ, включая сотрудников и настройки','全部权限，含员工与设置'],rd_ro_fin:['Deposits, withdrawals, BINs & fees','Пополнения, выводы, BIN и комиссии','充值、提现、BIN 与费率'],rd_ro_comp:['KYC, risk alerts, freeze users','KYC, сигналы риска, заморозка','KYC、风控告警、冻结用户'],rd_ro_sup:['Tickets and announcements','Обращения и объявления','工单与公告'],mkSuperQ:['Make {u} a super admin?','Сделать {u} суперадмином?','将 {u} 设为超级管理员？'],mkSuperM:['Super admins can do everything, including managing other admins and settings.','Суперадмин может всё, включая управление админами и настройками.','超级管理员拥有全部权限，包括管理其他管理员和设置。'],
@@ -455,6 +468,11 @@ csvOk:['CSV downloaded','CSV загружен','CSV 已下载'],
 };
 
 const VI={
+netErr:'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.',
+notStaff:'Tài khoản này không có quyền quản trị.',
+staffOff:'Tài khoản quản trị này đã bị tắt.',
+grantedExisting:'{u} đã có tài khoản — đã cấp quyền quản trị. Họ đăng nhập bằng mật khẩu hiện tại.',
+resetLive:'Nhờ nhân viên tự đổi mật khẩu sau khi đăng nhập, hoặc đặt lại trong Supabase → Authentication → Users.',
 newTk:'Có ticket mới từ khách',
 you:'bạn',txs:'giao dịch',
 rd_ro_super:'Toàn quyền, gồm cả nhân viên và cài đặt',rd_ro_fin:'Nạp, rút tiền, BIN và phí',rd_ro_comp:'KYC, cảnh báo rủi ro, khóa người dùng',rd_ro_sup:'Ticket và thông báo',
@@ -648,7 +666,7 @@ const genPw=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ',a='abcdefghijkmnpqrstuvwxyz'
 const pwOk=p=>p.length>=10&&/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/\d/.test(p)&&/[^A-Za-z0-9]/.test(p);
 const newSalt=()=>hx(crypto.getRandomValues(new Uint8Array(16)));
 store.del('me');
-try{const ss=JSON.parse(store.get('sess')||'null'),c=ss&&credOf(ss.e);if(c&&c.on!==false&&ss.h===c.h&&Date.now()-ss.t<(SET.sess||30)*6e4)S.me={email:ss.e};else store.del('sess')}catch(e){}
+try{const ss=JSON.parse(store.get('sess')||'null'),c=ss&&credOf(ss.e);if(ss&&ss.h==='live'){}else if(c&&c.on!==false&&ss.h===c.h&&Date.now()-ss.t<(SET.sess||30)*6e4)S.me={email:ss.e};else store.del('sess')}catch(e){}
 setInterval(()=>{if(!S.me)return;try{const ss=JSON.parse(store.get('sess')||'null');if(!ss||Date.now()-ss.t>SET.sess*6e4){store.del('sess');S.me=null;closeModal();render();toast(t('expired'),1)}}catch(e){}},30000);
 ['click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(!S.me)return;try{const ss=JSON.parse(store.get('sess'));ss.t=Date.now();store.set('sess',JSON.stringify(ss))}catch(e){}},true));
 const ME=()=>STAFF.find(s=>s.email===S.me?.email)||STAFF[0];
@@ -685,14 +703,14 @@ const kpi=(ic,lb,v,d='',cls='')=>`<div class="pan kpi ${cls}"><div class="lb"><i
 const CNT=()=>({kyc:USERS.filter(u=>u.kyc==='pending').length,dep:DEPS.filter(d=>d.status==='pending').length,wd:WDS.filter(d=>d.status==='pending').length,risk:ALERTS.filter(a=>a.status==='open').length,riskH:ALERTS.filter(a=>a.status==='open'&&a.sev==='high').length,tk:TKS.filter(x=>x.status==='open').length});
 
 /* ---------- charts ---------- */
-function lineChart(vals){const W=640,H=270,pl=44,pr=24,pt=12,pb=26,mx=Math.ceil(Math.max(...vals)/1000)*1000,mn=0;
+function lineChart(vals){const W=640,H=270,pl=44,pr=24,pt=12,pb=26,mx=Math.max(1000,Math.ceil(Math.max(...vals)/1000)*1000),mn=0;
  const x=i=>pl+i*(W-pl-pr)/(vals.length-1),y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
  const pts=vals.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
  let g='';for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${v>=1000?(v/1000)+'K':v}</text>`}
  const lab=[0,7,14,21,29].map(i=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${fdd(ago(29-i)).slice(5)}</text>`).join('');
  const dots=vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="7" fill="transparent"><title>${fdd(ago(29-i))} · ${money(v)}</title></circle>`).join('');
  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('revChart')}"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a00" stop-opacity=".28"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></linearGradient></defs>${g}<polygon points="${x(0)},${y(0)} ${pts} ${x(vals.length-1)},${y(0)}" fill="url(#rg)"/><polyline points="${pts}" fill="none" stroke="#ff6a00" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(vals.length-1)}" cy="${y(vals.at(-1))}" r="4.5" fill="#ff6a00" stroke="var(--pan)" stroke-width="2"/>${dots}${lab}</svg>`}
-function barChart(rows){const W=640,H=230,pl=34,pr=6,pt=12,pb=26,mx=Math.ceil(Math.max(...rows.map(r=>r[0]+r[1]))/20)*20;
+function barChart(rows){const W=640,H=230,pl=34,pr=6,pt=12,pb=26,mx=Math.max(20,Math.ceil(Math.max(...rows.map(r=>r[0]+r[1]))/20)*20);
  const bw=(W-pl-pr)/rows.length,y=v=>pt+(H-pt-pb)*(1-v/mx);let g='';
  for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
  const b=rows.map(([a,c],i)=>{const x=pl+i*bw+bw*.2,w=bw*.6;return `<g><title>${fdd(ago(13-i))} · ${t('prepaid')} ${a} · ${t('debit')} ${c}</title><rect x="${x}" y="${y(a)}" width="${w}" height="${y(0)-y(a)}" rx="3" fill="#0f1d3d" class="bk"/><rect x="${x}" y="${y(a+c)}" width="${w}" height="${y(a)-y(a+c)-1.5}" rx="3" fill="#ff6a00"/>${i%3===0||i===rows.length-1?`<text x="${x+w/2}" y="${H-6}" text-anchor="middle">${fdd(ago(13-i)).slice(5)}</text>`:''}</g>`}).join('');
@@ -935,6 +953,134 @@ const th=store.get('theme');if(th)document.documentElement.dataset.theme=th;
 syncTK();
 window.addEventListener('storage',e=>{if(e.key!==TK_KEY)return;const n=syncTK();if(!S.me)return;if(n)toast(t('newTk'));const tx=$('#rx')?.value;render();if(tx&&$('#rx'))$('#rx').value=tx});
 render();
+
+/* ---------- live backend (Supabase) ---------- */
+const SB_URL='https://ajrpnskntpwwtjefmxuz.supabase.co',SB_KEY='sb_publishable_0p6Ll3ZIzoojLGi-QWub2Q_R2Xa2m3v';
+const sb=(()=>{try{return window.supabase&&window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'wpa-sb',persistSession:true,autoRefreshToken:true}})}catch(e){return null}})();
+const LIVE=!!sb;
+const R2A={super:'ro_super',fin:'ro_fin',comp:'ro_comp',sup:'ro_sup'},A2R={ro_super:'super',ro_fin:'fin',ro_comp:'comp',ro_sup:'sup'};
+const sid=pid=>'S'+String(pid).slice(0,8).toUpperCase(),uidOf=pid=>'U'+String(pid).slice(0,8).toUpperCase();
+const sbErr=e=>{const m=String(e&&(e.message||e)||'');return /fetch|network/i.test(m)?t('netErr'):m||t('netErr')};
+const reset=(arr,items)=>{arr.length=0;items.forEach(x=>arr.push(x))};
+const ISO=/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
+let LP=null;/* my profile */
+const dt=v=>v?new Date(v):null;
+
+async function liveLoad(){
+ const q=(tb,ord='id')=>sb.from(tb).select('*').order(ord,{ascending:false}).limit(2000);
+ const [pr,dp,wd,an,tk,tm,au]=await Promise.all([q('profiles','created_at'),q('deposits'),q('withdrawals'),q('announcements'),q('tickets'),sb.from('ticket_messages').select('*').order('id').limit(5000),q('audit_log')]);
+ if(pr.error)throw pr.error;
+ const P=pr.data||[],byPid={};
+ const users=P.map(p=>{let st={};try{st=JSON.parse(JSON.stringify(p.app_state||{}),(k,v)=>typeof v==='string'&&ISO.test(v)?new Date(v):v)}catch(e){}
+  const fl=p.card_flags||{},cards=(st.cards||[]).map(c=>({id:'C'+String(p.id).slice(0,4).toUpperCase()+'-'+c.id,cid:c.id,pid:p.id,num:String(c.num||''),uid:uidOf(p.id),holder:(p.name||p.email).toUpperCase(),bin:c.bin,net:c.net,type:c.type,bal:+(c.bal||0),spent:+(c.spent||0),status:fl[c.id]||c.status||'active',created:c.created instanceof Date?c.created:new Date(),exp:c.exp||'—'}));
+  const u={id:uidOf(p.id),pid:p.id,name:p.name||p.email.split('@')[0],email:p.email,ctry:'—',kyc:p.kyc,type:'personal',company:'',tier:'Standard',bal:+p.balance,cardBal:r2(cards.filter(c=>c.status!=='cancelled').reduce((a,c)=>a+c.bal,0)),cards:cards.length,
+   joined:new Date(p.created_at),last:dt(p.last_seen)||new Date(p.created_at),status:p.status==='active'?'active':'frozen',lim:{day:10000,dep:100000,cards:50},risk:10,dob:'—',docNo:'—',sub:new Date(p.created_at),role:p.role,_cards:cards,must:p.must_change_pw};
+  byPid[p.id]=u;return u});
+ reset(USERS,users);reset(verified,users.filter(u=>u.kyc==='verified'));
+ reset(CARDS,users.flatMap(u=>u._cards));
+ reset(STAFF,P.filter(p=>p.role!=='customer').map(p=>({id:sid(p.id),pid:p.id,name:p.name||p.email,email:p.email,role:R2A[p.role],fa:false,last:dt(p.last_seen),created:new Date(p.created_at),on:p.status==='active',must:p.must_change_pw})));
+ const staffOf=pid=>pid?sid(pid):'';
+ if(dp.data)reset(DEPS,dp.data.map(d=>({id:'D'+d.id,dbid:d.id,uid:uidOf(d.user_id),method:'USDT · '+d.network+(d.manual?' · manual':''),amt:+d.amount,fee:+d.fee,ref:d.txid||'—',conf:null,status:d.status,time:new Date(d.created_at),note:d.note})));
+ if(wd.data)reset(WDS,wd.data.map(w=>({id:'W'+w.id,dbid:w.id,uid:uidOf(w.user_id),method:w.method==='BANK'?'Bank · SWIFT':'USDT · TRC20',amt:+w.amount,fee:+w.fee,addr:w.address,risk:10,status:w.status==='cancelled'?'cancelled':w.status,time:new Date(w.created_at),hash:w.payout_ref||''})));
+ if(an.data)reset(BCS,an.data.map(b=>({id:'B'+b.id,title:b.title,au:b.audience,ch:b.channel,n:audN(b.audience),time:new Date(b.created_at)})));
+ if(tk.data){const ms=tm.data||[];reset(TKS,tk.data.map(o=>({id:'T'+o.id,dbid:o.id,uid:uidOf(o.user_id),cat:o.category,subj:[o.subject,o.subject,o.subject,o.subject],prio:o.priority,status:o.status,as:staffOf(o.assignee),time:new Date(o.created_at),live:true,
+  msgs:ms.filter(m=>m.ticket_id===o.id).map(m=>({f:!m.from_staff?'u':m.internal?'n':'a',x:m.body,tm:new Date(m.created_at),by:m.from_staff?staffOf(m.sender):undefined}))})).filter(x=>x.msgs.length))}
+ if(au.data)reset(AUD,au.data.map(a=>({id:a.id,by:staffOf(a.actor),k:a.action,tg:a.target||'—',ip:'—',time:new Date(a.created_at)})));
+ ALERTS.length=0;CBS.length=0;
+ /* charts from real data: daily fee revenue (30 days) and cards issued (14 days) */
+ const day=d=>{const x=new Date(d);x.setHours(0,0,0,0);return +x},today=day(new Date());
+ const rev=Array(30).fill(0);DEPS.filter(d=>d.status==='completed').forEach(d=>{const i=29-Math.round((today-day(d.time))/864e5);if(i>=0&&i<30)rev[i]+=d.fee});WDS.filter(w=>w.status==='completed').forEach(w=>{const i=29-Math.round((today-day(w.time))/864e5);if(i>=0&&i<30)rev[i]+=w.fee});
+ reset(REV,rev.map(r2));
+ const iss=Array.from({length:14},()=>[0,0]);CARDS.forEach(c=>{const i=13-Math.round((today-day(c.created))/864e5);if(i>=0&&i<14)iss[i][c.type==='debit'?1:0]++});reset(ISS,iss);
+ LP=P.find(p=>p.id===LP?.id)||LP;
+}
+let lt=null;
+function liveRefresh(){clearTimeout(lt);lt=setTimeout(async()=>{if(!S.me||!LIVE)return;const before=JSON.stringify([DEPS.length,WDS.length,TKS.map(x=>x.status+x.msgs.length),USERS.map(u=>u.kyc+u.status+u.bal),BCS.length]),open=TKS.filter(x=>x.status==='open').length;
+ try{await liveLoad()}catch(e){return}
+ const after=JSON.stringify([DEPS.length,WDS.length,TKS.map(x=>x.status+x.msgs.length),USERS.map(u=>u.kyc+u.status+u.bal),BCS.length]);if(after===before)return;
+ if(TKS.filter(x=>x.status==='open').length>open)toast(t('newTk'));
+ const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&!$('#modal').hidden)return;
+ const tx=$('#rx')?.value;if(ae&&ae.id!=='rx'&&/INPUT|TEXTAREA/.test(ae.tagName)&&$('#main').contains(ae))return;render();if(tx&&$('#rx'))$('#rx').value=tx},400)}
+let subbed=false;
+function liveSub(){if(subbed)return;subbed=true;const ch=sb.channel('admin-live');['profiles','deposits','withdrawals','announcements','tickets','ticket_messages','audit_log'].forEach(tb=>ch.on('postgres_changes',{event:'*',schema:'public',table:tb},liveRefresh));ch.subscribe()}
+setInterval(()=>{if(S.me&&LIVE)liveRefresh()},25000);
+
+async function liveEnter(user,fresh){
+ const {data:p,error}=await sb.from('profiles').select('*').eq('id',user.id).single();
+ if(error||!p)return {err:t('netErr')};
+ if(p.role==='customer')return {err:t('notStaff')};
+ if(p.status!=='active')return {err:t('staffOff')};
+ LP=p;await liveLoad();
+ S.me={email:p.email};store.set('sess',JSON.stringify({e:p.email,h:'live',t:Date.now()}));
+ sb.from('profiles').update({last_seen:new Date().toISOString()}).eq('id',p.id).then(()=>{});
+ liveSub();if(fresh&&!location.hash)location.hash='#dash';render();
+ if(p.must_change_pw)setTimeout(()=>pwModal(true),60);return {}}
+
+const rpc=async(fn,args,okMsg)=>{const {error}=await sb.rpc(fn,args);if(error){toast(sbErr(error),1);return false}if(okMsg)toast(okMsg);await liveLoad().catch(()=>{});render();return true};
+const pidOf=id=>U(id)?.pid;
+
+if(LIVE){
+ S.me=null;
+ F.login=async f=>{const e=String(f.get('email')||'').trim().toLowerCase(),p=String(f.get('pw')||'').trim(),er=$('#aerr'),bt=$('#abtn');
+  const lk=+store.get('lk')||0;if(Date.now()<lk){er.textContent=t('locked',{s:Math.ceil((lk-Date.now())/1000)});return}
+  if(!e||!p){er.textContent=t('badLogin');return}
+  bt.disabled=true;er.textContent='';let res;try{res=await sb.auth.signInWithPassword({email:e,password:p})}catch(x){res={error:x}}
+  if(res.error){bt.disabled=false;if(/fetch|network/i.test(String(res.error.message)))return er.textContent=t('netErr');
+   const n=(+store.get('fails')||0)+1;store.set('fails',n);if(n>=5){store.set('lk',Date.now()+60000*Math.min(15,2**(n-5)));er.textContent=t('locked',{s:60*Math.min(15,2**(n-5))})}else er.textContent=t('wrongPw');$('[name=pw]').value='';$('[name=pw]').focus();return}
+  const r=await liveEnter(res.data.user,true);bt.disabled=false;
+  if(r.err){await sb.auth.signOut();er.textContent=r.err;return}
+  store.del('fails');store.del('lk')};
+ A.logout=async()=>{S.me=null;store.del('sess');try{await sb.auth.signOut()}catch(e){}location.hash='';render()};
+ /* users & KYC */
+ A.ufz=el=>{const u=U(el.dataset.id);const go=()=>rpc('admin_set_status',{target:u.pid,new_status:u.status==='active'?'frozen':'active'},t(u.status==='active'?'frozenT':'unfrozenT')).then(()=>{if(!$('#modal').hidden)userModal(u.id)});
+  if(u.status==='active')ask(t('freezeQ',{u:u.name}),t('freezeM'),()=>{closeModal();go()},{danger:true,okLabel:t('freeze')});else go()};
+ F.adj=(f,el)=>{const u=U(el.dataset.id),a=+f.get('amt'),dir=+f.get('dir');if(!(a>0)){toast(t('needAmt'),1);return}const rs=String(f.get('reason')||'').trim();if(!rs){toast(t('needReason'),1);return}
+  rpc('admin_adjust_balance',{target:u.pid,delta:dir*a,reason:rs},t('done')).then(ok=>{if(ok){S.utab='wallet';userModal(u.id)}})};
+ A.kycok=el=>{const u=U(el.dataset.id);rpc('admin_set_kyc',{target:u.pid,decision:'verified',note:null},t('kycOk',{u:u.name}))};
+ A.kycno=el=>{const u=U(el.dataset.id);ask(t('rejectQ',{u:u.name}),'',f=>{const rs=String(f.get('reason')||'').trim();if(!rs){toast(t('needReason'),1);return}closeModal();rpc('admin_set_kyc',{target:u.pid,decision:'rejected',note:rs},t('kycNo',{u:u.name}))},{reason:true,danger:true,okLabel:t('reject')})};
+ /* cards */
+ A.cfz=el=>{const c=CARDS.find(x=>x.id===el.dataset.id);const ns=c.status==='active'?'frozen':'active';rpc('admin_card_status',{target:c.pid,card_id:c.cid,new_status:ns},t(ns==='frozen'?'cardFz':'cardUf')).then(()=>{if(!$('#modal').hidden&&CARDS.find(x=>x.id===c.id))cardModal(c.id)})};
+ A.ctm=el=>{const c=CARDS.find(x=>x.id===el.dataset.id);ask(t('termQ',{n:c.num.slice(-4)}),t('termM'),()=>{closeModal();rpc('admin_card_status',{target:c.pid,card_id:c.cid,new_status:'cancelled'},t('cardTm'))},{danger:true,okLabel:t('terminate')})};
+ /* deposits & withdrawals */
+ A.depok=el=>{const d=DEPS.find(x=>x.id===el.dataset.id);rpc('admin_deposit',{dep_id:d.dbid,approve:true,note:null},t('depOk',{id:d.id}))};
+ A.depno=el=>{const d=DEPS.find(x=>x.id===el.dataset.id);ask(t('reject')+' '+d.id,`${money(d.amt)} · ${d.method} · <span class="hash">${esc(d.ref)}</span>`,f=>{const rs=String(f.get('reason')||'').trim();if(!rs){toast(t('needReason'),1);return}closeModal();S.sel.delete(d.id);rpc('admin_deposit',{dep_id:d.dbid,approve:false,note:rs},t('depNo',{id:d.id}))},{reason:true,danger:true,okLabel:t('reject')})};
+ A.bulkdep=async()=>{const ids=[...S.sel];let n=0;for(const id of ids){const d=DEPS.find(x=>x.id===id);if(d&&d.status==='pending'){const {error}=await sb.rpc('admin_deposit',{dep_id:d.dbid,approve:true,note:null});if(error)toast(sbErr(error),1);else n++}}S.sel.clear();toast(t('bulkOk',{n}));await liveLoad().catch(()=>{});render()};
+ A.wdok=el=>{const d=WDS.find(x=>x.id===el.dataset.id);ask(t('payQ',{id:d.id}),`${money(d.amt)} → <span class="hash">${esc(d.addr)}</span>`,f=>{const v=String(f.get('v')||'').trim();if(!v){toast(t('needReason'),1);return}closeModal();rpc('admin_withdrawal',{wd_id:d.dbid,approve:true,ref:v},t('wdOk',{id:d.id}))},{input:{label:t('txHash'),value:''}})};
+ A.wdno=el=>{const d=WDS.find(x=>x.id===el.dataset.id);ask(t('reject')+' '+d.id,`${money(d.amt)} · ${d.method}`,f=>{const rs=String(f.get('reason')||'').trim();if(!rs){toast(t('needReason'),1);return}closeModal();rpc('admin_withdrawal',{wd_id:d.dbid,approve:false,ref:rs},t('wdNo',{id:d.id}))},{reason:true,danger:true,okLabel:t('reject')})};
+ /* support */
+ F.reply=async(f,el)=>{const x=TKS.find(k=>k.id===el.dataset.id),txt=String(f.get('x')||'').trim();if(!txt)return;const note=f.get('note')==='on';
+  const {error}=await sb.from('ticket_messages').insert({ticket_id:x.dbid,body:txt,internal:note});if(error)return toast(sbErr(error),1);
+  x.msgs.push({f:note?'n':'a',x:txt,tm:new Date(),by:ME().id});if(!note&&x.status==='open')x.status='waiting';toast(t(note?'noted':'replied'));render();liveRefresh()};
+ AC.tkst=async el=>{const x=TKS.find(k=>k.id===el.dataset.id);const {error}=await sb.from('tickets').update({status:el.value}).eq('id',x.dbid);if(error)return toast(sbErr(error),1);x.status=el.value;toast(t('saved'));render()};
+ AC.tkas=async el=>{const x=TKS.find(k=>k.id===el.dataset.id),s=STAFF.find(y=>y.id===el.value);const {error}=await sb.from('tickets').update({assignee:s?s.pid:null}).eq('id',x.dbid);if(error)return toast(sbErr(error),1);x.as=el.value;toast(t('saved'))};
+ /* announcements */
+ F.bc=async f=>{const o=Object.fromEntries(f);if(!String(o.title||'').trim()||!String(o.body||'').trim()){toast(t('needTitle'),1);return}
+  const {error}=await sb.from('announcements').insert({title:o.title.trim().slice(0,120),body:o.body.trim().slice(0,1000),audience:o.au,channel:o.ch,created_by:LP.id});if(error)return toast(sbErr(error),1);
+  toast(t('bcSent',{n:num(audN(o.au))}));S.bc=null;await liveLoad().catch(()=>{});render()};
+ /* staff */
+ F.invite=async f=>{const e=String(f.get('email')).trim().toLowerCase(),n=String(f.get('name')).trim(),pw=String(f.get('pw')||'').trim(),role=f.get('role'),er=$('#ierr');er.textContent='';
+  if(!n){er.textContent=t('needName');return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){er.textContent=t('needEmail');return}if(STAFF.some(x=>x.email===e)){er.textContent=t('staffExists');return}
+  const exists=USERS.some(u=>u.email===e);let made=false;
+  if(!exists){if(!pwOk(pw)){er.textContent=t('pwRule');return}
+   const tmp=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'wpa-tmp'}});
+   const r=await tmp.auth.signUp({email:e,password:pw,options:{data:{name:n}}});
+   if(r.error&&!/registered|exists/i.test(r.error.message)){er.textContent=sbErr(r.error);return}made=!r.error}
+  const {error}=await sb.rpc('admin_set_role',{target_email:e,new_role:A2R[role],must_change:made});if(error){er.textContent=sbErr(error);return}
+  await liveLoad().catch(()=>{});render();
+  if(made)credModal({name:n,email:e,role},pw);else{closeModal();toast(t('grantedExisting',{u:e}))}};
+ AC.srole=el=>{const s=STAFF.find(x=>x.id===el.dataset.id),v=el.value;const go=()=>rpc('admin_set_role',{target_email:s.email,new_role:A2R[v],must_change:false},t('saved'));
+  if(v==='ro_super'&&s.role!=='ro_super'){el.value=s.role;return ask(t('mkSuperQ',{u:s.name}),t('mkSuperM'),()=>{closeModal();go()},{okLabel:t('confirm')})}go()};
+ A.sdel=el=>{const s=STAFF.find(x=>x.id===el.dataset.id);ask(t('removeQ',{u:s.name}),t('removeM'),()=>{closeModal();rpc('admin_set_role',{target_email:s.email,new_role:'customer',must_change:false},t('saved'))},{danger:true,okLabel:t('remove')})};
+ A.stog=el=>{const s=STAFF.find(x=>x.id===el.dataset.id);rpc('admin_set_status',{target:s.pid,new_status:s.on?'disabled':'active'},t('saved'))};
+ A.sreset=()=>toast(t('resetLive'));
+ F.chpw=async(f,el)=>{const cur=String(f.get('cur')||'').trim(),a=String(f.get('a')||'').trim(),b=String(f.get('b')||'').trim(),er=$('#perr');er.textContent='';
+  if(!el.dataset.first){const chk=await sb.auth.signInWithPassword({email:LP.email,password:cur});if(chk.error){er.textContent=t('wrongPw');return}}
+  if(!pwOk(a)){er.textContent=t('pwRule');return}if(a!==b){er.textContent=t('pwMatch');return}
+  const {error}=await sb.auth.updateUser({password:a});if(error){er.textContent=sbErr(error);return}
+  await sb.rpc('clear_must_change');LP.must_change_pw=false;closeModal();toast(t('pwChanged'))};
+ /* reopen a saved session */
+ sb.auth.getSession().then(async({data})=>{const u=data&&data.session&&data.session.user;if(!u||S.me)return;let ss=null;try{ss=JSON.parse(store.get('sess')||'null')}catch(e){}if(!ss||ss.h!=='live'||Date.now()-ss.t>(SET.sess||30)*6e4){store.del('sess');await sb.auth.signOut();return}const r=await liveEnter(u,false);if(r.err)await sb.auth.signOut()}).catch(()=>{});
+}
 
 }
 </script>
