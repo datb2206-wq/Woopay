@@ -906,11 +906,11 @@ const AC={
 };
 const F={
  login:async f=>{const e=String(f.get('email')||'').trim().toLowerCase(),p=String(f.get('pw')||'').trim(),er=$('#aerr'),bt=$('#abtn');
-  const lk=+store.get('lk')||0;if(Date.now()<lk){er.textContent=t('locked',{s:Math.ceil((lk-Date.now())/1000)});return}
+  const lk=Math.min(+store.get('lk')||0,Date.now()+20000);if(Date.now()<lk){er.textContent=t('locked',{s:Math.ceil((lk-Date.now())/1000)});return}
   if(!e||!p){er.textContent=t('badLogin');return}
   bt.disabled=true;er.textContent='';let ok=false;const cr=credOf(e);try{ok=!!cr&&cr.on!==false&&(await kdf(e,p,cr.s))===cr.h}catch(x){}
   bt.disabled=false;
-  if(!ok){const n=(+store.get('fails')||0)+1;store.set('fails',n);if(n>=5){store.set('lk',Date.now()+60000*Math.min(15,2**(n-5)));er.textContent=t('locked',{s:60*Math.min(15,2**(n-5))})}else er.textContent=t('wrongPw');$('[name=pw]').value='';$('[name=pw]').focus();return}
+  if(!ok){const n=(+store.get('fails')||0)+1;store.set('fails',n);if(n>=5){store.set('lk',Date.now()+20000);store.set('fails',0);er.textContent=t('locked',{s:20})}else er.textContent=t('wrongPw');$('[name=pw]').value='';$('[name=pw]').focus();return}
   store.del('fails');store.del('lk');const s=STAFF.find(x=>x.email===e)||STAFF[0];S.me={email:s.email};store.set('sess',JSON.stringify({e:s.email,h:cr.h,t:Date.now()}));s.last=new Date();if(s.h)saveStaff();log('a_login','—');location.hash='#dash';render();if(s.must)setTimeout(()=>pwModal(true),50)},
  ask:f=>{const fn=S.pend;if(fn)fn(f)},
  adj:(f,el)=>{const u=U(el.dataset.id),a=+f.get('amt'),dir=+f.get('dir');if(!(a>0)){toast(t('needAmt'),1);return}if(!f.get('reason').trim()){toast(t('needReason'),1);return}u.bal=r2(u.bal+dir*a);log('act_adj',`${u.id} ${dir>0?'+':'-'}${money(a)}`);toast(t('done'));S.utab='wallet';userModal(u.id);relist()},
@@ -1022,11 +1022,11 @@ const pidOf=id=>U(id)?.pid;
 if(LIVE){
  S.me=null;
  F.login=async f=>{const e=String(f.get('email')||'').trim().toLowerCase(),p=String(f.get('pw')||'').trim(),er=$('#aerr'),bt=$('#abtn');
-  const lk=+store.get('lk')||0;if(Date.now()<lk){er.textContent=t('locked',{s:Math.ceil((lk-Date.now())/1000)});return}
+  const lk=Math.min(+store.get('lk')||0,Date.now()+20000);if(Date.now()<lk){er.textContent=t('locked',{s:Math.ceil((lk-Date.now())/1000)});return}
   if(!e||!p){er.textContent=t('badLogin');return}
   bt.disabled=true;er.textContent='';let res;try{res=await sb.auth.signInWithPassword({email:e,password:p})}catch(x){res={error:x}}
   if(res.error){bt.disabled=false;if(/fetch|network/i.test(String(res.error.message)))return er.textContent=t('netErr');
-   const n=(+store.get('fails')||0)+1;store.set('fails',n);if(n>=5){store.set('lk',Date.now()+60000*Math.min(15,2**(n-5)));er.textContent=t('locked',{s:60*Math.min(15,2**(n-5))})}else er.textContent=t('wrongPw');$('[name=pw]').value='';$('[name=pw]').focus();return}
+   const n=(+store.get('fails')||0)+1;store.set('fails',n);if(n>=5){store.set('lk',Date.now()+20000);store.set('fails',0);er.textContent=t('locked',{s:20})}else er.textContent=t('wrongPw');$('[name=pw]').value='';$('[name=pw]').focus();return}
   const r=await liveEnter(res.data.user,true);bt.disabled=false;
   if(r.err){await sb.auth.signOut();er.textContent=r.err;return}
   store.del('fails');store.del('lk')};
