@@ -299,6 +299,7 @@ td.sm,td.nw{white-space:nowrap}td .acts{flex-wrap:nowrap}
 .rchip{display:inline-flex;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--pan2);border:1px solid var(--line)}
 .rchip.ro_super,.rsel.ro_super{background:var(--accs);color:var(--acc);border-color:transparent}
 .rsel{width:auto!important;min-height:34px!important;font-size:13px;font-weight:600;padding-block:0;border-radius:99px}
+.livet{font-size:10px;font-weight:800;padding:1px 6px;border-radius:5px;background:var(--oks);color:var(--ok);vertical-align:middle}
 </style>
 </head>
 <body>
@@ -316,6 +317,7 @@ td.sm,td.nw{white-space:nowrap}td .acts{flex-wrap:nowrap}
 <script>
 {
 const K={
+newTk:['New customer ticket','Новое обращение клиента','新的客户工单'],
 you:['you','вы','你'],txs:['tx','опер.','笔'],
 rd_ro_super:['Full access, including staff and settings','Полный доступ, включая сотрудников и настройки','全部权限，含员工与设置'],rd_ro_fin:['Deposits, withdrawals, BINs & fees','Пополнения, выводы, BIN и комиссии','充值、提现、BIN 与费率'],rd_ro_comp:['KYC, risk alerts, freeze users','KYC, сигналы риска, заморозка','KYC、风控告警、冻结用户'],rd_ro_sup:['Tickets and announcements','Обращения и объявления','工单与公告'],mkSuperQ:['Make {u} a super admin?','Сделать {u} суперадмином?','将 {u} 设为超级管理员？'],mkSuperM:['Super admins can do everything, including managing other admins and settings.','Суперадмин может всё, включая управление админами и настройками.','超级管理员拥有全部权限，包括管理其他管理员和设置。'],
 kHigh:['High risk','Высокий риск','高风险'],kHighD:['Score above 60 — check carefully','Оценка выше 60 — проверьте внимательно','评分高于 60，请仔细审核'],kOld:['Oldest waiting','Ждёт дольше всех','最长等待'],kOldD:['Since submission','С момента подачи','自提交起'],kDone:['Verified customers','Проверенные клиенты','已认证客户'],risk_lo:['Low','Низкий','低'],risk_md:['Medium','Средний','中'],risk_hi:['High','Высокий','高'],
@@ -453,6 +455,7 @@ csvOk:['CSV downloaded','CSV загружен','CSV 已下载'],
 };
 
 const VI={
+newTk:'Có ticket mới từ khách',
 you:'bạn',txs:'giao dịch',
 rd_ro_super:'Toàn quyền, gồm cả nhân viên và cài đặt',rd_ro_fin:'Nạp, rút tiền, BIN và phí',rd_ro_comp:'KYC, cảnh báo rủi ro, khóa người dùng',rd_ro_sup:'Ticket và thông báo',
 mkSuperQ:'Nâng {u} lên Quản trị viên cấp cao?',mkSuperM:'Quản trị viên cấp cao làm được mọi thứ, kể cả quản lý admin khác và cài đặt.',
@@ -610,6 +613,13 @@ const STAFF=[
 const TKS=Array.from({length:16},(_,i)=>{const u=pick(USERS),s=pick(SUBJ);const tm=ago(ri(0,6),ri(0,23));
  return {id:'T'+(2300+i),uid:u.id,cat:s[0],subj:s.slice(1),prio:pick(['high','med','med','low']),status:i<7?'open':i<10?'waiting':'closed',as:pick(['S4','S5','']),time:tm,
  msgs:[{f:'u',x:s[1]+'. '+pick(['Order ID in the screenshot.','It has been 2 hours.','Please help, campaign is paused.','Tried twice already.']),tm},...(i>=7?[{f:'a',x:'Thanks for reaching out — I am checking this for you now.',tm:new Date(tm.getTime()+36e5),by:'S4'}]:[])]}});
+/* tickets shared with the customer app (same browser until a backend exists) */
+const TK_KEY='woopay_tk';
+const readTK=()=>{try{return JSON.parse(localStorage.getItem(TK_KEY)||'[]')}catch(e){return[]}};
+function ensureUser(email,name){let u=USERS.find(x=>x.email===email);if(u)return u;u={id:'U'+(900000+USERS.length),name:name||email.split('@')[0],email,ctry:'VN',kyc:'none',type:'personal',company:'',tier:'Standard',bal:0,cardBal:0,cards:0,joined:new Date(),last:new Date(),status:'active',lim:{day:10000,dep:100000,cards:50},risk:10,dob:'—',docNo:'—',sub:new Date()};USERS.push(u);return u}
+function writeTK(x){const l=readTK(),u=U(x.uid),o={id:x.id,email:u.email,name:u.name,cat:x.cat,subj:x.subj[0],prio:x.prio,status:x.status,as:x.as,time:+x.time,msgs:x.msgs.map(m=>({f:m.f,x:m.x,tm:+m.tm,by:m.by||'',byName:m.by?staffName(m.by):''}))};const i=l.findIndex(y=>y.id===x.id);if(i>=0)l[i]=o;else l.push(o);try{localStorage.setItem(TK_KEY,JSON.stringify(l))}catch(e){}}
+function syncTK(){let added=0;readTK().forEach(o=>{const u=ensureUser(o.email,o.name);let x=TKS.find(y=>y.id===o.id);const msgs=o.msgs.map(m=>({f:m.f,x:m.x,tm:new Date(m.tm),by:m.by||undefined}));
+ if(!x){x={id:o.id,uid:u.id,cat:o.cat,subj:[o.subj,o.subj,o.subj,o.subj],prio:o.prio||'med',status:o.status,as:o.as||'',time:new Date(o.time),msgs,live:true};TKS.push(x);added++}else{x.msgs=msgs;x.status=o.status;x.live=true}});return added}
 const PERMS=['p_uv','p_ue','p_kyc','p_card','p_bin','p_fund','p_risk','p_sup','p_bc','p_staff','p_set'];
 const ROLES=['ro_super','ro_fin','ro_comp','ro_sup'];
 const MX={ro_super:PERMS.slice(),ro_fin:['p_uv','p_fund','p_bin','p_card'],ro_comp:['p_uv','p_ue','p_kyc','p_risk','p_card'],ro_sup:['p_uv','p_sup','p_bc']};
@@ -767,9 +777,9 @@ LIST.risk=()=>{const st=S.f.ast??'open';const a=ALERTS.filter(x=>(!fv('asev')||x
  return T([t('sev'),t('rule'),t('user'),t('card'),[t('amount'),'r'],t('time'),t('status'),['','r']],slice('risk',a).map(x=>`<tr><td>${sp(x.sev)}</td><td style="min-width:190px">${t(x.rule)}</td><td>${uc(U(x.uid))}</td><td><button class="lnk hash" data-act="card" data-id="${x.cid}">${mask(CARDS.find(c=>c.id===x.cid).num)}</button><br><small class="mute">${x.mer}</small></td><td class="r num">${money(x.amt)}</td><td class="sm">${fd(x.time).slice(5)}</td><td>${sp(x.status)}</td><td class="r" style="min-width:200px">${x.status==='open'?`<div class="acts" style="flex-wrap:wrap"><button class="btn s" data-act="alres" data-id="${x.id}">${t('resolve')}</button><button class="btn s" data-act="alesc" data-id="${x.id}">${t('escalate')}</button><button class="btn s danger" data-act="alfz" data-id="${x.id}">${t('freezeCard')}</button></div>`:''}</td></tr>`))+pager('risk',a.length)};
 
 /* support */
-V.support=()=>{const st=S.tab.support||'open';const a=TKS.filter(x=>st==='all'||x.status===st).sort((a,b)=>b.time-a.time);if(!S.tk||!a.find(x=>x.id===S.tk))S.tk=innerWidth>900?a[0]?.id:null;const tk=TKS.find(x=>x.id===S.tk);
+V.support=()=>{const st=S.tab.support||'open';const a=TKS.filter(x=>st==='all'||x.status===st).sort((a,b)=>(b.msgs.at(-1)?.tm||b.time)-(a.msgs.at(-1)?.tm||a.time));if(!S.tk||!a.find(x=>x.id===S.tk))S.tk=innerWidth>900?a[0]?.id:null;const tk=TKS.find(x=>x.id===S.tk);
  const li=Math.max(0,['en','ru','zh','vi'].indexOf(L));
- return head('support','supSub')+`<section class="pan" style="overflow:hidden">${tabs('support',[['open',t('open'),TKS.filter(x=>x.status==='open').length],['waiting',t('waiting')],['closed',t('closed')],['all',t('all')]],'open')}<div class="supg"><div class="tl"><div class="lst">${a.map(x=>{const u=U(x.uid);return `<button class="ti ${x.id===S.tk?'on':''}" data-act="tk" data-id="${x.id}"><div class="r1"><span class="hash">${x.id} · ${t(x.cat)}</span><span>${fd(x.time).slice(5)}</span></div><b>${esc(x.subj[li])}</b><div class="r1"><span>${esc(u.name)}</span>${sp(x.prio)}</div></button>`}).join('')||`<p class="mute" style="padding:24px">${t('noData')}</p>`}</div></div>
+ return head('support','supSub')+`<section class="pan" style="overflow:hidden">${tabs('support',[['open',t('open'),TKS.filter(x=>x.status==='open').length],['waiting',t('waiting')],['closed',t('closed')],['all',t('all')]],'open')}<div class="supg"><div class="tl"><div class="lst">${a.map(x=>{const u=U(x.uid);return `<button class="ti ${x.id===S.tk?'on':''}" data-act="tk" data-id="${x.id}"><div class="r1"><span class="hash">${x.id} · ${t(x.cat)}</span><span>${fd(x.time).slice(5)}</span></div><b>${x.live?'<span class="livet">LIVE</span> ':''}${esc(x.subj[li])}</b><div class="r1"><span>${esc(u.name)}</span>${sp(x.prio)}</div></button>`}).join('')||`<p class="mute" style="padding:24px">${t('noData')}</p>`}</div></div>
  <div class="conv">${tk?`<div class="ph2" style="padding-bottom:12px;border-bottom:1px solid var(--line)"><div><h2>${esc(tk.subj[li])}</h2><p class="mute sm">${tk.id} · ${esc(U(tk.uid).name)} · ${esc(U(tk.uid).email)}</p></div><div class="acts"><select class="in" style="width:auto;min-height:38px" data-act-change="tkas" data-id="${tk.id}" aria-label="${t('assign')}">${opts([['','— '+t('assign')],...STAFF.filter(s=>s.on).map(s=>[s.id,s.name])],tk.as)}</select><select class="in" style="width:auto;min-height:38px" data-act-change="tkst" data-id="${tk.id}" aria-label="${t('status')}">${opts([['open',t('open')],['waiting',t('waiting')],['closed',t('closed')]],tk.status)}</select></div></div>
  <div class="msgs" id="msgs">${tk.msgs.map(m=>`<div class="msg ${m.f==='a'?'me':m.f==='n'?'note':''}">${esc(m.x)}<small>${m.f==='u'?esc(U(tk.uid).name):esc(staffName(m.by))}${m.f==='n'?' · '+t('internal'):''} · ${fd(m.tm)}</small></div>`).join('')}</div>
  <form class="reply" data-form="reply" data-id="${tk.id}"><div class="cann">${['can1','can2','can3'].map(c=>`<button type="button" data-act="canned" data-k="${c}t">${t(c)}</button>`).join('')}</div><textarea class="in" name="x" id="rx" placeholder="${t('replyPh')}" required></textarea><div class="acts" style="justify-content:space-between"><label class="sm" style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="ck" name="note"> ${t('internal')}</label><button class="btn pri">${I('send')}${t('sendReply')}</button></div></form>`:`<p class="mute" style="padding:40px;text-align:center">${t('pickTk')}</p>`}</div></div></section>`};
@@ -871,8 +881,8 @@ const A={
 function credit(d){d.status='completed';d.conf=d.conf==null?null:20;const u=U(d.uid);u.bal=r2(u.bal+d.amt-d.fee);S.sel.delete(d.id);log('act_dep_ok',d.id)}
 const AC={
  lang:el=>{L=el.value;store.set('lang',L);closeModal();render()},
- tkst:el=>{const x=TKS.find(k=>k.id===el.dataset.id);x.status=el.value;log('act_tk',x.id);toast(t('saved'));render()},
- tkas:el=>{const x=TKS.find(k=>k.id===el.dataset.id);x.as=el.value;log('act_tk',x.id);toast(t('saved'))},
+ tkst:el=>{const x=TKS.find(k=>k.id===el.dataset.id);x.status=el.value;if(x.live)writeTK(x);log('act_tk',x.id);toast(t('saved'));render()},
+ tkas:el=>{const x=TKS.find(k=>k.id===el.dataset.id);x.as=el.value;if(x.live)writeTK(x);log('act_tk',x.id);toast(t('saved'))},
  srole:el=>{const s=STAFF.find(x=>x.id===el.dataset.id),v=el.value;if(v==='ro_super'&&s.role!=='ro_super'){el.value=s.role;return ask(t('mkSuperQ',{u:s.name}),t('mkSuperM'),()=>{s.role='ro_super';saveStaff();log('act_staff',s.email);closeModal();toast(t('saved'));render()},{okLabel:t('confirm')})}s.role=v;saveStaff();render();log('act_staff',s.email);toast(t('saved'))},
  bcp:el=>{S.bc[el.name]=el.value;render()},
 };
@@ -891,8 +901,8 @@ const F={
   if(i!=='')BINS[+i]=b;else BINS.push(b);log('act_bin',b.bin);toast(t('binSaved',{b:b.bin}));closeModal();render()},
  fees:f=>{for(const k in FEES)FEES[k]=+f.get(k);log('act_fee','—');toast(t('saved'))},
  rules:f=>{RULES.forEach((r,i)=>{r.th=+f.get('th'+i);r.act=f.get('act'+i);r.on=f.get('on'+i)==='on'});log('act_rule','—');toast(t('ruleSaved'))},
- reply:(f,el)=>{const x=TKS.find(k=>k.id===el.dataset.id),txt=f.get('x').trim();if(!txt)return;const note=f.get('note')==='on';x.msgs.push({f:note?'n':'a',x:txt,tm:new Date(),by:ME().id});if(!note&&x.status==='open')x.status='waiting';log('act_tk',x.id);toast(t(note?'noted':'replied'));render()},
- bc:f=>{const o=Object.fromEntries(f);if(!o.title.trim()||!o.body.trim()){toast(t('needTitle'),1);return}const n=audN(o.au)*137+ri(10,90);BCS.unshift({id:'B'+(106+BCS.length-5),title:o.title,au:o.au,ch:o.ch,n,time:new Date()});log('act_bc',o.title);toast(t('bcSent',{n:num(n)}));S.bc=null;render()},
+ reply:(f,el)=>{const x=TKS.find(k=>k.id===el.dataset.id),txt=f.get('x').trim();if(!txt)return;const note=f.get('note')==='on';x.msgs.push({f:note?'n':'a',x:txt,tm:new Date(),by:ME().id});if(!note&&x.status==='open')x.status='waiting';if(x.live)writeTK(x);log('act_tk',x.id);toast(t(note?'noted':'replied'));render()},
+ bc:f=>{const o=Object.fromEntries(f);if(!o.title.trim()||!o.body.trim()){toast(t('needTitle'),1);return}const n=audN(o.au)*137+ri(10,90);const bid='B'+Date.now().toString(36);BCS.unshift({id:bid,title:o.title,au:o.au,ch:o.ch,n,time:new Date()});try{const L2=JSON.parse(localStorage.getItem('woopay_bc')||'[]');L2.push({id:bid,title:o.title.trim(),body:o.body.trim(),au:o.au,ch:o.ch,time:Date.now()});localStorage.setItem('woopay_bc',JSON.stringify(L2.slice(-50)))}catch(e){}log('act_bc',o.title);toast(t('bcSent',{n:num(n)}));S.bc=null;render()},
  invite:async f=>{const e=String(f.get('email')).trim().toLowerCase(),n=String(f.get('name')).trim(),pw=String(f.get('pw')||'').trim(),er=$('#ierr');er.textContent='';
   if(!n){er.textContent=t('needName');return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){er.textContent=t('needEmail');return}if(e===SUPER_EMAIL||STAFF.some(x=>x.email===e&&x.h)){er.textContent=t('staffExists');return}if(!pwOk(pw)){er.textContent=t('pwRule');return}
   const salt=newSalt(),h=await kdf(e,pw,salt);const old=STAFF.findIndex(x=>x.email===e);if(old>=0)STAFF.splice(old,1);const s={id:'S'+Date.now().toString(36),name:n,email:e,role:f.get('role'),fa:false,last:null,created:new Date(),on:true,s:salt,h,must:true};STAFF.push(s);saveStaff();log('act_inv',e);credModal(s,pw);render()},
@@ -922,6 +932,8 @@ document.addEventListener('submit',e=>{const el=e.target;const k=el.dataset.form
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden)closeModal();$$('.dd').forEach(x=>x.hidden=true);$('#srch')?.classList.remove('show')}});
 window.addEventListener('hashchange',()=>{$('#app').classList.remove('open');closeModal();render();window.scrollTo(0,0)});
 const th=store.get('theme');if(th)document.documentElement.dataset.theme=th;
+syncTK();
+window.addEventListener('storage',e=>{if(e.key!==TK_KEY)return;const n=syncTK();if(!S.me)return;if(n)toast(t('newTk'));const tx=$('#rx')?.value;render();if(tx&&$('#rx'))$('#rx').value=tx});
 render();
 
 }
