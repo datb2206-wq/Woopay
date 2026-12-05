@@ -78,7 +78,7 @@ async function money1(fn){LV.busy=true;try{return await fn()}finally{LV.busy=fal
 async function authSubmit(){const em=$('#a-email').value.trim().toLowerCase();if(!sb||em===DEMO.e)return authLocal();if(authBusy)return;
  const pw=$('#a-pwd').value,er=$('#a-err');er.textContent='';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return er.textContent=t('errEmail');if(mode==='reg'?!pwOk(pw):pw.length<8)return er.textContent=t(mode==='reg'?'errWeak':'errPwd');
- const lk=Math.min(+store.get('lk')||0,Date.now()+20000);if(Date.now()<lk)return er.textContent=t('errLock',{s:Math.ceil((lk-Date.now())/1000)});
+ const lk=Math.min(+store.get('lk')||0,Date.now()+20000);if(mode!=='reg'&&Date.now()<lk)return er.textContent=t('errLock',{s:Math.ceil((lk-Date.now())/1000)});
  if(mode==='reg'){if($('#a-pwd2').value!==pw)return er.textContent=t('errMatch');if(!$('#a-agree').checked)return er.textContent=t('errAgree')}
  const btn=$('#aform .btn.pri');authBusy=true;btn.disabled=true;let res;
  try{res=mode==='reg'?await sb.auth.signUp({email:em,password:pw,options:{data:{name:em.split('@')[0]}}}):await sb.auth.signInWithPassword({email:em,password:pw})}
