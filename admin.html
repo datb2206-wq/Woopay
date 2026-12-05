@@ -258,6 +258,38 @@ td.sm,td.nw{white-space:nowrap}td .acts{flex-wrap:nowrap}
 @media(max-width:640px){.envp{display:none}.hsp{gap:6px}.hsp select.in{padding:0 8px;font-size:14px}}
 .binh svg{width:20px;height:20px;flex:none}
 .tabs button{flex:none}
+
+/* KYC v2 — colourful review cards */
+.kpi.kred .lb i{background:var(--bads);color:var(--bad)}.kpi.kamb .lb i{background:var(--warns);color:var(--warn)}.kpi.kgrn .lb i{background:var(--oks);color:var(--ok)}
+.kycg{background:linear-gradient(180deg,var(--pan2),transparent 240px)}
+.kc{position:relative;overflow:hidden;box-shadow:0 1px 2px rgb(15 29 61/.05),0 10px 24px -18px rgb(15 29 61/.35);border-top:0;padding-top:20px;transition:transform .15s,box-shadow .15s}
+.kc:hover{transform:translateY(-2px);box-shadow:0 18px 34px -20px rgb(15 29 61/.45)}
+.kc::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#16a34a,#4ade80)}
+.kc.md::before{background:linear-gradient(90deg,#d97706,#fbbf24)}.kc.hi::before{background:linear-gradient(90deg,#dc2626,#fb7185)}
+.kch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ktag{font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:color-mix(in srgb,#1534d1 12%,var(--pan));color:light-dark(#1534d1,#9fb0ff)}.ktag.b{background:color-mix(in srgb,#7c3aed 14%,var(--pan));color:light-dark(#6d28d9,#c4b5fd)}
+.doc2{aspect-ratio:1.45;border-radius:12px;border:1px solid var(--line);position:relative;overflow:hidden;cursor:zoom-in;padding:0;display:block;width:100%;transition:transform .15s}
+.doc2:hover{transform:scale(1.03)}.doc2 span{position:absolute;left:6px;right:6px;bottom:5px;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgb(0 0 0/.4);text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc2 .dv{position:absolute;inset:0}
+.doc2.id{background:linear-gradient(135deg,#3d5cff,#1534d1 60%,#0a1a7a)}
+.doc2.id .dv::before{content:"";position:absolute;left:9%;top:16%;width:27%;height:46%;border-radius:5px;background:radial-gradient(circle at 50% 38%,#f5c9a8 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#f5c9a8 0 45%,transparent 46%),#c7d2fe}
+.doc2.id .dv::after{content:"";position:absolute;left:42%;right:9%;top:20%;height:38%;background:repeating-linear-gradient(rgb(255 255 255/.75) 0 3px,transparent 3px 8px)}
+.doc2.selfie{background:linear-gradient(160deg,#fde68a,#fb923c)}
+.doc2.selfie .dv::before{content:"";position:absolute;left:50%;top:16%;width:30%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#f5c9a8;box-shadow:inset 0 -4px 0 rgb(0 0 0/.06)}
+.doc2.selfie .dv::after{content:"";position:absolute;left:50%;bottom:-18%;width:62%;height:46%;transform:translateX(-50%);border-radius:50% 50% 0 0;background:#0f1d3d}
+.doc2.bill{background:#fff}.doc2.bill .dv::before{content:"";position:absolute;inset:0 0 auto 0;height:24%;background:linear-gradient(90deg,#ff7a1a,#c2410c)}
+.doc2.bill .dv::after{content:"";position:absolute;left:10%;right:10%;top:34%;height:40%;background:repeating-linear-gradient(#cbd5e1 0 3px,transparent 3px 8px)}
+.doc2.bill span,.doc2.reg span,.doc2.ubo span{color:#0f1d3d;text-shadow:none}
+.doc2.reg{background:#fffbeb}.doc2.reg .dv::before{content:"";position:absolute;right:10%;bottom:22%;width:26%;aspect-ratio:1;border-radius:50%;border:3px solid #dc2626;opacity:.75}
+.doc2.reg .dv::after{content:"";position:absolute;left:10%;right:42%;top:16%;height:52%;background:repeating-linear-gradient(#d6c8a0 0 3px,transparent 3px 8px)}
+.doc2.ubo{background:#f0fdf4}.doc2.ubo .dv::before{content:"";position:absolute;left:10%;top:16%;width:8%;height:56%;background:radial-gradient(circle,#16a34a 0 40%,transparent 42%) 0 0/100% 33.3%}
+.doc2.ubo .dv::after{content:"";position:absolute;left:24%;right:10%;top:18%;height:52%;background:repeating-linear-gradient(#a7c4b2 0 3px,transparent 3px 33.3%)}
+.doc2.docbig{aspect-ratio:1.6;border-radius:16px}.doc2.docbig span{font-size:14px;bottom:10px;left:12px}
+.kbox{background:var(--pan2);border-radius:12px;padding:10px 12px;font-size:13px}
+.flagc{font-weight:700;font-size:12px;padding:1px 7px;border-radius:6px;background:var(--pan);border:1px solid var(--line)}
+.krisk{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
+.krisk .meter{height:8px}.krisk i{background:var(--ok)}.krisk.md i{background:var(--warn)}.krisk.hi i{background:var(--bad)}
+.krisk b{color:var(--ink)}.krisk em{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--oks);color:var(--ok)}.krisk.md em{background:var(--warns);color:var(--warn)}.krisk.hi em{background:var(--bads);color:var(--bad)}
 </style>
 </head>
 <body>
@@ -275,6 +307,7 @@ td.sm,td.nw{white-space:nowrap}td .acts{flex-wrap:nowrap}
 <script>
 {
 const K={
+kHigh:['High risk','Высокий риск','高风险'],kHighD:['Score above 60 — check carefully','Оценка выше 60 — проверьте внимательно','评分高于 60，请仔细审核'],kOld:['Oldest waiting','Ждёт дольше всех','最长等待'],kOldD:['Since submission','С момента подачи','自提交起'],kDone:['Verified customers','Проверенные клиенты','已认证客户'],risk_lo:['Low','Низкий','低'],risk_md:['Medium','Средний','中'],risk_hi:['High','Высокий','高'],
 access:['Console access','Доступ к панели','后台登录'],canLogin:['Can sign in','Может войти','可登录'],noLogin:['Sample only','Только пример','示例账号'],mustCh:['Must change password at first sign-in','Сменит пароль при первом входе','首次登录需修改密码'],
 resetPw:['Reset password','Сбросить пароль','重置密码'],remove:['Remove','Удалить','移除'],resetPwQ:['Reset password for {u}?','Сбросить пароль для {u}?','重置 {u} 的密码？'],resetPwM:['A new temporary password is created and the old one stops working.','Будет создан новый временный пароль, старый перестанет работать.','将生成新的临时密码，旧密码立即失效。'],
 removeQ:['Remove admin access for {u}?','Удалить доступ {u}?','移除 {u} 的后台权限？'],removeM:['They will no longer be able to sign in to the admin console.','Сотрудник больше не сможет войти в панель.','该员工将无法再登录管理后台。'],
@@ -518,8 +551,8 @@ const staffName=id=>STAFF.find(s=>s.id===id)?.name||'—';
 
 /* ---------- helpers ---------- */
 const AVC=['#c2410c','#1534d1','#0f766e','#7c3aed','#b45309','#0f1d3d'];
-const av=(name,id)=>`<span class="av" style="background:${AVC[parseInt(String(id).replace(/\D/g,''))%AVC.length]}">${esc(name.split(' ').map(x=>x[0]).join('').slice(0,2))}</span>`;
-const uc=u=>u?`<div class="uc">${av(u.name,u.id)}<div><button class="lnk" data-act="user" data-id="${u.id}">${esc(u.name)}</button><small>${esc(u.email)}</small></div></div>`:'—';
+const av=(name,id)=>`<span class="av" translate="no" style="background:${AVC[parseInt(String(id).replace(/\D/g,''))%AVC.length]}">${esc(name.split(' ').map(x=>x[0]).join('').slice(0,2))}</span>`;
+const uc=u=>u?`<div class="uc" translate="no">${av(u.name,u.id)}<div><button class="lnk" data-act="user" data-id="${u.id}">${esc(u.name)}</button><small>${esc(u.email)}</small></div></div>`:'—';
 const pill=(k,cls)=>`<span class="pill ${cls}">${t(k)}</span>`;
 const ST={active:'ok',verified:'ok',completed:'ok',approved:'ok',resolved:'ok',won:'ok',frozen:'bad',rejected:'bad',cancelled:'',lost:'bad',pending:'warn',open:'warn',inReview:'acc',escalated:'acc',waiting:'acc',closed:'',none:'',high:'bad',med:'warn',low:''};
 const sp=k=>pill(k,ST[k]??'');
@@ -586,13 +619,16 @@ function userModal(id){const u=U(id);if(!u)return;const tb=S.utab;const cs=CARDS
  modal(t('user'),body,true)}
 
 /* kyc */
+const rlv=r=>r>60?'hi':r>35?'md':'lo';
 V.kyc=()=>{const tb=S.tab.kyc||'pending';const a=USERS.filter(u=>tb==='pending'?u.kyc==='pending':tb==='approved'?u.kyc==='verified':u.kyc==='rejected').sort((a,b)=>tb==='pending'?a.sub-b.sub:b.sub-a.sub);
- return head('kyc','kycSub')+`<section class="pan">${tabs('kyc',[['pending',t('pending'),USERS.filter(u=>u.kyc==='pending').length],['approved',t('approved')],['rejected',t('rejected')]],'pending')}
- ${tb==='pending'?(a.length?`<div class="kycg">${a.map(u=>`<article class="kc"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">${uc(u)}<span class="mode-tag">${u.type==='business'?'KYB':'KYC'}</span></div>
- <div class="docs">${(u.type==='business'?[['d_reg','bill'],['d_ubo','bill'],['d_id','']]:[['d_id',''],['d_selfie','selfie'],['d_poa','bill']]).map(([k,c])=>`<button class="doc ${c}" data-act="doc" data-id="${u.id}" data-k="${k}" data-c="${c}" aria-label="${t(k)}"><span>${t(k)}</span></button>`).join('')}</div>
- <dl class="kv"><dt>${u.type==='business'?t('company'):t('dob')}</dt><dd>${u.type==='business'?esc(u.company):u.dob}</dd><dt>${t('country')}</dt><dd>${u.ctry}</dd><dt>${t('docNo')}</dt><dd class="hash">${u.docNo}</dd><dt>${t('submitted')}</dt><dd>${fd(u.sub)}</dd></dl>
- <div class="risk"><span class="mute">${t('riskScore')}</span><div class="meter"><i style="width:${u.risk}%;background:${u.risk>60?'var(--bad)':u.risk>35?'var(--warn)':'var(--ok)'}"></i></div><b class="num">${u.risk}</b></div>
- <div class="acts" style="justify-content:stretch"><button class="btn" style="flex:1" data-act="kycno" data-id="${u.id}">${t('reject')}</button><button class="btn pri" style="flex:1" data-act="kycok" data-id="${u.id}">${I('check')}${t('approve')}</button></div></article>`).join('')}</div>`:`<p class="mute" style="padding:40px;text-align:center">${t('noData')}</p>`)
+ const pend=USERS.filter(u=>u.kyc==='pending'),hi=pend.filter(u=>u.risk>60).length,old=pend.length?Math.round((NOW-Math.min(...pend.map(u=>u.sub)))/36e5):0;
+ return head('kyc','kycSub')+`<div class="kpis">${kpi('idc',t('pending'),num(pend.length),`${pend.filter(u=>u.type==='business').length} KYB · ${pend.filter(u=>u.type!=='business').length} KYC`,'hero')}${kpi('alert',t('kHigh'),num(hi),t('kHighD'),'kred')}${kpi('cal',t('kOld'),old+'h',t('kOldD'),'kamb')}${kpi('check',t('kDone'),num(USERS.filter(u=>u.kyc==='verified').length),t('approved'),'kgrn')}</div>
+ <section class="pan">${tabs('kyc',[['pending',t('pending'),pend.length],['approved',t('approved')],['rejected',t('rejected')]],'pending')}
+ ${tb==='pending'?(a.length?`<div class="kycg">${a.map(u=>{const lv=rlv(u.risk),biz=u.type==='business';return `<article class="kc ${lv}"><div class="kch"><div class="uc" translate="no">${av(u.name,u.id)}<div><button class="lnk" data-act="user" data-id="${u.id}">${esc(u.name)}</button><small>${esc(u.email)}</small></div></div><span class="ktag ${biz?'b':''}">${biz?'KYB':'KYC'}</span></div>
+ <div class="docs">${(biz?[['d_reg','reg'],['d_ubo','ubo'],['d_id','id']]:[['d_id','id'],['d_selfie','selfie'],['d_poa','bill']]).map(([k,c])=>`<button class="doc2 ${c}" data-act="doc" data-id="${u.id}" data-k="${k}" data-c="${c}" aria-label="${t(k)}"><i class="dv"></i><span>${t(k)}</span></button>`).join('')}</div>
+ <dl class="kv kbox"><dt>${biz?t('company'):t('dob')}</dt><dd translate="no">${biz?esc(u.company):u.dob}</dd><dt>${t('country')}</dt><dd><span class="flagc" translate="no">${u.ctry}</span></dd><dt>${t('docNo')}</dt><dd class="hash" translate="no">${u.docNo}</dd><dt>${t('submitted')}</dt><dd>${fd(u.sub)}</dd></dl>
+ <div class="krisk ${lv}"><span>${t('riskScore')}</span><div class="meter"><i style="width:${u.risk}%"></i></div><b class="num">${u.risk}</b><em>${t('risk_'+lv)}</em></div>
+ <div class="acts" style="justify-content:stretch;flex-wrap:nowrap"><button class="btn danger" style="flex:1" data-act="kycno" data-id="${u.id}">${I('x')}${t('reject')}</button><button class="btn pri" style="flex:1.4" data-act="kycok" data-id="${u.id}">${I('check')}${t('approve')}</button></div></article>`}).join('')}</div>`:`<p class="mute" style="padding:40px;text-align:center">${t('noData')}</p>`)
  :T([t('user'),t('type'),t('country'),t('submitted'),t('status')],slice('kyc'+tb,a).map(u=>`<tr><td>${uc(u)}</td><td>${u.type==='business'?'KYB':'KYC'}</td><td>${u.ctry}</td><td class="sm">${fd(u.sub)}</td><td>${sp(u.kyc)}</td></tr>`))+pager('kyc'+tb,a.length)}</section>`};
 
 /* cards */
@@ -701,7 +737,7 @@ const A={
  uadj:el=>{const u=U(el.dataset.id);modal(t('adjust'),`<form data-form="adj" data-id="${u.id}" style="display:grid;gap:14px"><p class="mute">${esc(u.name)} · ${t('main')}: <b class="num">${money(u.bal)}</b></p><div class="fg"><label class="f">${t('type')}<select class="in" name="dir">${opts([['1',t('credit')],['-1',t('debit2')]],'1')}</select></label><label class="f">${t('amount')} ($)<input class="in" name="amt" type="number" step="0.01" min="0.01" required></label></div><label class="f">${t('reason')}<textarea class="in" name="reason" placeholder="${t('reasonPh')}" required></textarea></label><div class="acts"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn pri">${t('confirm')}</button></div></form>`)},
  uimp:el=>{const u=U(el.dataset.id);log('act_imp',u.id);toast(t('impT',{u:u.name}))},
  u2fa:el=>{const u=U(el.dataset.id);ask(t('reset2fa')+' · '+u.name,t('r2faT'),()=>{log('act_2fa',u.id);toast(t('done'));closeModal()})},
- doc:el=>{const u=U(el.dataset.id);modal(t(el.dataset.k)+' · '+esc(u.name),`<div class="doc docbig ${el.dataset.c}" style="cursor:default"><span>${t(el.dataset.k)} · ${u.docNo}</span></div><p class="mute sm">${t('demoNote')}</p>`,true)},
+ doc:el=>{const u=U(el.dataset.id);modal(t(el.dataset.k)+' · '+esc(u.name),`<div class="doc2 docbig ${el.dataset.c}" style="cursor:default"><i class="dv"></i><span>${t(el.dataset.k)} · ${u.docNo}</span></div><p class="mute sm">${t('demoNote')}</p>`,true)},
  kycok:el=>{const u=U(el.dataset.id);u.kyc='verified';log('act_kyc_ok',u.id);toast(t('kycOk',{u:u.name}));render()},
  kycno:el=>{const u=U(el.dataset.id);ask(t('rejectQ',{u:u.name}),'',f=>{if(!f.get('reason').trim()){toast(t('needReason'),1);return}u.kyc='rejected';log('act_kyc_no',u.id);toast(t('kycNo',{u:u.name}));closeModal();render()},{reason:true,danger:true,okLabel:t('reject')})},
  card:el=>cardModal(el.dataset.id),
