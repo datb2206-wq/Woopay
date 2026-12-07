@@ -102,6 +102,21 @@ body{font-variant-numeric:tabular-nums}
 .tkmsgs{display:flex;flex-direction:column;gap:10px;max-height:46vh;overflow-y:auto;padding:12px;background:var(--pan2);border-radius:14px}
 .tkm{max-width:85%;padding:10px 14px;border-radius:14px;background:var(--pan);border:1px solid var(--line);font-size:14px;white-space:pre-wrap}.tkm small{display:block;font-size:11px;color:var(--mute);margin-top:4px}
 .tkm.me{align-self:flex-end;background:var(--acc);color:#fff;border-color:transparent}.tkm.me small{color:rgb(255 255 255/.8)}
+
+#annpop{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:80;width:min(480px,calc(100vw - 24px));display:flex;gap:14px;align-items:flex-start;padding:16px 44px 16px 16px;border-radius:16px;background:var(--pan);color:var(--ink);border:1px solid var(--line);border-left:5px solid #ff6a00;box-shadow:0 24px 60px -18px rgba(15,29,61,.45);animation:apin .35s cubic-bezier(.2,.9,.3,1.2)}
+#annpop .ap-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ff7a1a,#c2410c);color:#fff;animation:apring 1.6s ease-in-out 2}
+#annpop .ap-ic svg{width:22px;height:22px}
+#annpop .ap-k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c2410c;margin-bottom:2px}
+#annpop b{display:block;font-size:16px;line-height:1.35}
+#annpop p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--mute);white-space:pre-line;max-height:40vh;overflow:auto}
+#annpop .ap-a{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+#annpop .ap-t{font-size:12px;color:var(--mute)}
+#annpop .ap-x{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center}
+#annpop .ap-x:hover{background:var(--line)}#annpop .ap-x svg{width:16px;height:16px}
+@keyframes apin{from{opacity:0;transform:translate(-50%,-14px) scale(.97)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes apring{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(12deg)}45%{transform:rotate(-8deg)}60%{transform:rotate(5deg)}}
+@media (max-width:640px){#annpop{top:66px}}
+@media (prefers-reduced-motion:reduce){#annpop,#annpop .ap-ic{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>
@@ -645,6 +660,21 @@ const BINS=[
  {bin:'544937',net:'Mastercard',type:'debit',cur:'USD',reg:'GB',open:10,top:1.2,month:2,on:true},
  {bin:'489504',net:'Visa',type:'debit',cur:'USD',reg:'SG',open:8,top:1,month:1.5,on:true},
  {bin:'531993',net:'Mastercard',type:'debit',cur:'HKD',reg:'HK',open:8,top:1.2,month:1,on:false},
+ {bin:'400242',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'400416',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'400434',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'400958',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'472107',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'494286',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'40857812',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'43262200',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'43578424',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'43578425',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'43612077',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'43612078',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'44037922',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'44065830',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
+ {bin:'44065831',net:'Visa',type:'prepaid',cur:'USD',reg:'US',open:5,top:1.8,month:0,on:true},
 ];
 const USERS=Array.from({length:72},(_,i)=>{const fn=pick(FN),ln=pick(LN),biz=rnd()<.2;const kyc=i<9?'pending':pick(['verified','verified','verified','verified','rejected','none']);
  return {id:'U'+(100231+i*7),name:fn+' '+ln,email:(fn+'.'+ln).toLowerCase()+(i%5?'':i)+'@example.com',ctry:pick(CO),kyc,type:biz?'business':'personal',company:biz?pick(BIZ):'',tier:biz?'Business':pick(['Standard','Standard','Gold']),
