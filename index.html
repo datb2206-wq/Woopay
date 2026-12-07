@@ -590,6 +590,8 @@ tierNowIs:['Your tier now: {t}','Ваш уровень сейчас: {t}','当�
 tierMaxErr:['Your tier ({t}) allows up to {n} active cards. Close unused cards or reach the next tier.','Ваш уровень ({t}) позволяет до {n} активных карт. Закройте лишние или повысьте уровень.','您的等级（{t}）最多 {n} 张有效卡，请注销闲置卡或提升等级。'],
 tierDayErr:['Your tier ({t}) allows {n} new cards per day. Try again tomorrow or reach the next tier.','Ваш уровень ({t}) позволяет {n} новых карт в день. Попробуйте завтра или повысьте уровень.','您的等级（{t}）每天最多新开 {n} 张卡，请明天再试或提升等级。'],
 tierLockedErr:['Deposit {a} to unlock card issuing.','Пополните {a}, чтобы выпускать карты.','充值 {a} 即可解锁开卡。'],
+topupNeedP:['Top up your cards with {a} in total to create more cards','Пополните карты в сумме на {a}, чтобы выпускать новые','累计向卡充值 {a} 后可继续开卡'],
+topupNeedErr:['To create more cards, top up your cards with at least {a} in total (now {h}, {n} to go).','Чтобы выпускать новые карты, пополните карты минимум на {a} (сейчас {h}, осталось {n}).','需累计向卡充值至少 {a} 才能继续开卡（当前 {h}，还差 {n}）。'],
 annOk:['Got it','Понятно','知道了'],
 annNext:['Got it · next','Понятно · дальше','知道了 · 下一条'],
 r_wdOk:['Withdrawal of {a} was sent','Вывод {a} отправлен','提现 {a} 已打款'],
@@ -862,6 +864,7 @@ const TIERS=[
  {k:'t5',n:'Tier 5 · VIP',dep:200,sp:50000,max:Infinity,day:Infinity,f:['groups','subs','api','vip']}];
 const tierStats=()=>{const dep=S.dep.filter(d=>d.st==='success').reduce((a,d)=>a+d.amt,0),spT=S.tx.filter(x=>x.st==='success').reduce((a,x)=>a+x.amt,0),spC=S.cards.reduce((a,c)=>a+(c.spent||0),0),d0=new Date();d0.setHours(0,0,0,0);
  return {dep,sp:Math.max(spT,spC),act:S.cards.filter(c=>c.status!=='cancelled').length,today:S.cards.filter(c=>new Date(c.created)>=d0).length}};
+const TOPUP_MIN=200,cardTopups=()=>r2(S.orders.filter(o=>o.st==='completed'&&((o.type==='open'&&o.ctype==='prepaid')||o.type==='recharge')).reduce((a,o)=>a+o.amt,0));
 const tierIdx=(st=tierStats())=>{let i=0;TIERS.forEach((x,j)=>{if(j&&st.dep>=x.dep&&st.sp>=x.sp)i=j});return i};
 const tierNow=()=>TIERS[tierIdx()];
 const tierHas=f=>(tierNow().f||[]).includes(f);
@@ -874,6 +877,7 @@ function tierPanel(){const st=tierStats(),i=tierIdx(st),c=TIERS[i],nx=TIERS[i+1]
  else prog=`<p class="sm" style="margin:0">${t('tierTop')}</p>`;
  return `<section class="pan tierp ${c.k}"><div class="tph"><div><span class="sm mute">${t('tierYour')}</span><h3>${c.n}</h3></div><button class="btn s" data-act="tiers">${t('tierAll')} ›</button></div>
  <div class="tpm"><div><small>${t('tierCards')}</small><b class="num">${st.act} / ${lim(c.max)}</b></div><div><small>${t('tierToday')}</small><b class="num">${st.today} / ${lim(c.day)}</b></div><div><small>${t('tierSpent')}</small><b class="num">${money(st.sp)}</b></div></div>${prog}
+ ${c.k!=='locked'&&S.cards.length&&cardTopups()<TOPUP_MIN?(()=>{const tu=cardTopups();return `<div class="tpr" style="margin-top:12px"><div class="row sm"><span>${t('topupNeedP',{a:money(TOPUP_MIN)})}</span><b class="num">${money(tu)} / ${money(TOPUP_MIN)}</b></div><div class="tbar"><i style="width:${Math.min(100,tu/TOPUP_MIN*100).toFixed(1)}%"></i></div></div>`})():''}
  ${c.k==='locked'?`<button class="btn pri" data-act="dep-crypto" data-net="TRC20" style="margin-top:12px">${I('plus')}${t('tierDepBtn',{a:money(Math.max(0,TIERS[1].dep-st.dep))})}</button>`:''}</section>`}
 function tiersModal(){const i=tierIdx();modal(t('tierAll'),`<p class="sm mute" style="margin:0 0 12px">${t('tierIntro')}</p><div class="scroll"><table class="ttab"><thead><tr><th>${t('tierH')}</th><th>${t('tierCond')}</th><th class="r">${t('tierMax')}</th><th class="r">${t('tierDay')}</th><th>${t('tierPerks')}</th></tr></thead><tbody>${TIERS.map((x,j)=>`<tr class="${j===i?'cur':''}"><td><b>${x.n}</b>${j===i?` <span class="pill ok">${t('tierYou')}</span>`:''}</td><td>${tierCond(x)}</td><td class="r num">${lim(x.max)}</td><td class="r num">${x.day===Infinity?t('unlimited'):x.day?x.day+' '+t('perDay'):'0'}</td><td class="sm">${tierPerk(x)}</td></tr>`).join('')}</tbody></table></div>`,true)}
 const tierLock=(need,what)=>`<section class="pan tlock"><div class="tli">${I('lock')}</div><h2>${what}</h2><p class="mute">${t('tierLockP',{t:TIERS[need].n})}</p><p class="sm">${t('tierNowIs',{t:tierNow().n})}</p><button class="btn pri" data-act="tiers">${t('tierAll')}</button></section>`;
@@ -1573,7 +1577,8 @@ A.annok=el=>{const id=el.dataset.id,x=S.rem.find(r=>r.bc===id);if(x)x.r=true;con
 {const _ord=F.order;F.order=f=>{const o=orderSum(),T=tierNow(),st=tierStats();if(o&&o.q){
   if(T.k==='locked')return toast(t('tierLockedErr',{a:money(TIERS[1].dep)}),1);
   if(st.act+o.q>T.max)return toast(t('tierMaxErr',{t:T.n,n:T.max}),1);
-  if(st.today+o.q>T.day)return toast(t('tierDayErr',{t:T.n,n:T.day}),1)}return _ord(f)}}
+  if(st.today+o.q>T.day)return toast(t('tierDayErr',{t:T.n,n:T.day}),1);
+  const tu=cardTopups(),add=o.b.type==='prepaid'?(+o.a||0)*o.q:0;if(S.cards.length+o.q>1&&tu+add<TOPUP_MIN)return toast(t('topupNeedErr',{a:money(TOPUP_MIN),h:money(tu),n:money(TOPUP_MIN-tu)}),1)}return _ord(f)}}
 A.tiers=()=>tiersModal();
 {const g=V['card-groups'],sa=V['sub-accounts'],dv=V.developer;
  V['card-groups']=()=>tierHas('groups')?g():head('card-groups')+tierLock(3,t('card-groups'));
