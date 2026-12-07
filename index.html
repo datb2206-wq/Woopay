@@ -611,7 +611,22 @@ const BINS0=[
 {bin:'43612078',net:'Visa',type:'prepaid',cur:'USD',reg:'US',lvl:'Business',open:5,top:1.8,tx:0.25,fx:1.0,tag:'new',pl:[0,1,2,3,5,6,8]},
 {bin:'44037922',net:'Visa',type:'prepaid',cur:'USD',reg:'US',lvl:'Business',open:5,top:1.8,tx:0.25,fx:1.0,tag:'new',pl:[0,1,2,3,5,6,8]},
 {bin:'44065830',net:'Visa',type:'prepaid',cur:'USD',reg:'US',lvl:'Business',open:5,top:1.8,tx:0.25,fx:1.0,tag:'new',pl:[0,1,2,3,5,6,8]},
-{bin:'44065831',net:'Visa',type:'prepaid',cur:'USD',reg:'US',lvl:'Business',open:5,top:1.8,tx:0.25,fx:1.0,tag:'new',pl:[0,1,2,3,5,6,8]}];
+{bin:'44065831',net:'Visa',type:'prepaid',cur:'USD',reg:'US',lvl:'Business',open:5,top:1.8,tx:0.25,fx:1.0,tag:'new',pl:[0,1,2,3,5,6,8]},
+{bin:'462134',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Business',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'44662113',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Business',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'44065861',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Corporate T&E',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'44065862',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Corporate T&E',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'44135933',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Corporate T&E',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'44135955',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Corporate T&E',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'44859915',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Purchasing Fleet',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'44135860',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Business',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'44136356',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Business',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'44136362',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Business',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'44972554',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Business',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'44972555',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Business',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'43578428',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Business',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'43612080',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Business',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]},
+{bin:'44065855',net:'Visa',type:'debit',cur:'USD',reg:'US',lvl:'Business',open:8,top:0,tx:0.3,fx:1.0,tag:'new',pl:[0,1,2,3,4,5,6,7,8]}];
 BINS0.forEach((b,i)=>b.stock=[100,99,100,98,100,97,100][i]??100);/* fee & limit config per BIN — mirrors what the API should return */
 const CFG_DEF={min_topup:10,max_topup:50000,max_balance:50000,min_withdraw:1,refund_fee:0,cancel_fee:0,decline_fee:.5,monthly_fee:0,spending_limit:{tx:5000,day:20000,month:100000}};
 const CFG_BIN={'537872':{min_topup:20},'491090':{min_topup:80,max_topup:390000,max_balance:390000,min_withdraw:10,spending_limit:{tx:39000,day:156000,month:780000}},'485932':{spending_limit:{tx:10000,day:50000,month:200000}},'556766':{monthly_fee:1,spending_limit:{tx:23000,day:78000,month:390000}}};
