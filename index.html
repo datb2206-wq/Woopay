@@ -117,6 +117,14 @@ body{font-variant-numeric:tabular-nums}
 @keyframes apring{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(12deg)}45%{transform:rotate(-8deg)}60%{transform:rotate(5deg)}}
 @media (max-width:640px){#annpop{top:66px}}
 @media (prefers-reduced-motion:reduce){#annpop,#annpop .ap-ic{animation:none}}
+
+.tierp{margin-top:16px;padding:18px;border-left:5px solid #94a3b8}.tierp.t1{border-left-color:#22c55e}.tierp.t2{border-left-color:#0ea5e9}.tierp.t3{border-left-color:#8b5cf6}.tierp.t4{border-left-color:#ff6a00}.tierp.t5{border-left-color:#eab308;background:linear-gradient(120deg,var(--pan),rgba(234,179,8,.08))}
+.tierp .tph{display:flex;justify-content:space-between;align-items:center;gap:10px}.tierp h3{margin:2px 0 0;font-size:20px}
+.tierp .tpm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.tierp .tpm>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.tierp .tpm small{display:block;color:var(--mute);font-size:12px}.tierp .tpm b{font-size:17px}
+.tierp .row{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}.tbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.tbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff7a1a,#c2410c)}
+.ttab{width:100%;border-collapse:collapse;font-size:14px}.ttab th,.ttab td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}.ttab th.r,.ttab td.r{text-align:end}.ttab th{font-size:12px;color:var(--mute);font-weight:600}.ttab tr.cur td{background:rgba(255,106,0,.08)!important}
+.tlock{max-width:560px;margin:30px auto;text-align:center;padding:34px 26px;display:grid;gap:10px;justify-items:center}.tlock .tli{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(255,106,0,.12);color:#c2410c}.tlock .tli svg{width:28px;height:28px}.tlock h2{margin:4px 0 0}
+@media (max-width:560px){.tierp .tpm{grid-template-columns:1fr 1fr}.tierp .tpm>div:last-child{grid-column:1/-1}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -550,6 +558,38 @@ r_cfz:['Card ••{c} was frozen by Woopay','Карта ••{c} заморо�
 r_ctm:['Card ••{c} was closed by Woopay','Карта ••{c} закрыта Woopay','卡 ••{c} 已被 Woopay 注销'],
 r_cuf:['Card ••{c} was unfrozen','Карта ••{c} разморожена','卡 ••{c} 已解冻'],
 r_depNo:['Deposit of {a} was rejected','Пополнение {a} отклонено','充值 {a} 被拒绝'],
+unlimited:['Unlimited','Без лимита','不限'],
+perDay:['/ day','/ день','/ 天'],
+tc_locked:['No deposit yet ($0)','Ещё нет пополнений ($0)','尚未充值（$0）'],
+tc_dep:['Deposit {a} in total','Пополнить всего на {a}','累计充值 {a}'],
+tc_spend:['Card spend {a} in total','Траты по картам {a}','累计卡消费 {a}'],
+tp_locked:['View the dashboard and the BIN list only','Только просмотр кабинета и списка BIN','仅可查看界面和卡 BIN 列表'],
+tp_t1:['Full Prepaid & Direct debit BIN list unlocked','Открыт весь список BIN Prepaid и Direct debit','解锁全部预付卡与借记卡 BIN'],
+tp_t2:['Made for media buyers running many BMs / ad accounts','Для медиабайеров с множеством БМ и рекламных кабинетов','适合运营多个 BM / 广告账户的投手'],
+tp_t3:['Card groups & Sub-accounts unlocked','Открыты группы карт и субаккаунты','解锁卡片分组与子账户'],
+tp_t4:['API keys / Webhooks to create cards automatically','API-ключи и вебхуки для автосоздания карт','解锁 API 密钥 / Webhooks 自动开卡'],
+tp_t5:['Dedicated BIN, priority limits & 1-on-1 support','Выделенный BIN, приоритетные лимиты и личный менеджер','专属 BIN、优先额度与一对一支持'],
+tierYour:['Your account tier','Ваш уровень','您的账户等级'],
+tierAll:['All tiers','Все уровни','全部等级'],
+tierCards:['Active cards','Активные карты','有效卡片'],
+tierToday:['New cards today','Новые карты сегодня','今日新开卡'],
+tierSpent:['Total card spend','Всего трат по картам','累计卡消费'],
+tierSpendTo:['Spend to reach {t}','Траты до уровня {t}','距离 {t} 的消费'],
+tierDepTo:['Deposits to reach {t}','Пополнения до уровня {t}','距离 {t} 的充值'],
+tierTop:['You are on the highest tier. Thank you!','У вас максимальный уровень. Спасибо!','您已是最高等级，感谢支持！'],
+tierDepBtn:['Deposit {a} to unlock cards','Пополните {a}, чтобы открыть карты','充值 {a} 解锁开卡'],
+tierIntro:['Your tier goes up automatically as you deposit and spend with your cards. Higher tiers allow more cards and unlock more tools.','Уровень растёт автоматически с пополнениями и тратами по картам. Чем выше уровень, тем больше карт и инструментов.','等级会随充值和卡消费自动提升，等级越高可开卡数越多、功能越多。'],
+tierH:['Tier','Уровень','等级'],
+tierCond:['How to unlock','Как открыть','解锁条件'],
+tierMax:['Max active cards','Макс. активных карт','最多有效卡'],
+tierDay:['New cards / day','Новых карт в день','每日新开卡'],
+tierPerks:['Includes','Что входит','包含权益'],
+tierYou:['You','Вы','当前'],
+tierLockP:['This feature unlocks at {t}.','Функция открывается на уровне {t}.','该功能在 {t} 解锁。'],
+tierNowIs:['Your tier now: {t}','Ваш уровень сейчас: {t}','当前等级：{t}'],
+tierMaxErr:['Your tier ({t}) allows up to {n} active cards. Close unused cards or reach the next tier.','Ваш уровень ({t}) позволяет до {n} активных карт. Закройте лишние или повысьте уровень.','您的等级（{t}）最多 {n} 张有效卡，请注销闲置卡或提升等级。'],
+tierDayErr:['Your tier ({t}) allows {n} new cards per day. Try again tomorrow or reach the next tier.','Ваш уровень ({t}) позволяет {n} новых карт в день. Попробуйте завтра или повысьте уровень.','您的等级（{t}）每天最多新开 {n} 张卡，请明天再试或提升等级。'],
+tierLockedErr:['Deposit {a} to unlock card issuing.','Пополните {a}, чтобы выпускать карты.','充值 {a} 即可解锁开卡。'],
 annOk:['Got it','Понятно','知道了'],
 annNext:['Got it · next','Понятно · дальше','知道了 · 下一条'],
 r_wdOk:['Withdrawal of {a} was sent','Вывод {a} отправлен','提现 {a} 已打款'],
@@ -779,7 +819,7 @@ function renderShell(){
  <select class="in mlang" style="width:auto;min-height:44px" data-act-change="lang" aria-label="Language">${opts([['en','EN'],['ru','RU'],['zh','中文']],L)}</select>
  <div class="wrapd chan"><button class="btn" data-act="dd" data-d="dch">${I('chat')}<span class="lbl">${t('channel')}</span></button><div class="dd" id="dch" hidden><div class="di" style="cursor:default"><span class="qx" style="color:var(--acc)">${I('send')}</span><div><b>${t('tgCh')}</b><div class="sm mute">@woopay_demo · ${t('chanP')}</div></div></div><button class="di" data-act="chat">${I('chat')}<div><b>${t('liveChat')}</b><div class="sm mute">support@woopay.example</div></div></button></div></div>
  ${themeBtn('ic')}<div class="wrapd"><button class="ic" data-act="dd" data-d="dno" aria-label="${t('notif')}">${I('bell')}${unread?`<span class="dot">${unread}</span>`:''}</button><div class="dd" id="dno" hidden><div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px"><b>${t('notif')}</b><button class="linkb sm" data-act="readall">${t('markAll')}</button></div>${S.rem.slice(0,5).map(remLine).join('')}<a class="btn s ghost" href="#reminders">${t('viewAll')}</a></div></div>
- <div class="wrapd"><button class="usr" data-act="dd" data-d="dus">${avHtml(ini)}<span class="lbl" style="text-align:start;line-height:1.2"><b class="sm">${esc(S.prof.name)}</b><br><span class="sm mute">${t('kycBadge')}</span></span></button><div class="dd umenu" id="dus" hidden><div class="uhd">${avHtml(ini)}<div style="min-width:0"><b>${esc(S.prof.name)}</b><div class="sm mute" style="overflow:hidden;text-overflow:ellipsis">${esc(S.user)}</div></div></div><a class="di" href="#user-center">${I('user')}${t('acctSetM')}</a><a class="di" href="#developer">${I('code')}${t('developer')}</a><div class="usep"></div><button class="di" data-act="logout">${I('out')}${t('logout')}</button></div></div></div>`;
+ <div class="wrapd"><button class="usr" data-act="dd" data-d="dus">${avHtml(ini)}<span class="lbl" style="text-align:start;line-height:1.2"><b class="sm">${esc(S.prof.name)}</b><br><span class="sm mute">${tierNow().n.split(' · ')[0]}</span></span></button><div class="dd umenu" id="dus" hidden><div class="uhd">${avHtml(ini)}<div style="min-width:0"><b>${esc(S.prof.name)}</b><div class="sm mute" style="overflow:hidden;text-overflow:ellipsis">${esc(S.user)}</div></div></div><a class="di" href="#user-center">${I('user')}${t('acctSetM')}</a><a class="di" href="#developer">${I('code')}${t('developer')}</a><div class="usep"></div><button class="di" data-act="logout">${I('out')}${t('logout')}</button></div></div></div>`;
 }
 
 /* announcements sent from the admin console (same browser, shared localStorage until a backend exists) */
@@ -812,6 +852,31 @@ function annPop(){let el=$('#annpop');const un=S.user?S.rem.filter(x=>x.bc&&!x.r
  if(!el){document.body.insertAdjacentHTML('beforeend','<div id="annpop" role="alertdialog" aria-live="assertive"></div>');el=$('#annpop')}
  el.dataset.k=key;el.setAttribute('aria-label',x.title);
  el.innerHTML=`<div class="ap-ic">${I('bell')}</div><div style="min-width:0;flex:1"><div class="ap-k">${t('newAnn')}${un.length>1?` · ${un.length}`:''}</div><b>${esc(x.title)}</b>${x.body?`<p>${esc(x.body)}</p>`:''}<div class="ap-a"><span class="ap-t">${fd(x.time)}</span><button class="btn s pri" data-act="annok" data-id="${x.bc}">${un.length>1?t('annNext'):t('annOk')}</button></div></div><button class="ap-x" data-act="annok" data-id="${x.bc}" aria-label="${t('annOk')}">${I('x')}</button>`}
+/* ---------- account tiers: card limits and features unlock with deposits and card spend ---------- */
+const TIERS=[
+ {k:'locked',n:'Locked',dep:0,sp:0,max:0,day:0},
+ {k:'t1',n:'Tier 1 · Starter',dep:200,sp:0,max:10,day:5},
+ {k:'t2',n:'Tier 2 · Growth',dep:200,sp:1000,max:30,day:15},
+ {k:'t3',n:'Tier 3 · Pro',dep:200,sp:5000,max:100,day:40,f:['groups','subs']},
+ {k:'t4',n:'Tier 4 · Agency',dep:200,sp:20000,max:300,day:100,f:['groups','subs','api']},
+ {k:'t5',n:'Tier 5 · VIP',dep:200,sp:50000,max:Infinity,day:Infinity,f:['groups','subs','api','vip']}];
+const tierStats=()=>{const dep=S.dep.filter(d=>d.st==='success').reduce((a,d)=>a+d.amt,0),spT=S.tx.filter(x=>x.st==='success').reduce((a,x)=>a+x.amt,0),spC=S.cards.reduce((a,c)=>a+(c.spent||0),0),d0=new Date();d0.setHours(0,0,0,0);
+ return {dep,sp:Math.max(spT,spC),act:S.cards.filter(c=>c.status!=='cancelled').length,today:S.cards.filter(c=>new Date(c.created)>=d0).length}};
+const tierIdx=(st=tierStats())=>{let i=0;TIERS.forEach((x,j)=>{if(j&&st.dep>=x.dep&&st.sp>=x.sp)i=j});return i};
+const tierNow=()=>TIERS[tierIdx()];
+const tierHas=f=>(tierNow().f||[]).includes(f);
+const lim=n=>n===Infinity?t('unlimited'):String(n);
+const tierCond=x=>x.k==='locked'?t('tc_locked'):x.sp?t('tc_spend',{a:money(x.sp)}):t('tc_dep',{a:money(x.dep)});
+const tierPerk=x=>t('tp_'+x.k);
+function tierPanel(){const st=tierStats(),i=tierIdx(st),c=TIERS[i],nx=TIERS[i+1];
+ let prog='';if(nx){const need=nx.sp?nx.sp:nx.dep,have=nx.sp?st.sp:st.dep,pc=Math.min(100,have/need*100);
+  prog=`<div class="tpr"><div class="row sm"><span>${nx.sp?t('tierSpendTo',{t:nx.n}):t('tierDepTo',{t:nx.n})}</span><b class="num">${money(have)} / ${money(need)}</b></div><div class="tbar"><i style="width:${pc.toFixed(1)}%"></i></div></div>`}
+ else prog=`<p class="sm" style="margin:0">${t('tierTop')}</p>`;
+ return `<section class="pan tierp ${c.k}"><div class="tph"><div><span class="sm mute">${t('tierYour')}</span><h3>${c.n}</h3></div><button class="btn s" data-act="tiers">${t('tierAll')} ›</button></div>
+ <div class="tpm"><div><small>${t('tierCards')}</small><b class="num">${st.act} / ${lim(c.max)}</b></div><div><small>${t('tierToday')}</small><b class="num">${st.today} / ${lim(c.day)}</b></div><div><small>${t('tierSpent')}</small><b class="num">${money(st.sp)}</b></div></div>${prog}
+ ${c.k==='locked'?`<button class="btn pri" data-act="dep-crypto" data-net="TRC20" style="margin-top:12px">${I('plus')}${t('tierDepBtn',{a:money(TIERS[1].dep)})}</button>`:''}</section>`}
+function tiersModal(){const i=tierIdx();modal(t('tierAll'),`<p class="sm mute" style="margin:0 0 12px">${t('tierIntro')}</p><div class="scroll"><table class="ttab"><thead><tr><th>${t('tierH')}</th><th>${t('tierCond')}</th><th class="r">${t('tierMax')}</th><th class="r">${t('tierDay')}</th><th>${t('tierPerks')}</th></tr></thead><tbody>${TIERS.map((x,j)=>`<tr class="${j===i?'cur':''}"><td><b>${x.n}</b>${j===i?` <span class="pill ok">${t('tierYou')}</span>`:''}</td><td>${tierCond(x)}</td><td class="r num">${lim(x.max)}</td><td class="r num">${x.day===Infinity?t('unlimited'):x.day?x.day+' '+t('perDay'):'0'}</td><td class="sm">${tierPerk(x)}</td></tr>`).join('')}</tbody></table></div>`,true)}
+const tierLock=(need,what)=>`<section class="pan tlock"><div class="tli">${I('lock')}</div><h2>${what}</h2><p class="mute">${t('tierLockP',{t:TIERS[need].n})}</p><p class="sm">${t('tierNowIs',{t:tierNow().n})}</p><button class="btn pri" data-act="tiers">${t('tierAll')}</button></section>`;
 const helpFab=()=>`<button class="helpfab" data-act="chat" aria-label="${t('supT')}">${I('chat')}<span>${t('supT')}</span></button>`;
 const remLine=x=>`<div class="di" style="cursor:default;align-items:flex-start"><span class="pill ${x.ty}" style="padding:2px 6px;margin-top:3px">${x.r?'':'•'}</span><div><div class="sm" style="${x.r?'':'font-weight:600'}">${remText(x)}</div><div class="sm mute">${fd(x.time)}</div></div></div>`;
 
@@ -837,6 +902,7 @@ V.overview=()=>{syncSeries();const T=totals(),mo=SERIES.filter(d=>d.d.getMonth()
   <div class="afr"><div class="afh"><span class="mtag">${t('manualDep')}</span><span class="sm mute">${t('manualHint')}</span></div><div class="coins">${coin('₮','#26a17b','TRC20','USDT','TRC20','dep-manual')}${coin('₮','#26a17b','ERC20','USDT','ERC20','dep-manual')}</div></div>
   <button class="afl" data-act="withdraw"><span>${I('refresh')}${t('refundP')}</span>${I('chev')}</button>
  </section></div>
+ ${tierPanel()}
  <section class="pan ovp" style="margin-top:16px"><div class="ph2" style="padding:0 0 6px"><h2 style="font-size:22px">${t('swm')}</h2><button class="ic" style="width:36px;height:36px" data-act="refresh" aria-label="${t('refresh')}">${I('refresh')}</button></div><p class="sm mute" style="margin-bottom:14px">${t('swmHint')}</p>
  <div class="swf" role="group">${nets.map(n=>`<button data-act="swn" data-v="${n}" aria-pressed="${n===nf}"><span class="nb ${n==='Visa'?'v':''}" style="width:30px;height:20px;font-size:7px">${n==='Visa'?'VISA':'MC'}</span>${n.toUpperCase()} <i>${pre.filter(c=>c.net===n).length}</i></button>`).join('')}</div>
  <div class="swg">${sw.map(c=>`<article class="swc"><div class="swh"><span class="nb ${c.net==='Visa'?'v':''}">${c.net==='Visa'?'VISA':'MC'}</span><div style="flex:1"><b>${c.net.toUpperCase()}</b><div class="sm mute">${esc(c.label)} (${c.num.slice(-4)})</div></div>${c.status==='active'?`<span class="pill ok">${t('st_active')}</span>`:pill(c.status)}</div>
@@ -1504,6 +1570,15 @@ F.newpw=async f=>{if(!pwOk(f.b.value))return ferr(f,'errWeak',t('errWeak'));if(f
  if(!S.user&&data.user&&await liveEnter(data.user)){location.hash='overview';render()}};
 if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPwModal,300)});
 A.annok=el=>{const id=el.dataset.id,x=S.rem.find(r=>r.bc===id);if(x)x.r=true;const r=bcRead();r.add(id);store.set('bcread',JSON.stringify([...r]));render()};
+{const _ord=F.order;F.order=f=>{const o=orderSum(),T=tierNow(),st=tierStats();if(o&&o.q){
+  if(T.k==='locked')return toast(t('tierLockedErr',{a:money(TIERS[1].dep)}),1);
+  if(st.act+o.q>T.max)return toast(t('tierMaxErr',{t:T.n,n:T.max}),1);
+  if(st.today+o.q>T.day)return toast(t('tierDayErr',{t:T.n,n:T.day}),1)}return _ord(f)}}
+A.tiers=()=>tiersModal();
+{const g=V['card-groups'],sa=V['sub-accounts'],dv=V.developer;
+ V['card-groups']=()=>tierHas('groups')?g():head('card-groups')+tierLock(3,t('card-groups'));
+ V['sub-accounts']=()=>tierHas('subs')?sa():head('sub-accounts')+tierLock(3,t('sub-accounts'));
+ V.developer=()=>tierHas('api')?dv():head('developer')+tierLock(4,t('developer'))}
 /*LIVE-END*/
 render();
 }
