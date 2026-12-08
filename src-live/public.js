@@ -1,12 +1,12 @@
 /* ---------- company details & public pages (About, Security, Fees, Status, API, legal) ---------- */
 /* Fill these in with the details on your official company documents. Anything left empty is simply not shown. */
 const ORG={
- legal:'',        // exact company name on the Certificate of Incorporation, e.g. "XYZ Technology Limited"
- brn:'',          // Business Registration Number (BRN)
+ legal:'WOOPAY GLOBAL FINTECH LIMITED',        // exact company name on the Certificate of Incorporation, e.g. "XYZ Technology Limited"
+ brn:'76482910-000-05-25-8',          // Business Registration Number (BRN)
  cr:'',           // Company (CR) number
- addr:'',         // registered office address
+ addr:"Unit 1603, 16/F, The L. Plaza, 367-375 Queen's Road Central, Sheung Wan, Hong Kong",         // registered office address
  since:2026,      // year of operation shown in © line
- support:'',      // support email, e.g. support@woopay.shop (only once the mailbox exists)
+ support:'compliance@woopay.global',      // support email, e.g. support@woopay.shop (only once the mailbox exists)
  business:'',     // business email, e.g. business@woopay.shop
  tg:'',           // official Telegram channel username, without @
  tgSupport:[],    // official Telegram support usernames, without @
