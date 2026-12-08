@@ -19,7 +19,7 @@ async function liveEnter(user){
  try{const st=JSON.parse(JSON.stringify(p.app_state||{}),revive);PK.forEach(k=>{if(st[k]!=null)S[k]=st[k]});if(st.prof)Object.assign(S.prof,st.prof)}catch(e){}
  if(p.name)S.prof.name=p.name;
  LV={id:p.id,srv:+p.balance,busy:false,saved:null,depSt:{},flags:{},first:true};S.bal=+p.balance;S.kyc=KYCN[p.kyc]||1;
- await pull();LV.saved=snap();liveSub();sb.from('profiles').update({last_seen:new Date().toISOString()}).eq('id',p.id).then(()=>{});
+ await pull();LV.saved=snap();liveSub();S.sec.tfa=!!(await myFactor());sb.from('profiles').update({last_seen:new Date().toISOString()}).eq('id',p.id).then(()=>{});
  return true}
 
 async function pull(){if(!LV)return;const uid=LV.id,first=LV.first;
@@ -94,6 +94,7 @@ async function authSubmit(){const em=$('#a-email').value.trim().toLowerCase();if
  if(mode==='reg'&&!res.data.session)return er.textContent=t('errConfirm');
  store.set('fails',0);if(mode!=='reg'){if($('#a-rem').checked)store.set('email',em);else store.set('email','')}
  const user=res.data.user||res.data.session.user;
+ if(!(await mfaGate())){await sb.auth.signOut();return er.textContent=t('tfaWrong')}
  (SETX.capt===false?cb=>cb():captcha)(async()=>{if(await liveEnter(user)){sb.rpc('log_login',{ua:navigator.userAgent}).then(()=>{});if(!location.hash)location.hash='overview';render()}})}
 
 /* live versions of money, KYC, password and support actions */
@@ -124,7 +125,7 @@ async function authSubmit(){const em=$('#a-email').value.trim().toLowerCase();if
 }
 
 /* reopen a saved session */
-if(sb)sb.auth.getSession().then(async({data})=>{const u=data&&data.session&&data.session.user;if(!u||S.user)return;if(await liveEnter(u)){if(!location.hash)location.hash='overview';render()}}).catch(()=>{});
+if(sb)sb.auth.getSession().then(async({data})=>{const u=data&&data.session&&data.session.user;if(!u||S.user)return;if(!(await mfaGate())){await sb.auth.signOut();return}if(await liveEnter(u)){if(!location.hash)location.hash='overview';render()}}).catch(()=>{});
 
 /* ---------- platform settings from the server (fees, limits, maintenance, registration) ---------- */
 function applySettings(d){if(!d)return;SETX=d;
@@ -162,3 +163,34 @@ F.newpw=async f=>{if(!pwOk(f.b.value))return ferr(f,'errWeak',t('errWeak'));if(f
  const {data,error}=await sb.auth.updateUser({password:f.b.value});if(error)return toast(sbErr(error),1);closeModal();toast(t('newPwOk'));
  if(!S.user&&data.user&&await liveEnter(data.user)){location.hash='overview';render()}};
 if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPwModal,300)});
+
+/* ---------- BIN catalogue from admin settings (enable/disable, fees, new BINs) ---------- */
+const ALLB=BINS0.slice();
+function applyBins(bins){if(!bins||typeof bins!=='object')return;
+ for(const k in bins){const o=bins[k]||{};let b=ALLB.find(x=>x.bin===k);
+  if(!b){if(!o.net||!o.type)continue;b=Object.assign({bin:k,net:o.net,type:o.type,cur:o.cur||'USD',reg:o.reg||'US',open:+o.open||0,top:+o.top||0,tx:.25,fx:1,tag:'new',pl:[0,1,2,3,4,5,6,7,8],stock:100},CFG_DEF,{spending_limit:{...CFG_DEF.spending_limit}});ALLB.push(b)}
+  if(o.open!=null)b.open=+o.open;if(o.top!=null)b.top=+o.top;if(o.month!=null)b.monthly_fee=+o.month;b.off=o.on===false}
+ BINS.length=0;ALLB.filter(b=>!b.off).forEach(b=>BINS.push(b))}
+{const _as=applySettings;applySettings=d=>{_as(d);if(d)applyBins(d.bins)}}
+
+/* ---------- real two-step verification (authenticator app) for customers ---------- */
+async function myFactor(){try{const {data}=await sb.auth.mfa.listFactors();return (data&&data.totp||[]).find(f=>f.status==='verified')||null}catch(e){return null}}
+let mfaWait=null,enrollId=null;
+const qrSrc=q=>{q=String(q||'');const i=q.indexOf('<svg');return i>=0?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(q.slice(i)):q};
+async function mfaGate(){let al;try{al=(await sb.auth.mfa.getAuthenticatorAssuranceLevel()).data}catch(e){return true}
+ if(!al||al.nextLevel!=='aal2'||al.currentLevel==='aal2')return true;
+ return new Promise(res=>{mfaWait=res;modal(t('tfaCode'),`<form class="g" data-form="mfacode" novalidate><p class="sm mute">${t('tfaAskC')}</p><input class="in mono" name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" style="font-size:22px;letter-spacing:.3em;text-align:center"><p class="sm" id="tfaErr" style="color:var(--bad)" role="alert"></p><button class="btn pri">${t('confirm')}</button></form>`);
+  setTimeout(()=>$('[data-form=mfacode] [name=code]')?.focus(),60);
+  $('#modal [data-act=close]')?.addEventListener('click',()=>{if(mfaWait){mfaWait(false);mfaWait=null}},{once:true})})}
+F.mfacode=async f=>{const code=f.code.value.replace(/\D/g,''),fa=await myFactor();if(!fa||code.length!==6)return $('#tfaErr').textContent=t('tfaBadCode');
+ const {error}=await sb.auth.mfa.challengeAndVerify({factorId:fa.id,code});if(error)return $('#tfaErr').textContent=t('tfaWrong');closeModal();if(mfaWait){mfaWait(true);mfaWait=null}};
+{const _tm=tfaModal;tfaModal=async on=>{if(!LV)return _tm(on);
+ if(on){try{const {data}=await sb.auth.mfa.listFactors();for(const f of (data&&data.all||[]))if(f.status!=='verified')await sb.auth.mfa.unenroll({factorId:f.id})}catch(e){}
+  const {data,error}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Woopay '+new Date().toISOString().slice(0,16)});if(error)return toast(sbErr(error),1);enrollId=data.id;
+  modal(t('tfaOnT'),`<form class="g" data-form="tfa" data-on="1" novalidate><p class="sm mute">${t('tfaOnP')}</p><div style="display:grid;place-items:center"><img src="${qrSrc(data.totp.qr_code)}" alt="QR" width="180" height="180" style="background:#fff;border-radius:12px;padding:8px"></div><div class="addr"><code>${esc(data.totp.secret)}</code><button type="button" class="btn s ghost" data-act="cp" data-v="${esc(data.totp.secret)}" aria-label="${t('copy')}">${I('copy')}</button></div><label class="f">${t('tfaCode')}<input class="in mono" name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" required></label><p class="sm" id="tfaErr" style="color:var(--bad)" role="alert"></p><button class="btn pri">${t('tfaOnB')}</button></form>`)}
+ else modal(t('tfaOffT'),`<form class="g" data-form="tfa" novalidate><p class="sm mute">${t('tfaOffC')}</p><label class="f">${t('tfaCode')}<input class="in mono" name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" required></label><p class="sm" id="tfaErr" style="color:var(--bad)" role="alert"></p><button class="btn danger">${t('tfaOffB')}</button></form>`)}}
+{const _tfa=F.tfa;F.tfa=async f=>{if(!LV)return _tfa(f);const on=!!f.dataset.on,code=f.code.value.replace(/\D/g,''),er=$('#tfaErr');er.textContent='';if(code.length!==6)return er.textContent=t('tfaBadCode');
+ if(on){const {error}=await sb.auth.mfa.challengeAndVerify({factorId:enrollId,code});if(error)return er.textContent=t('tfaWrong');S.sec.tfa=true;closeModal();toast(t('tfaOnOk'));render();return}
+ const fa=await myFactor();if(!fa){S.sec.tfa=false;closeModal();return render()}
+ const v=await sb.auth.mfa.challengeAndVerify({factorId:fa.id,code});if(v.error)return er.textContent=t('tfaWrong');
+ const {error}=await sb.auth.mfa.unenroll({factorId:fa.id});if(error)return er.textContent=sbErr(error);await sb.auth.refreshSession().catch(()=>{});S.sec.tfa=false;closeModal();toast(t('tfaOffOk'));render()}}

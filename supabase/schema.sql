@@ -88,11 +88,45 @@ language sql stable security definer set search_path = public, auth as $$
       then coalesce(auth.jwt() ->> 'aal', 'aal1') = 'aal2'
     else not coalesce((public.setting('staff_2fa'))::boolean, false) end
 $$;
+-- caller's IP as seen by Supabase (Cloudflare / proxy headers first)
+create function public.client_ip() returns text
+language plpgsql stable security definer set search_path = public as $$
+declare h json; ip text;
+begin
+  begin h := current_setting('request.headers', true)::json; exception when others then return null; end;
+  if h is null then return null; end if;
+  ip := coalesce(h->>'cf-connecting-ip', h->>'x-real-ip', split_part(coalesce(h->>'x-forwarded-for',''), ',', 1));
+  ip := nullif(trim(ip), '');
+  return ip;
+end $$;
+-- staff IP allow-list ("ipw" setting: one IP or CIDR per line). Empty list = allow all.
+create function public.ip_ok() returns boolean
+language plpgsql stable security definer set search_path = public as $$
+declare lst text := coalesce(setting('ipw') #>> '{}', ''); ip inet; e text;
+begin
+  if trim(lst) = '' then return true; end if;
+  begin ip := client_ip()::inet; exception when others then return false; end;
+  if ip is null then return false; end if;
+  for e in select x from regexp_split_to_table(lst, '[\s,;]+') x where x <> '' loop
+    begin if ip <<= e::cidr then return true; end if; exception when others then null; end;
+  end loop;
+  return false;
+end $$;
+create function public.my_ip() returns text language sql stable security definer set search_path = public as $$ select client_ip() $$;
 create function public.my_role() returns text
 language sql stable security definer set search_path = public as $$
-  select case when role = 'customer' or public.mfa_ok() then role else 'customer' end
+  select case when role = 'customer' or (public.mfa_ok() and public.ip_ok()) then role else 'customer' end
     from profiles where id = auth.uid() and status = 'active'
 $$;
+-- customers who turned on 2FA must be signed in with it before moving money
+create function public.require_mfa() returns void
+language plpgsql stable security definer set search_path = public, auth as $$
+begin
+  if exists (select 1 from auth.mfa_factors f where f.user_id = auth.uid() and f.status = 'verified')
+     and coalesce(auth.jwt() ->> 'aal', 'aal1') <> 'aal2' then
+    raise exception 'Enter your 2FA code to continue';
+  end if;
+end $$;
 create function public.is_active_staff() returns boolean
 language sql stable security definer set search_path = public as $$
   select coalesce(my_role(), 'customer') <> 'customer'
@@ -185,6 +219,7 @@ create function public.card_transfer(delta numeric) returns numeric
 language plpgsql security definer set search_path = public as $$
 declare nb numeric;
 begin
+  perform require_mfa();
   if delta is null or delta = 0 then select balance into nb from profiles where id = auth.uid(); return nb; end if;
   update profiles set balance = balance + delta, card_funds = card_funds - delta
    where id = auth.uid() and status = 'active' and balance + delta >= 0 and card_funds - delta >= 0
@@ -198,6 +233,7 @@ create function public.spend_balance(amt numeric, memo text) returns numeric
 language plpgsql security definer set search_path = public as $$
 declare nb numeric;
 begin
+  perform require_mfa();
   if amt is null or amt <= 0 then raise exception 'Invalid amount'; end if;
   update profiles set balance = balance - amt
    where id = auth.uid() and status = 'active' and balance >= amt
@@ -273,6 +309,7 @@ create function public.request_withdrawal(m text, addr text, amt numeric) return
 language plpgsql security definer set search_path = public as $$
 declare mn numeric; f numeric; nid bigint; today numeric;
 begin
+  perform require_mfa();
   if coalesce((setting('maint'))::boolean, false) then raise exception 'Woopay is under maintenance. Please try again later.'; end if;
   if m = 'BANK' then mn := coalesce((setting('bank_min_wd'))::numeric, 100); f := coalesce((setting('bank_wd_fee'))::numeric, 15);
   elsif m = 'USDT-TRC20' then mn := coalesce((setting('min_wd'))::numeric, 20);
@@ -296,6 +333,7 @@ create function public.cancel_withdrawal(wd_id bigint) returns numeric
 language plpgsql security definer set search_path = public as $$
 declare w withdrawals; nb numeric;
 begin
+  perform require_mfa();
   select * into w from withdrawals where id = wd_id and user_id = auth.uid() for update;
   if w.id is null or w.status <> 'pending' then raise exception 'Withdrawal is not pending'; end if;
   update withdrawals set status = 'cancelled', reviewed_at = now() where id = wd_id;
@@ -307,14 +345,28 @@ end $$;
 create function public.admin_save_settings(d jsonb) returns void
 language plpgsql security definer set search_path = public as $$
 declare k text; allowed text[] := array['min_dep','dep_fee_pct','min_wd','wd_fee','wd_fee_pct','bank_min_wd','bank_wd_fee','wd_day',
-  'maint','reg','capt','kyc_req','staff_2fa','sess','auto_wd','ipw'];
+  'maint','reg','capt','kyc_req','staff_2fa','sess','auto_wd','ipw','bins'];
 begin
   if my_role() is distinct from 'super' then raise exception 'Only a super admin can change settings'; end if;
   for k in select jsonb_object_keys(d) loop
     if not k = any(allowed) then raise exception 'Unknown setting %', k; end if;
     if k in ('maint','reg','capt','kyc_req','staff_2fa') and jsonb_typeof(d->k) <> 'boolean' then raise exception '% must be true/false', k; end if;
-    if k not in ('maint','reg','capt','kyc_req','staff_2fa','ipw') and (jsonb_typeof(d->k) <> 'number' or (d->>k)::numeric < 0) then raise exception '% must be a positive number', k; end if;
+    if k = 'bins' and jsonb_typeof(d->k) <> 'object' then raise exception 'bins must be an object'; end if;
+    if k = 'ipw' and jsonb_typeof(d->k) <> 'string' then raise exception 'ipw must be text'; end if;
+    if k not in ('maint','reg','capt','kyc_req','staff_2fa','ipw','bins') and (jsonb_typeof(d->k) <> 'number' or (d->>k)::numeric < 0) then raise exception '% must be a positive number', k; end if;
   end loop;
+  -- do not let a super admin lock themselves out with the IP allow-list
+  if d ? 'ipw' and trim(d->>'ipw') <> '' then
+    declare ok boolean := false; e text; ip inet;
+    begin
+      begin ip := client_ip()::inet; exception when others then ip := null; end;
+      for e in select x from regexp_split_to_table(d->>'ipw', '[\s,;]+') x where x <> '' loop
+        begin perform e::cidr; exception when others then raise exception 'Not an IP or CIDR: %', e; end;
+        if ip is not null and ip <<= e::cidr then ok := true; end if;
+      end loop;
+      if not ok then raise exception 'Your current IP (%) is not in the list — add it first', coalesce(ip::text, 'unknown'); end if;
+    end;
+  end if;
   update app_settings set data = data || d, updated_at = now(), updated_by = auth.uid() where id = 1;
   perform log_action('act_set', (select string_agg(x, ', ') from jsonb_object_keys(d) x));
 end $$;
@@ -533,7 +585,7 @@ grant usage on all sequences in schema public to authenticated;
 -- ───────────────────────── function permissions ─────────────────────────
 revoke execute on all functions in schema public from public, anon;
 grant execute on function public.my_role, public.is_active_staff, public.has_perm(text) to authenticated;
-grant execute on function public.submit_kyc(jsonb), public.log_login(text), public.admin_save_settings(jsonb),
+grant execute on function public.my_ip, public.require_mfa, public.client_ip, public.ip_ok, public.submit_kyc(jsonb), public.log_login(text), public.admin_save_settings(jsonb),
   public.admin_invite(text), public.staff_mfa, public.setting(text), public.mfa_ok, public.spend_balance(numeric,text), public.clear_must_change,
   public.card_transfer(numeric), public.cancel_withdrawal(bigint), public.admin_card_status(uuid,text,text), public.request_withdrawal(text,text,numeric),
   public.admin_set_role(text,text,boolean), public.admin_set_status(uuid,text), public.admin_set_kyc(uuid,text,text),

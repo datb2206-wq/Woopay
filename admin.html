@@ -117,6 +117,43 @@ body{font-variant-numeric:tabular-nums}
 @keyframes apring{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(12deg)}45%{transform:rotate(-8deg)}60%{transform:rotate(5deg)}}
 @media (max-width:640px){#annpop{top:66px}}
 @media (prefers-reduced-motion:reduce){#annpop,#annpop .ap-ic{animation:none}}
+
+.tierp{margin-top:16px;padding:18px;border-left:5px solid #94a3b8}.tierp.t1{border-left-color:#22c55e}.tierp.t2{border-left-color:#0ea5e9}.tierp.t3{border-left-color:#8b5cf6}.tierp.t4{border-left-color:#ff6a00}.tierp.t5{border-left-color:#eab308;background:linear-gradient(120deg,var(--pan),rgba(234,179,8,.08))}
+.tierp .tph{display:flex;justify-content:space-between;align-items:center;gap:10px}.tierp h3{margin:2px 0 0;font-size:20px}
+.tierp .tpm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.tierp .tpm>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.tierp .tpm small{display:block;color:var(--mute);font-size:12px}.tierp .tpm b{font-size:17px}
+.tierp .row{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}.tbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.tbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff7a1a,#c2410c)}
+.ttab{width:100%;border-collapse:collapse;font-size:14px}.ttab th,.ttab td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}.ttab th.r,.ttab td.r{text-align:end}.ttab th{font-size:12px;color:var(--mute);font-weight:600}.ttab tr.cur td{background:rgba(255,106,0,.08)!important}
+.tlock{max-width:560px;margin:30px auto;text-align:center;padding:34px 26px;display:grid;gap:10px;justify-items:center}.tlock .tli{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(255,106,0,.12);color:#c2410c}.tlock .tli svg{width:28px;height:28px}.tlock h2{margin:4px 0 0}
+@media (max-width:560px){.tierp .tpm{grid-template-columns:1fr 1fr}.tierp .tpm>div:last-child{grid-column:1/-1}}
+
+.mstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.mstrip>div{text-align:center;min-width:0}.mstrip b{display:block;font-size:13px;line-height:1.25;overflow-wrap:anywhere}.mstrip span{display:block;font-size:11px;opacity:.65;margin-top:2px}
+.mstat{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:12px;color:inherit;opacity:.85;text-decoration:none}.mstat i{width:8px;height:8px;border-radius:50%;background:#94a3b8;box-shadow:0 0 0 4px rgba(148,163,184,.2)}
+.mstat.ok i{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}.mstat.maint i{background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.2)}.mstat.down i{background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.2)}
+@media (max-width:520px){.mstrip{grid-template-columns:repeat(3,minmax(0,1fr))}.mstrip>div:nth-child(n+4){grid-column:span 1}}
+.auth{grid-template-rows:auto 1fr auto}
+.cfoot{position:relative;z-index:2;border-top:1px solid var(--line);background:var(--pan);color:var(--ink);font-size:14px}
+.cfoot.dk{background:rgba(5,8,18,.72);color:#e5e9f5;border-top-color:rgba(255,255,255,.1);backdrop-filter:blur(8px)}
+.cf-in{max-width:1200px;margin:0 auto;padding:36px max(4vw,16px) 20px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.cf-col{display:flex;flex-direction:column;gap:9px;min-width:0}.cf-col h4{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.cf-col a{color:inherit;text-decoration:none;opacity:.85;overflow-wrap:anywhere}.cf-col a:hover{opacity:1;text-decoration:underline}
+.cf-brand p{margin:4px 0 0;opacity:.75;line-height:1.6;font-size:13px}.cf-logo{display:flex;align-items:center;gap:8px;font-size:18px}.cf-logo svg{width:28px;height:28px}
+.cf-legal{max-width:1200px;margin:0 auto;padding:16px max(4vw,16px) 28px;border-top:1px solid rgba(127,127,127,.18);font-size:12px;opacity:.7;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.cf-legal p{margin:0;max-width:760px;line-height:1.6}
+@media (max-width:820px){.cf-in{grid-template-columns:1fr 1fr}.cf-brand{grid-column:1/-1}}
+#pub{min-height:100vh;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+.pub-h{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:18px;padding:12px max(4vw,16px);background:var(--pan);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pub-logo{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;font-size:18px}.pub-logo svg{width:28px;height:28px}
+.pub-nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}.pub-nav a{padding:8px 12px;border-radius:10px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600}.pub-nav a:hover{background:var(--pan2)}.pub-nav a.on{color:var(--ink);background:var(--pan2)}
+.pub-a{display:flex;gap:8px;align-items:center}
+.pub-m{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:36px max(4vw,16px) 56px;box-sizing:border-box}.pub-m h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px}
+.pub-lead{font-size:18px;line-height:1.6;color:var(--mute);margin:0 0 8px;max-width:760px}
+.pub-s{margin-top:32px}.pub-s h2{font-size:20px;margin:0 0 12px}.pub-s p{line-height:1.7;margin:0 0 10px}
+.pub-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.pub-c{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:18px}.pub-c i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(255,106,0,.12);color:#c2410c;margin-bottom:10px}.pub-c i svg{width:20px;height:20px}.pub-c b{display:block;margin-bottom:6px}.pub-c p{margin:0;color:var(--mute);font-size:14px;line-height:1.6}
+.pub-l{margin:0;padding-left:20px;line-height:1.8}.pub-kv{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:0 0 12px}.pub-kv dt{color:var(--mute)}.pub-kv dd{margin:0}
+.pub-v{display:flex;gap:8px;max-width:520px;margin-top:8px}.pub-v .in{flex:1}.pub-vr{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:14px}.pub-vr.ok{background:rgba(34,197,94,.12);color:#15803d}.pub-vr.bad{background:rgba(239,68,68,.12);color:#b91c1c}.pub-vr.warn{background:rgba(245,158,11,.14);color:#b45309}
+.pub-st .mstat{justify-content:flex-start;font-size:16px;font-weight:700;opacity:1;margin:6px 0 0}
+.afoot{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;padding:28px 8px 8px;font-size:12px;color:var(--mute)}.afoot a{color:inherit;text-decoration:none}.afoot a:hover{text-decoration:underline}
+@media (max-width:760px){#pub .pub-h{gap:10px}#pub .pub-a{margin-left:auto}#pub .pub-nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px}#pub .pub-nav a{white-space:nowrap;flex:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>
@@ -342,6 +379,7 @@ td.sm,td.nw{white-space:nowrap}td .acts{flex-wrap:nowrap}
 <script>
 {
 const K={
+yourIp:['Your current IP','Ваш текущий IP','您当前的 IP'],
 tfa:['Two-step verification (2FA)','Двухэтапная проверка (2FA)','两步验证 (2FA)'],
 tfaOn:['2FA is on','2FA включена','已开启 2FA'],
 tfaReq:['Require 2FA for all staff','Обязательная 2FA для сотрудников','所有员工必须开启 2FA'],
@@ -507,6 +545,7 @@ csvOk:['CSV downloaded','CSV загружен','CSV 已下载'],
 };
 
 const VI={
+yourIp:'IP hiện tại của bạn',
 tfa:'Xác thực 2 lớp (2FA)',
 tfaOn:'Đã bật 2FA',
 tfaReq:'Bắt buộc 2FA cho mọi nhân viên',
@@ -733,6 +772,7 @@ const PERMS=['p_uv','p_ue','p_kyc','p_card','p_bin','p_fund','p_risk','p_sup','p
 const ROLES=['ro_super','ro_fin','ro_comp','ro_sup'];
 const MX={ro_super:PERMS.slice(),ro_fin:['p_uv','p_fund','p_bin','p_card'],ro_comp:['p_uv','p_ue','p_kyc','p_risk','p_card'],ro_sup:['p_uv','p_sup','p_bc']};
 const FEES={depC:1,wd:1,wdFix:2,fx:.8};
+let binSync=()=>{};
 const SET={tfaReq:false,maint:false,reg:true,capt:true,kycReq:true,minDep:20,minWd:50,wdDay:20000,autoWd:200,sess:30,ipw:''};
 const BCS=[{id:'B105',title:'New Visa prepaid BIN 428852',au:'au_ver',ch:'ch_both',n:0,time:ago(3,4)},{id:'B104',title:'TRC20 deposits now confirm in ~2 minutes',au:'au_all',ch:'ch_app',n:0,time:ago(9)},{id:'B103',title:'Finish KYC to unlock card issuing',au:'au_kyc',ch:'ch_mail',n:0,time:ago(15)},{id:'B102',title:'Scheduled maintenance completed',au:'au_all',ch:'ch_app',n:0,time:ago(26)},{id:'B101',title:'Business accounts: bulk card API v2',au:'au_biz',ch:'ch_both',n:0,time:ago(41)}];
 const audN=k=>({au_all:USERS.length,au_ver:verified.length,au_biz:USERS.filter(u=>u.type==='business').length,au_kyc:USERS.filter(u=>u.kyc!=='verified').length}[k]);
@@ -825,7 +865,7 @@ V.dash=()=>{const c=CNT(),dToday=DEPS.filter(d=>d.status==='completed'&&NOW-d.ti
 /* users */
 V.users=()=>head('users','usersSub',`<button class="btn" data-act="csv" data-k="users">${I('down')}${t('export')}</button>`)+`<section class="pan">${tabs('users',[['all',t('all'),USERS.length],['pending',t('pending'),USERS.filter(u=>u.kyc==='pending').length],['frozen',t('frozen'),USERS.filter(u=>u.status==='frozen').length]],'all')}<div class="bar">${inp('uq',t('searchPh'))}${sel('ukyc',[['','KYC · '+t('all')],['verified',t('verified')],['pending',t('pending')],['rejected',t('rejected')],['none',t('none')]])}${sel('utype',[['',t('type')+' · '+t('all')],['personal',t('personal')],['business',t('business')]])}${sel('uct',[['',t('country')+' · '+t('all')],...CO.map(c=>[c,c])])}</div><div id="lst">${LIST.users()}</div></section>`;
 const usersF=()=>{const tb=S.tab.users||'all';return USERS.filter(u=>(tb==='all'||(tb==='pending'?u.kyc==='pending':u.status==='frozen'))&&match(fv('uq'),u.name,u.email,u.id,u.company)&&(!fv('ukyc')||u.kyc===fv('ukyc'))&&(!fv('utype')||u.type===fv('utype'))&&(!fv('uct')||u.ctry===fv('uct')))};
-LIST.users=()=>{const a=usersF();return T([t('user'),'ID',t('country'),'KYC',t('type'),[t('balance'),'r'],[t('cards_n'),'r'],t('joined'),t('status'),['','r']],slice('users',a).map(u=>`<tr><td>${uc(u)}</td><td class="hash">${u.id}</td><td>${u.ctry}</td><td>${sp(u.kyc)}</td><td>${t(u.type)}${u.company?`<br><small class="mute">${esc(u.company)}</small>`:''}</td><td class="r num">${money(u.bal)}</td><td class="r num">${u.cards}</td><td class="sm">${fdd(u.joined)}</td><td>${sp(u.status)}</td><td class="r"><div class="acts"><button class="btn s" data-act="user" data-id="${u.id}">${t('view')}</button><button class="btn s ${u.status==='active'?'danger':''}" data-act="ufz" data-id="${u.id}">${t(u.status==='active'?'freeze':'unfreeze')}</button></div></td></tr>`))+pager('users',a.length)};
+LIST.users=()=>{const a=usersF();return T([t('user'),'ID',t('country'),'KYC',USERS.some(u=>u.tier)?'Tier':t('type'),[t('balance'),'r'],[t('cards_n'),'r'],t('joined'),t('status'),['','r']],slice('users',a).map(u=>`<tr><td>${uc(u)}</td><td class="hash">${u.id}</td><td>${u.ctry}</td><td>${sp(u.kyc)}</td><td>${u.tier?`<b class="sm" translate="no">${esc(u.tier)}</b>`:t(u.type)}${u.company?`<br><small class="mute">${esc(u.company)}</small>`:''}</td><td class="r num">${money(u.bal)}</td><td class="r num">${u.cards}</td><td class="sm">${fdd(u.joined)}</td><td>${sp(u.status)}</td><td class="r"><div class="acts"><button class="btn s" data-act="user" data-id="${u.id}">${t('view')}</button><button class="btn s ${u.status==='active'?'danger':''}" data-act="ufz" data-id="${u.id}">${t(u.status==='active'?'freeze':'unfreeze')}</button></div></td></tr>`))+pager('users',a.length)};
 function userModal(id){const u=U(id);if(!u)return;const tb=S.utab;const cs=CARDS.filter(c=>c.uid===id);
  const body=`<div class="uc" style="gap:14px">${av(u.name,u.id).replace('class="av"','class="av" style="width:52px;height:52px;font-size:18px;border-radius:50%;background:'+AVC[parseInt(u.id.slice(1))%AVC.length]+'"')}<div><b style="font-size:18px">${esc(u.name)}</b><small>${esc(u.email)} · <span class="hash">${u.id}</span></small><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${sp(u.status)}${sp(u.kyc)}<span class="chip">${u.tier}</span><span class="chip">${u.ctry}</span></div></div></div>
  <div class="tabs" style="padding:0">${[['profile',t('profile')],['wallet',t('wallet')],['cards',t('cards_n')+' ('+cs.length+')'],['limits',t('limits')]].map(([v,l])=>`<button aria-selected="${tb===v}" data-act="utab" data-v="${v}" data-id="${id}">${l}</button>`).join('')}</div>
@@ -1006,8 +1046,8 @@ const F={
  ask:f=>{const fn=S.pend;if(fn)fn(f)},
  adj:(f,el)=>{const u=U(el.dataset.id),a=+f.get('amt'),dir=+f.get('dir');if(!(a>0)){toast(t('needAmt'),1);return}if(!f.get('reason').trim()){toast(t('needReason'),1);return}u.bal=r2(u.bal+dir*a);log('act_adj',`${u.id} ${dir>0?'+':'-'}${money(a)}`);toast(t('done'));S.utab='wallet';userModal(u.id);relist()},
  ulim:(f,el)=>{const u=U(el.dataset.id);u.lim={day:+f.get('day'),dep:+f.get('dep'),cards:+f.get('cards')};log('act_lim',u.id);toast(t('saved'))},
- bin:(f,el)=>{const o=Object.fromEntries(f);if(!/^\d{6}$/.test(o.bin)){toast(t('binBad'),1);return}const i=el.dataset.i;const b={bin:o.bin,net:o.net,type:o.type,cur:o.cur,reg:o.reg,open:+o.open,top:+o.top,month:+o.month,on:i!==''?BINS[+i].on:true};
-  if(i!=='')BINS[+i]=b;else BINS.push(b);log('act_bin',b.bin);toast(t('binSaved',{b:b.bin}));closeModal();render()},
+ bin:(f,el)=>{const o=Object.fromEntries(f);if(!/^\d{6}(\d{2})?$/.test(o.bin)){toast(t('binBad'),1);return}const i=el.dataset.i;const b={bin:o.bin,net:o.net,type:o.type,cur:o.cur,reg:o.reg,open:+o.open,top:+o.top,month:+o.month,on:i!==''?BINS[+i].on:true};
+  if(i!=='')BINS[+i]=b;else BINS.push(b);log('act_bin',b.bin);toast(t('binSaved',{b:b.bin}));closeModal();render();binSync()},
  fees:f=>{for(const k in FEES)FEES[k]=+f.get(k);log('act_fee','—');toast(t('saved'))},
  rules:f=>{RULES.forEach((r,i)=>{r.th=+f.get('th'+i);r.act=f.get('act'+i);r.on=f.get('on'+i)==='on'});log('act_rule','—');toast(t('ruleSaved'))},
  reply:(f,el)=>{const x=TKS.find(k=>k.id===el.dataset.id),txt=f.get('x').trim();if(!txt)return;const note=f.get('note')==='on';x.msgs.push({f:note?'n':'a',x:txt,tm:new Date(),by:ME().id});if(!note&&x.status==='open')x.status='waiting';if(x.live)writeTK(x);log('act_tk',x.id);toast(t(note?'noted':'replied'));render()},
@@ -1030,7 +1070,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');
  if(!el)return;if(el.matches('[data-act-change]'))return;const k=el.dataset.act;if(A[k]){if(el.tagName!=='INPUT')e.preventDefault();A[k](el)}});
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset.actChange&&AC[el.dataset.actChange]){AC[el.dataset.actChange](el);return}
  if(el.dataset.f!=null&&el.tagName==='SELECT'){S.f[el.dataset.f]=el.value;S.pg={};relist()}
- if(el.dataset.bin!=null){const b=BINS[+el.dataset.bin];b.on=el.checked;log('act_bin',b.bin);toast(t(b.on?'binOn':'binOff',{b:b.bin}))}});
+ if(el.dataset.bin!=null){const b=BINS[+el.dataset.bin];b.on=el.checked;log('act_bin',b.bin);toast(t(b.on?'binOn':'binOff',{b:b.bin}));binSync()}});
 document.addEventListener('input',e=>{const el=e.target;if(el.closest&&el.closest('[data-form=login]')){const er=$('#aerr');if(er)er.textContent=''}
  if(el.dataset.f!=null&&el.tagName==='INPUT'){S.f[el.dataset.f]=el.value;S.pg={};relist()}
  if(el.hasAttribute('data-bcp')){S.bc[el.name]=el.value;$('#pv'+(el.name==='title'?'t':'b')).textContent=el.value}
@@ -1056,6 +1096,7 @@ const reset=(arr,items)=>{arr.length=0;items.forEach(x=>arr.push(x))};
 const ISO=/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
 let LP=null,LSET={},LREVP=0;/* my profile, platform settings, fee revenue of the 30 days before */
 function applySet(d){LSET=d||{};const m={maint:'maint',reg:'reg',capt:'capt',kycReq:'kyc_req',tfaReq:'staff_2fa',minDep:'min_dep',minWd:'min_wd',wdDay:'wd_day',autoWd:'auto_wd',sess:'sess',ipw:'ipw'};for(const k in m)if(LSET[m[k]]!=null)SET[k]=LSET[m[k]];
+ if(LSET.bins&&typeof LSET.bins==='object')for(const k in LSET.bins){const o=LSET.bins[k]||{};let b=BINS.find(x=>x.bin===k);if(!b){if(!o.net)continue;b={bin:k,net:o.net,type:o.type,cur:o.cur||'USD',reg:o.reg||'US',open:0,top:0,month:0,on:true};BINS.push(b)}['open','top','month','net','type','cur','reg'].forEach(f=>{if(o[f]!=null)b[f]=o[f]});if(o.on!=null)b.on=!!o.on}
  if(LSET.dep_fee_pct!=null)FEES.depC=LSET.dep_fee_pct;if(LSET.wd_fee_pct!=null)FEES.wd=LSET.wd_fee_pct;if(LSET.wd_fee!=null)FEES.wdFix=LSET.wd_fee}
 const dt=v=>v?new Date(v):null;
 
@@ -1069,13 +1110,16 @@ async function liveLoad(){
   const fl=p.card_flags||{},cards=(st.cards||[]).map(c=>({id:'C'+String(p.id).slice(0,4).toUpperCase()+'-'+c.id,cid:c.id,pid:p.id,num:String(c.num||''),uid:uidOf(p.id),holder:(p.name||p.email).toUpperCase(),bin:c.bin,net:c.net,type:c.type,bal:+(c.bal||0),spent:+(c.spent||0),status:fl[c.id]||c.status||'active',created:c.created instanceof Date?c.created:new Date(),exp:c.exp||'—'}));
   const u={id:uidOf(p.id),pid:p.id,name:p.name||p.email.split('@')[0],email:p.email,ctry:(p.kyc_doc&&p.kyc_doc.country)||'—',kyc:p.kyc,type:'personal',company:'',tier:'Standard',bal:+p.balance,cardBal:r2(cards.filter(c=>c.status!=='cancelled').reduce((a,c)=>a+c.bal,0)),cards:cards.length,
    joined:new Date(p.created_at),last:dt(p.last_seen)||new Date(p.created_at),status:p.status==='active'?'active':'frozen',lim:{day:10000,dep:100000,cards:50},risk:10,dob:(p.kyc_doc&&p.kyc_doc.dob)||'—',docNo:(p.kyc_doc&&p.kyc_doc.number)||'—',sub:dt(p.kyc_doc&&p.kyc_doc.submitted_at)||new Date(p.created_at),kycDoc:p.kyc_doc||{},role:p.role,_cards:cards,must:p.must_change_pw};
+  u._st=st;
   byPid[p.id]=u;return u});
  reset(USERS,users);reset(verified,users.filter(u=>u.kyc==='verified'));
  reset(CARDS,users.flatMap(u=>u._cards));
  const mfa=new Set(((await sb.rpc('staff_mfa')).data)||[]);
  reset(STAFF,P.filter(p=>p.role!=='customer').map(p=>({id:sid(p.id),pid:p.id,h:'live',name:p.name||p.email,email:p.email,role:R2A[p.role],fa:mfa.has(p.id),last:dt(p.last_seen),created:new Date(p.created_at),on:p.status==='active',must:p.must_change_pw})));
  const staffOf=pid=>pid?sid(pid):'';
+ const TIERN=[['Tier 5 · VIP',50000],['Tier 4 · Agency',20000],['Tier 3 · Pro',5000],['Tier 2 · Growth',1000]];
  if(dp.data)reset(DEPS,dp.data.map(d=>({id:'D'+d.id,dbid:d.id,uid:uidOf(d.user_id),method:'USDT · '+d.network,manual:d.manual,amt:+d.amount,fee:+d.fee,ref:d.txid||'—',conf:null,status:d.status,time:new Date(d.created_at),note:d.note})));
+ USERS.forEach(u=>{if(u.role!=='customer'){u.tier='';return}const st=u._st||{},dep=DEPS.filter(d=>d.uid===u.id&&d.status==='completed').reduce((a,d)=>a+d.amt,0),spT=(st.tx||[]).filter(x=>x.st==='success').reduce((a,x)=>a+(+x.amt||0),0),spC=(st.cards||[]).reduce((a,c)=>a+(+c.spent||0),0),sp=Math.max(spT,spC);u.spend=sp;u.depTot=dep;u.tier=dep<200?'Locked':((TIERN.find(([,n])=>sp>=n)||['Tier 1 · Starter'])[0])});
  if(wd.data)reset(WDS,wd.data.map(w=>({id:'W'+w.id,dbid:w.id,uid:uidOf(w.user_id),method:w.method==='BANK'?'Bank · SWIFT':'USDT · TRC20',amt:+w.amount,fee:+w.fee,addr:w.address,risk:10,status:w.status==='cancelled'?'cancelled':w.status,time:new Date(w.created_at),hash:w.payout_ref||''})));
  if(an.data)reset(BCS,an.data.map(b=>({id:'B'+b.id,title:b.title,au:b.audience,ch:b.channel,n:audN(b.audience),time:new Date(b.created_at)})));
  if(tk.data){const ms=tm.data||[];reset(TKS,tk.data.map(o=>({id:'T'+o.id,dbid:o.id,uid:uidOf(o.user_id),cat:o.category,subj:[o.subject,o.subject,o.subject,o.subject],prio:o.priority,status:o.status,as:staffOf(o.assignee),time:new Date(o.created_at),live:true,
@@ -1267,6 +1311,13 @@ function queueCheck(){if(!LIVE||!S.me)return;const c=CNT(),q={k:c.kyc,d:c.dep,w:
  document.title=(n?`(${n}) `:'')+document.title.replace(/^\(\d+\)\s*/,'');
  if(lastQ&&(q.k>lastQ.k||q.d>lastQ.d||q.w>lastQ.w||q.t>lastQ.t)){beep();toast(t('newItems'))}lastQ=q}
 setInterval(queueCheck,3000);
+
+if(LIVE){
+ binSync=async()=>{const bins=Object.fromEntries(BINS.map(b=>[b.bin,{on:!!b.on,open:+b.open||0,top:+b.top||0,month:+b.month||0,net:b.net,type:b.type,cur:b.cur,reg:b.reg}]));
+  const {error}=await sb.rpc('admin_save_settings',{d:{bins}});if(error)toast(sbErr(error),1);else LSET.bins=bins};
+ /* show the admin's current IP next to the allow-list */
+ const _vs=V.settings;V.settings=()=>{setTimeout(async()=>{const el=$('[name=ipw]');if(!el||el.dataset.ipShown)return;el.dataset.ipShown=1;const {data}=await sb.rpc('my_ip');if(data)el.insertAdjacentHTML('afterend',`<p class="sm mute" style="margin-top:6px">${t('yourIp')}: <code class="hash" translate="no">${esc(data)}</code></p>`)},50);return _vs()};
+}
 
 }
 </script>
