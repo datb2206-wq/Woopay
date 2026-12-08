@@ -125,6 +125,35 @@ body{font-variant-numeric:tabular-nums}
 .ttab{width:100%;border-collapse:collapse;font-size:14px}.ttab th,.ttab td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}.ttab th.r,.ttab td.r{text-align:end}.ttab th{font-size:12px;color:var(--mute);font-weight:600}.ttab tr.cur td{background:rgba(255,106,0,.08)!important}
 .tlock{max-width:560px;margin:30px auto;text-align:center;padding:34px 26px;display:grid;gap:10px;justify-items:center}.tlock .tli{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(255,106,0,.12);color:#c2410c}.tlock .tli svg{width:28px;height:28px}.tlock h2{margin:4px 0 0}
 @media (max-width:560px){.tierp .tpm{grid-template-columns:1fr 1fr}.tierp .tpm>div:last-child{grid-column:1/-1}}
+
+.mstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.mstrip>div{text-align:center;min-width:0}.mstrip b{display:block;font-size:13px;line-height:1.25;overflow-wrap:anywhere}.mstrip span{display:block;font-size:11px;opacity:.65;margin-top:2px}
+.mstat{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:12px;color:inherit;opacity:.85;text-decoration:none}.mstat i{width:8px;height:8px;border-radius:50%;background:#94a3b8;box-shadow:0 0 0 4px rgba(148,163,184,.2)}
+.mstat.ok i{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}.mstat.maint i{background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.2)}.mstat.down i{background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.2)}
+@media (max-width:520px){.mstrip{grid-template-columns:repeat(3,minmax(0,1fr))}.mstrip>div:nth-child(n+4){grid-column:span 1}}
+.auth{grid-template-rows:auto 1fr auto}
+.cfoot{position:relative;z-index:2;border-top:1px solid var(--line);background:var(--pan);color:var(--ink);font-size:14px}
+.cfoot.dk{background:rgba(5,8,18,.72);color:#e5e9f5;border-top-color:rgba(255,255,255,.1);backdrop-filter:blur(8px)}
+.cf-in{max-width:1200px;margin:0 auto;padding:36px max(4vw,16px) 20px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.cf-col{display:flex;flex-direction:column;gap:9px;min-width:0}.cf-col h4{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.cf-col a{color:inherit;text-decoration:none;opacity:.85;overflow-wrap:anywhere}.cf-col a:hover{opacity:1;text-decoration:underline}
+.cf-brand p{margin:4px 0 0;opacity:.75;line-height:1.6;font-size:13px}.cf-logo{display:flex;align-items:center;gap:8px;font-size:18px}.cf-logo svg{width:28px;height:28px}
+.cf-legal{max-width:1200px;margin:0 auto;padding:16px max(4vw,16px) 28px;border-top:1px solid rgba(127,127,127,.18);font-size:12px;opacity:.7;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.cf-legal p{margin:0;max-width:760px;line-height:1.6}
+@media (max-width:820px){.cf-in{grid-template-columns:1fr 1fr}.cf-brand{grid-column:1/-1}}
+#pub{min-height:100vh;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+.pub-h{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:18px;padding:12px max(4vw,16px);background:var(--pan);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pub-logo{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;font-size:18px}.pub-logo svg{width:28px;height:28px}
+.pub-nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}.pub-nav a{padding:8px 12px;border-radius:10px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600}.pub-nav a:hover{background:var(--pan2)}.pub-nav a.on{color:var(--ink);background:var(--pan2)}
+.pub-a{display:flex;gap:8px;align-items:center}
+.pub-m{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:36px max(4vw,16px) 56px;box-sizing:border-box}.pub-m h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px}
+.pub-lead{font-size:18px;line-height:1.6;color:var(--mute);margin:0 0 8px;max-width:760px}
+.pub-s{margin-top:32px}.pub-s h2{font-size:20px;margin:0 0 12px}.pub-s p{line-height:1.7;margin:0 0 10px}
+.pub-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.pub-c{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:18px}.pub-c i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(255,106,0,.12);color:#c2410c;margin-bottom:10px}.pub-c i svg{width:20px;height:20px}.pub-c b{display:block;margin-bottom:6px}.pub-c p{margin:0;color:var(--mute);font-size:14px;line-height:1.6}
+.pub-l{margin:0;padding-left:20px;line-height:1.8}.pub-kv{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:0 0 12px}.pub-kv dt{color:var(--mute)}.pub-kv dd{margin:0}
+.pub-v{display:flex;gap:8px;max-width:520px;margin-top:8px}.pub-v .in{flex:1}.pub-vr{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:14px}.pub-vr.ok{background:rgba(34,197,94,.12);color:#15803d}.pub-vr.bad{background:rgba(239,68,68,.12);color:#b91c1c}.pub-vr.warn{background:rgba(245,158,11,.14);color:#b45309}
+.pub-st .mstat{justify-content:flex-start;font-size:16px;font-weight:700;opacity:1;margin:6px 0 0}
+.afoot{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;padding:28px 8px 8px;font-size:12px;color:var(--mute)}.afoot a{color:inherit;text-decoration:none}.afoot a:hover{text-decoration:underline}
+@media (max-width:760px){#pub .pub-h{gap:10px}#pub .pub-a{margin-left:auto}#pub .pub-nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px}#pub .pub-nav a{white-space:nowrap;flex:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -592,6 +621,7 @@ tierDayErr:['Your tier ({t}) allows {n} new cards per day. Try again tomorrow or
 tierLockedErr:['Deposit {a} to unlock card issuing.','Пополните {a}, чтобы выпускать карты.','充值 {a} 即可解锁开卡。'],
 topupNeedP:['Top up your cards with {a} in total to create more cards','Пополните карты в сумме на {a}, чтобы выпускать новые','累计向卡充值 {a} 后可继续开卡'],
 topupNeedErr:['To create more cards, top up your cards with at least {a} in total (now {h}, {n} to go).','Чтобы выпускать новые карты, пополните карты минимум на {a} (сейчас {h}, осталось {n}).','需累计向卡充值至少 {a} 才能继续开卡（当前 {h}，还差 {n}）。'],
+liveChatP:['Chat with our team in the dashboard','Чат с командой в кабинете','在控制台与团队在线沟通'],
 annOk:['Got it','Понятно','知道了'],
 annNext:['Got it · next','Понятно · дальше','知道了 · 下一条'],
 r_wdOk:['Withdrawal of {a} was sent','Вывод {a} отправлен','提现 {a} 已打款'],
@@ -760,7 +790,7 @@ function renderAuth(){
  <p class="sm" id="a-err" style="color:var(--bad);min-height:0" aria-live="polite"></p>
  <button class="btn pri" style="width:100%">${mode==='login'?t('login'):t('register')}</button>
  <p class="sm mute" style="text-align:center">${mode==='login'?t('noAcc'):t('haveAcc')} <button type="button" class="linkb" data-act="mode" data-m="${mode==='login'?'reg':'login'}">${mode==='login'?t('register'):t('login')}</button></p>
- <div class="trust"><div><b>99.9%</b><span>${t('uptime')}</span></div><div><b>PCI-DSS</b><span>${t('secure')}</span></div><div><b>24/7</b><span>${t('support')}</span></div></div></form></section></div>`;
+ ${metricsStrip()}</form></section>${corpFooter(true)}</div>`;
  const w=$('#authw'),fan=$('#fan');
  w.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=fan.getBoundingClientRect();fan.style.setProperty('--px',((e.clientX-(r.left+r.width/2))/innerWidth*2).toFixed(3));fan.style.setProperty('--py',((e.clientY-(r.top+r.height/2))/innerHeight*2).toFixed(3))};
  w.onpointerleave=()=>{fan.style.setProperty('--px',0);fan.style.setProperty('--py',0)};
@@ -819,7 +849,7 @@ function renderShell(){
  <div class="srch" id="srch">${I('search')}<input class="in" id="q" type="search" placeholder="${t('searchPh')}" autocomplete="off" aria-label="${t('searchPh')}"><div class="dd" id="qres" hidden></div></div>
  <div class="hsp"><button class="ic msr" data-act="msearch" aria-label="${t('searchPh')}">${I('search')}</button>${langSeg()}
  <select class="in mlang" style="width:auto;min-height:44px" data-act-change="lang" aria-label="Language">${opts([['en','EN'],['ru','RU'],['zh','中文']],L)}</select>
- <div class="wrapd chan"><button class="btn" data-act="dd" data-d="dch">${I('chat')}<span class="lbl">${t('channel')}</span></button><div class="dd" id="dch" hidden><div class="di" style="cursor:default"><span class="qx" style="color:var(--acc)">${I('send')}</span><div><b>${t('tgCh')}</b><div class="sm mute">@woopay_demo · ${t('chanP')}</div></div></div><button class="di" data-act="chat">${I('chat')}<div><b>${t('liveChat')}</b><div class="sm mute">support@woopay.example</div></div></button></div></div>
+ <div class="wrapd chan"><button class="btn" data-act="dd" data-d="dch">${I('chat')}<span class="lbl">${t('channel')}</span></button><div class="dd" id="dch" hidden><div class="di" style="cursor:default"><span class="qx" style="color:var(--acc)">${I('send')}</span><div><b>${t('tgCh')}</b><div class="sm mute">${ORG.tg?'@'+esc(ORG.tg):'—'} · ${t('chanP')}</div></div></div><button class="di" data-act="chat">${I('chat')}<div><b>${t('liveChat')}</b><div class="sm mute">${ORG.support?esc(ORG.support):t('liveChatP')}</div></div></button></div></div>
  ${themeBtn('ic')}<div class="wrapd"><button class="ic" data-act="dd" data-d="dno" aria-label="${t('notif')}">${I('bell')}${unread?`<span class="dot">${unread}</span>`:''}</button><div class="dd" id="dno" hidden><div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px"><b>${t('notif')}</b><button class="linkb sm" data-act="readall">${t('markAll')}</button></div>${S.rem.slice(0,5).map(remLine).join('')}<a class="btn s ghost" href="#reminders">${t('viewAll')}</a></div></div>
  <div class="wrapd"><button class="usr" data-act="dd" data-d="dus">${avHtml(ini)}<span class="lbl" style="text-align:start;line-height:1.2"><b class="sm">${esc(S.prof.name)}</b><br><span class="sm mute">${tierNow().n.split(' · ')[0]}</span></span></button><div class="dd umenu" id="dus" hidden><div class="uhd">${avHtml(ini)}<div style="min-width:0"><b>${esc(S.prof.name)}</b><div class="sm mute" style="overflow:hidden;text-overflow:ellipsis">${esc(S.user)}</div></div></div><a class="di" href="#user-center">${I('user')}${t('acctSetM')}</a><a class="di" href="#developer">${I('code')}${t('developer')}</a><div class="usep"></div><button class="di" data-act="logout">${I('out')}${t('logout')}</button></div></div></div>`;
 }
@@ -1155,9 +1185,10 @@ V.reminders=()=>{const [cur,tb]=tabs('rem',['notifTab','balRemTab']);return head
 /* ---------- render ---------- */
 function render(){
  document.documentElement.lang=L==='zh'?'zh-CN':L;
+ {const pr=(location.hash||'').slice(1);if(PUB.includes(pr)){renderPub(pr);return}const pb=$('#pub');if(pb){pb.hidden=true;pb.innerHTML=''}}
  if(!S.user){$('#app').hidden=true;$('#auth').hidden=false;renderAuth();return}
  stopOrb();$('#auth').hidden=true;$('#auth').innerHTML='';$('#app').hidden=false;
- const r=route();renderShell();$('#main').innerHTML=V[r]();document.title='Woopay · '+t(r);
+ const r=route();renderShell();$('#main').innerHTML=V[r]()+`<footer class="afoot">${['about','security','fees','status','api-docs','terms','privacy','refund'].map(k=>`<a href="#${k}">${pn(k)}</a>`).join('')}<span>© ${new Date().getFullYear()} ${esc(coName())}</span></footer>`;document.title='Woopay · '+t(r);
  let hf=$('#hfab');if(!hf){$('#app').insertAdjacentHTML('beforeend','<div id="hfab"></div>');hf=$('#hfab')}hf.innerHTML=helpFab();annPop();
  if(ro){ro.disconnect();ro=null}if(r==='overview'){ro=new ResizeObserver(drawTrend);ro.observe($('#trend'))}
 }
@@ -1584,6 +1615,122 @@ A.tiers=()=>tiersModal();
  V['card-groups']=()=>tierHas('groups')?g():head('card-groups')+tierLock(3,t('card-groups'));
  V['sub-accounts']=()=>tierHas('subs')?sa():head('sub-accounts')+tierLock(3,t('sub-accounts'));
  V.developer=()=>tierHas('api')?dv():head('developer')+tierLock(4,t('developer'))}
+/* ---------- company details & public pages (About, Security, Fees, Status, API, legal) ---------- */
+/* Fill these in with the details on your official company documents. Anything left empty is simply not shown. */
+const ORG={
+ legal:'',        // exact company name on the Certificate of Incorporation, e.g. "XYZ Technology Limited"
+ brn:'',          // Business Registration Number (BRN)
+ cr:'',           // Company (CR) number
+ addr:'',         // registered office address
+ since:2026,      // year of operation shown in © line
+ support:'',      // support email, e.g. support@woopay.shop (only once the mailbox exists)
+ business:'',     // business email, e.g. business@woopay.shop
+ tg:'',           // official Telegram channel username, without @
+ tgSupport:[],    // official Telegram support usernames, without @
+ issuer:'',       // card-issuing partner name, once contracted
+ hours:''         // support hours, e.g. "24/7" (only if the team really covers it)
+};
+const PUB=['about','security','fees','status','api-docs','terms','privacy','refund'];
+const PUBN={about:['About Us','О компании','关于我们'],security:['Security & Compliance','Безопасность','安全与合规'],fees:['Fee Schedule','Тарифы','费率表'],status:['System Status','Статус системы','系统状态'],'api-docs':['API Docs','API','API 文档'],terms:['Terms of Service','Условия использования','服务条款'],privacy:['Privacy Policy','Политика конфиденциальности','隐私政策'],refund:['Refund Policy','Политика возвратов','退款政策']};
+const pn=k=>PUBN[k][LI()];
+const LI=()=>({en:0,ru:1,zh:2})[L]??0;
+const tx3=(en,ru,zh)=>[en,ru,zh][LI()];
+const coName=()=>ORG.legal||'Woopay';
+const nets=()=>[...new Set(BINS.map(b=>b.net))],curs=()=>[...new Set(BINS.map(b=>b.cur))];
+
+/* live metrics strip (all numbers come from the running system) */
+let STAT=null,statBusy=false;
+async function statusCheck(){if(statBusy)return STAT;statBusy=true;const out={web:{ok:true},at:new Date()};
+ try{if(!sb){out.api={ok:null};out.auth={ok:null}}else{
+  let a=performance.now();try{const {error}=await sb.from('app_settings').select('id').eq('id',1).single();out.api={ok:!error,ms:Math.round(performance.now()-a)}}catch(e){out.api={ok:false}}
+  a=performance.now();try{const r=await fetch(SB_URL+'/auth/v1/health',{headers:{apikey:SB_KEY}});out.auth={ok:r.ok,ms:Math.round(performance.now()-a)}}catch(e){out.auth={ok:false}}}
+  out.maint=!!SETX.maint;STAT=out}finally{statBusy=false}
+ const s=$('#mstat');if(s)s.outerHTML=statChip();if(location.hash==='#status')render();return STAT}
+const statState=()=>!STAT?'chk':STAT.maint?'maint':(STAT.api.ok===false||STAT.auth.ok===false)?'down':'ok';
+const statChip=()=>{const st=statState();return `<a id="mstat" class="mstat ${st}" href="#status"><i></i>${tx3({ok:'All systems operational',maint:'Scheduled maintenance',down:'Service disruption',chk:'Checking status…'}[st],{ok:'Все системы работают',maint:'Плановые работы',down:'Сбой сервиса',chk:'Проверка…'}[st],{ok:'系统运行正常',maint:'计划维护中',down:'服务异常',chk:'正在检测…'}[st])}</a>`};
+function metricsStrip(){if(!STAT)setTimeout(statusCheck,50);
+ return `<div class="mstrip">${[[BINS.length+'',tx3('Active BINs','Активных BIN','在售 BIN')],[nets().map(n=>n==='Mastercard'?'MC':n).join(' · '),tx3('Card networks','Платёжные сети','卡组织')],[curs().join(' · '),tx3('Card currencies','Валюты карт','卡币种')],[tx3('Instant','Мгновенно','即时'),tx3('Card issuing','Выпуск карты','开卡速度')],[ORG.hours||tx3('Live chat','Чат','在线客服'),tx3('Support','Поддержка','客服支持')]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>${statChip()}`}
+
+/* corporate footer */
+function corpFooter(dark){const y=new Date().getFullYear(),yr=ORG.since&&ORG.since<y?`${ORG.since}–${y}`:y;const lk=k=>`<a href="#${k}">${pn(k)}</a>`;
+ const info=[ORG.legal&&`<b>${esc(ORG.legal)}</b>`,ORG.addr&&esc(ORG.addr),ORG.cr&&`${tx3('Company No.','Рег. номер','公司编号')}: ${esc(ORG.cr)}`,ORG.brn&&`BRN: ${esc(ORG.brn)}`].filter(Boolean).join('<br>');
+ return `<footer class="cfoot ${dark?'dk':''}"><div class="cf-in"><div class="cf-col cf-brand"><span class="cf-logo">${LOGO()}<b>Woopay</b></span>${info?`<p>${info}</p>`:`<p>${tx3('Virtual cards for advertising, subscriptions and online payments.','Виртуальные карты для рекламы, подписок и онлайн-платежей.','用于广告投放、订阅与线上支付的虚拟卡。')}</p>`}</div>
+ <div class="cf-col"><h4>${tx3('Company','Компания','公司')}</h4>${lk('about')}${lk('security')}${lk('status')}</div>
+ <div class="cf-col"><h4>${tx3('Product','Продукт','产品')}</h4>${lk('fees')}${lk('api-docs')}${ORG.support?`<a href="mailto:${esc(ORG.support)}">${esc(ORG.support)}</a>`:''}${ORG.tg?`<a href="https://t.me/${esc(ORG.tg)}" target="_blank" rel="noopener">Telegram @${esc(ORG.tg)}</a>`:''}</div>
+ <div class="cf-col"><h4>${tx3('Legal','Правовая информация','法律')}</h4>${lk('terms')}${lk('privacy')}${lk('refund')}</div></div>
+ <div class="cf-legal"><p>${tx3('Woopay is a financial technology platform, not a bank, and does not take deposits.','Woopay — финтех-платформа, а не банк, и не принимает вклады.','Woopay 是金融科技平台，并非银行，不吸收存款。')}${ORG.issuer?' '+tx3(`Virtual cards are issued by ${esc(ORG.issuer)}.`,`Виртуальные карты выпускает ${esc(ORG.issuer)}.`,`虚拟卡由 ${esc(ORG.issuer)} 发行。`):''} ${tx3('Card networks and trademarks belong to their respective owners.','Названия платёжных систем принадлежат их владельцам.','卡组织名称及商标归其各自所有者。')}</p><p>© ${yr} ${esc(coName())}</p></div></footer>`}
+
+/* public page shell */
+function renderPub(r){$('#app').hidden=true;$('#auth').hidden=true;$('#auth').innerHTML='';try{stopOrb()}catch(e){}
+ let p=$('#pub');if(!p){document.body.insertAdjacentHTML('beforeend','<div id="pub"></div>');p=$('#pub')}p.hidden=false;
+ document.title='Woopay · '+pn(r);
+ p.innerHTML=`<header class="pub-h"><a class="pub-logo" href="#">${LOGO()}<b>Woopay</b></a><nav class="pub-nav">${['about','security','fees','status','api-docs'].map(k=>`<a href="#${k}" class="${k===r?'on':''}">${pn(k)}</a>`).join('')}</nav><div class="pub-a"><select class="in" data-act-change="lang" aria-label="Language" style="width:auto;min-height:40px">${opts([['en','EN'],['ru','RU'],['zh','中文']],L)}</select><a class="btn pri" href="${S.user?'#overview':'#'}">${S.user?tx3('Dashboard','Кабинет','控制台'):tx3('Sign in','Войти','登录')}</a></div></header>
+ <main class="pub-m"><h1>${pn(r)}</h1>${PUBV[r]()}</main>${corpFooter(false)}`;
+ if(r==='status'&&!STAT)statusCheck()}
+
+const sec=(h,body)=>`<section class="pub-s"><h2>${h}</h2>${body}</section>`;
+const cards=items=>`<div class="pub-g">${items.map(([ic,h,p])=>`<div class="pub-c"><i>${I(ic)}</i><b>${h}</b><p>${p}</p></div>`).join('')}</div>`;
+const PUBV={
+about:()=>`<p class="pub-lead">${tx3('Woopay issues virtual Visa and Mastercard cards for teams that pay online at scale — funded with USDT, managed from one dashboard.','Woopay выпускает виртуальные карты Visa и Mastercard для команд с большим объёмом онлайн-платежей — пополнение в USDT, управление в одном кабинете.','Woopay 为大规模线上支付团队提供 Visa 与 Mastercard 虚拟卡，USDT 充值，一个后台统一管理。')}</p>`+
+ sec(tx3('Who we serve','Для кого','服务对象'),cards([['coin',tx3('Media buyers','Медиабайеры','广告投手'),tx3('Separate cards per ad account and BM, with spend tracked per card.','Отдельная карта на каждый кабинет и БМ, учёт трат по карте.','每个广告账户 / BM 独立用卡，逐卡追踪消费。')],['users',tx3('Performance agencies','Агентства','效果营销代理'),tx3('Card groups, sub-accounts and limits for every client and team member.','Группы карт, субаккаунты и лимиты для клиентов и сотрудников.','为每位客户和成员设置卡组、子账户与限额。')],['card',tx3('E-commerce teams','E-commerce','跨境电商团队'),tx3('Pay suppliers, SaaS and subscriptions without sharing one company card.','Оплата сервисов и подписок без общей корпоративной карты.','支付供应商、SaaS 与订阅，无需共用一张公司卡。')]]))+
+ sec(tx3('Infrastructure','Инфраструктура','基础设施'),`<ul class="pub-l"><li>${tx3(`${BINS.length} active BINs on ${nets().join(' and ')}, in ${curs().join(' and ')}.`,`${BINS.length} активных BIN в сетях ${nets().join(' и ')}, валюты ${curs().join(' и ')}.`,`${BINS.length} 个在售 BIN，覆盖 ${nets().join('、')}，币种 ${curs().join('、')}。`)}</li><li>${tx3('USDT deposits on TRC20, ERC20 and BEP20, credited after on-chain confirmation and review.','Пополнение USDT в TRC20, ERC20 и BEP20 — зачисление после подтверждения в сети.','支持 TRC20、ERC20、BEP20 的 USDT 充值，链上确认并审核后入账。')}</li><li>${tx3('Every balance change runs through audited server-side checks; staff actions are logged.','Каждое изменение баланса проходит серверную проверку, действия сотрудников логируются.','所有余额变动均经服务器端校验，员工操作全程留痕。')}</li>${ORG.issuer?`<li>${tx3('Card issuing partner','Банк-эмитент','发卡合作方')}: ${esc(ORG.issuer)}</li>`:''}</ul>`)+
+ sec(tx3('Contact','Контакты','联系我们'),(()=>{const rows=[ORG.legal&&[tx3('Company','Компания','公司'),esc(ORG.legal)],ORG.addr&&[tx3('Registered office','Юридический адрес','注册地址'),esc(ORG.addr)],ORG.brn&&['BRN',esc(ORG.brn)],ORG.support&&[tx3('Support','Поддержка','客服'),`<a href="mailto:${esc(ORG.support)}">${esc(ORG.support)}</a>`],ORG.business&&[tx3('Business','Сотрудничество','商务合作'),`<a href="mailto:${esc(ORG.business)}">${esc(ORG.business)}</a>`],ORG.tg&&['Telegram',`<a href="https://t.me/${esc(ORG.tg)}" target="_blank" rel="noopener">@${esc(ORG.tg)}</a>`]].filter(Boolean);
+  return (rows.length?`<dl class="pub-kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:'')+`<p>${tx3('Signed-in customers can reach support any time from the Support button in the dashboard.','Клиенты могут написать в поддержку через кнопку «Поддержка» в кабинете.','登录后可随时通过控制台的“客服”按钮联系我们。')}</p>`})()),
+security:()=>`<p class="pub-lead">${tx3('How Woopay protects your account, your money and your data.','Как Woopay защищает аккаунт, деньги и данные.','Woopay 如何保护您的账户、资金与数据。')}</p>`+
+ sec(tx3('Layers of protection','Уровни защиты','多层防护'),cards([
+  ['lock',tx3('Encrypted everywhere','Шифрование','全程加密'),tx3('All traffic uses HTTPS. Passwords are never stored in plain text.','Весь трафик по HTTPS, пароли не хранятся в открытом виде.','全站 HTTPS 传输，密码从不明文存储。')],
+  ['shield',tx3('Your data is yours only','Только ваши данные','数据隔离'),tx3('Database rules let each customer read only their own records.','Правила базы данных дают клиенту доступ только к своим данным.','数据库规则确保每位客户只能访问自己的数据。')],
+  ['wallet',tx3('Server-checked money moves','Проверка операций','资金操作服务器校验'),tx3('Balances change only through server functions that check limits, fees and ownership.','Баланс меняется только через серверные функции с проверкой лимитов и комиссий.','余额仅能通过服务器函数变动，并校验限额、费用与归属。')],
+  ['eye',tx3('Private KYC storage','Защищённые KYC-документы','KYC 资料私密存储'),tx3('Identity documents sit in private storage, visible only to you and authorised reviewers.','Документы хранятся в закрытом хранилище, доступ — только у вас и проверяющих.','身份资料存放于私有存储，仅本人与授权审核员可见。')],
+  ['users',tx3('Staff 2FA & audit log','2FA сотрудников и журнал','员工 2FA 与审计日志'),tx3('Staff sign in with two-step verification, and every staff action is recorded.','Сотрудники входят с двухэтапной проверкой, каждое действие записывается.','员工登录需两步验证，所有操作均有记录。')],
+  ['card',tx3('Card controls','Управление картами','卡片管控'),tx3('Freeze, unfreeze or close any card instantly and set spending limits per card.','Мгновенная заморозка, закрытие карты и лимиты по каждой карте.','可随时冻结、解冻或注销卡片，并为每张卡设置限额。')]]))+
+ sec(tx3('Verify an official contact','Проверить контакт','核验官方联系方式'),`<p>${tx3('Scammers may pretend to be Woopay. Check a Telegram username or email before you trust it. Woopay staff never ask for your password, 2FA code or card details.','Мошенники могут выдавать себя за Woopay. Проверьте username или email. Сотрудники Woopay никогда не просят пароль, код 2FA или данные карты.','骗子可能冒充 Woopay，请先核验 Telegram 用户名或邮箱。Woopay 员工绝不会索要密码、2FA 验证码或卡片信息。')}</p>
+ <form class="pub-v" data-form="verifyc" novalidate><input class="in" name="q" placeholder="@username / name@domain" autocomplete="off" aria-label="Telegram / email"><button class="btn pri">${tx3('Check','Проверить','核验')}</button></form><div id="vres" aria-live="polite"></div>`),
+fees:()=>{const sx=SETX||{},dp=sx.dep_fee_pct??1,w=WALLET.withdraw;
+ return `<p class="pub-lead">${tx3('Every fee, in one place. Card fees depend on the BIN you choose.','Все комиссии в одном месте. Тариф карты зависит от выбранного BIN.','所有费用一目了然，卡片费用取决于所选 BIN。')}</p>`+
+ sec(tx3('Wallet','Кошелёк','钱包'),`<div class="scroll"><table class="ttab"><tbody>
+  <tr><td>${tx3('USDT deposit fee','Комиссия за пополнение USDT','USDT 充值手续费')}</td><td class="r num">${dp}%</td></tr>
+  <tr><td>${tx3('Minimum deposit','Мин. пополнение','最低充值')}</td><td class="r num">${money(WALLET.min_deposit)}</td></tr>
+  <tr><td>${tx3('USDT withdrawal (TRC20)','Вывод USDT (TRC20)','USDT 提现 (TRC20)')}</td><td class="r num">${w.usdt.fee} USDT${sx.wd_fee_pct?` + ${sx.wd_fee_pct}%`:''} · min ${w.usdt.min} USDT</td></tr>
+  <tr><td>${tx3('Bank withdrawal','Вывод на банк','银行提现')}</td><td class="r num">${money(w.bank.fee)} · min ${money(w.bank.min)}</td></tr></tbody></table></div>`)+
+ sec(tx3('Cards by BIN','Карты по BIN','各 BIN 卡费'),`<div class="scroll"><table class="ttab"><thead><tr><th>BIN</th><th>${tx3('Type','Тип','类型')}</th><th>${tx3('Currency','Валюта','币种')}</th><th class="r">${tx3('Card fee','Выпуск','开卡费')}</th><th class="r">${tx3('Top-up','Пополнение','充值费')}</th><th class="r">${tx3('Per transaction','За операцию','单笔交易')}</th><th class="r">FX</th><th class="r">${tx3('Decline','Отказ','拒付')}</th></tr></thead><tbody>${BINS.map(b=>`<tr><td class="num"><b>${b.bin}</b> <span class="mute sm">${b.net}${b.lvl?' · '+b.lvl:''}</span></td><td>${b.type==='prepaid'?t('prepaid'):t('debit')}</td><td>${b.cur}</td><td class="r num">${money(b.open)}</td><td class="r num">${b.top}%</td><td class="r num">${money(b.tx)}</td><td class="r num">${b.fx}%</td><td class="r num">${money(b.decline_fee??0)}</td></tr>`).join('')}</tbody></table></div>`)},
+status:()=>{const st=statState(),row=(n,o)=>`<tr><td>${n}</td><td class="r">${o==null?'—':`<span class="pill ${o.ok===false?'bad':o.ok?'ok':''}">${o.ok===false?tx3('Down','Недоступно','异常'):o.ok?tx3('Operational','Работает','正常'):'—'}</span>${o.ms!=null?` <span class="mute sm num">${o.ms} ms</span>`:''}`}</td></tr>`;
+ return `<div class="pub-st ${st}">${statChip()}</div>`+sec(tx3('Components','Компоненты','组件'),`<div class="scroll"><table class="ttab"><tbody>${row(tx3('Web app','Веб-приложение','网页应用'),STAT&&STAT.web)}${row(tx3('API & database','API и база данных','API 与数据库'),STAT&&STAT.api)}${row(tx3('Sign-in','Авторизация','登录服务'),STAT&&STAT.auth)}<tr><td>${tx3('Deposits & withdrawals','Пополнения и выводы','充值与提现')}</td><td class="r"><span class="pill ${STAT&&STAT.maint?'warn':'ok'}">${STAT&&STAT.maint?tx3('Paused for maintenance','Приостановлено','维护暂停'):tx3('Operational','Работает','正常')}</span></td></tr></tbody></table></div>
+ <p class="mute sm">${tx3('Checked live from your browser','Проверено из вашего браузера','由您的浏览器实时检测')}${STAT?' · '+fd(STAT.at):''} <button class="btn s" data-act="restat">${tx3('Check again','Проверить снова','重新检测')}</button></p>`)},
+'api-docs':()=>`<p class="pub-lead">${tx3('Create and manage cards from your own systems.','Создавайте карты и управляйте ими из своих систем.','从您自己的系统创建并管理卡片。')}</p>`+
+ sec(tx3('What the API covers','Возможности API','API 能力'),`<ul class="pub-l"><li>${tx3('Issue cards on any active BIN, top up and withdraw card balances','Выпуск карт на любом BIN, пополнение и вывод с карт','在任意在售 BIN 开卡，充值与转出卡余额')}</li><li>${tx3('Freeze, unfreeze and close cards; set spending limits','Заморозка, закрытие карт, лимиты','冻结、解冻、注销卡片，设置限额')}</li><li>${tx3('Read transactions and balances','Транзакции и балансы','查询交易与余额')}</li><li>${tx3('Webhooks for card and transaction events, signed with HMAC','Вебхуки о событиях с подписью HMAC','卡片与交易事件 Webhook（HMAC 签名）')}</li></ul>`)+
+ sec(tx3('Getting access','Как получить доступ','开通方式'),`<p>${tx3('API keys, IP whitelisting and webhooks unlock at Tier 4 · Agency. The full reference opens in Developer → Docs after you sign in.','API-ключи, белый список IP и вебхуки открываются на уровне Tier 4 · Agency. Полная документация — в разделе Developer → Docs после входа.','API 密钥、IP 白名单与 Webhook 在 Tier 4 · Agency 解锁，登录后可在 Developer → Docs 查看完整文档。')}</p><a class="btn pri" href="${S.user?'#developer':'#'}">${S.user?tx3('Open Developer','Открыть Developer','打开 Developer'):tx3('Sign in','Войти','登录')}</a>`),
+terms:()=>legal([
+ ['1. About these terms',`These terms are an agreement between you and ${esc(coName())} ("Woopay", "we") for the use of the Woopay platform and virtual cards. By creating an account you accept them.`],
+ ['2. Your account',`You must be at least 18, give accurate information and keep your sign-in details secret. We may ask you to verify your identity (KYC) before you use some services. One person or business may not open accounts to get around limits.`],
+ ['3. Wallet and cards',`You fund your wallet in USDT. Deposits are credited after on-chain confirmation and review. Card balances, fees and limits are shown in the dashboard and on the Fee Schedule. Account tiers set how many cards you may hold and create per day.`],
+ ['4. Fees',`Fees are listed on the Fee Schedule page and in the dashboard before you confirm an action. We will show changes before they apply to you.`],
+ ['5. What you may not do',`Do not use Woopay for anything illegal, for fraud, for sanctioned persons or places, for gambling where it is prohibited, or to pay for prohibited goods. Do not try to break, overload or reverse-engineer the platform.`],
+ ['6. Suspension and closure',`We may freeze cards or the account to protect you, us or others, for example after suspected fraud or a legal request. You may close your account at any time; remaining balances are handled as described in the Refund Policy.`],
+ ['7. Liability',`Woopay is provided as is. We are not liable for losses caused by merchants, ad platforms, networks outside our control or by sharing your account. Nothing in these terms limits liability that cannot be limited by law.`],
+ ['8. Changes and contact',`We may update these terms and will show the date of the latest version here. Questions: contact support from your dashboard${ORG.support?` or email ${esc(ORG.support)}`:''}.`]]),
+privacy:()=>legal([
+ ['1. Who we are',`${esc(coName())} operates Woopay and is responsible for your personal data.${ORG.addr?` Registered office: ${esc(ORG.addr)}.`:''}`],
+ ['2. What we collect',`Account details (email, name), identity documents you submit for verification, wallet and card activity, support messages, and sign-in records (time, browser and device type).`],
+ ['3. Why we use it',`To run your account and cards, verify identity, prevent fraud, meet legal duties, and answer support requests. We do not sell your personal data.`],
+ ['4. Who can see it',`Only you and staff who need it for their role. Identity documents are kept in private storage and are visible only to authorised reviewers. We use trusted infrastructure providers to host the service.`],
+ ['5. How long we keep it',`For as long as your account is open and afterwards only as long as the law requires.`],
+ ['6. Your choices',`You can ask to see, correct or delete your data, subject to legal record-keeping duties. Contact support from your dashboard${ORG.support?` or email ${esc(ORG.support)}`:''}.`]]),
+refund:()=>legal([
+ ['1. Deposits',`USDT sent to a wrong network or address cannot always be recovered. Contact support at once with the transaction hash. Rejected deposits are explained in your deposit history.`],
+ ['2. Withdrawals',`You can cancel a withdrawal while it is pending; the amount returns to your wallet straight away. If we reject a withdrawal, the full amount is returned to your wallet.`],
+ ['3. Card balances',`You can move a prepaid card balance back to your wallet at any time, minus any fee shown before you confirm. When a card is closed, its remaining balance returns to your wallet.`],
+ ['4. Card fees',`Card issuing fees, transaction fees and decline fees are not refundable once charged, except where we made an error.`],
+ ['5. Merchant refunds',`Refunds from merchants are credited to the card they were paid with when the merchant sends them.`],
+ ['6. Disputes',`To dispute a card transaction, contact support within 30 days with the details. We will review it and tell you the outcome.`]])
+};
+function legal(items){return `<p class="mute sm">${tx3('Last updated','Обновлено','更新日期')}: 2026-12-08${L!=='en'?' · '+tx3('','Действует английская версия.','以英文版本为准。'):''}</p>`+items.map(([h,p])=>`<section class="pub-s"><h2>${h}</h2><p>${p}</p></section>`).join('')}
+
+F.verifyc=f=>{const q=String(f.q.value||'').trim().toLowerCase().replace(/^@/,'').replace(/^https?:\/\/t\.me\//,'');const r=$('#vres');if(!q)return;
+ const off=[ORG.tg,...(ORG.tgSupport||[]),ORG.support,ORG.business].filter(Boolean).map(x=>String(x).toLowerCase().replace(/^@/,''));
+ if(!off.length){r.innerHTML=`<p class="pub-vr warn">${tx3('The official contact list is being updated. Until then, only trust support inside your Woopay dashboard.','Список официальных контактов обновляется. Пока доверяйте только поддержке в кабинете Woopay.','官方联系方式列表更新中，在此之前请只信任 Woopay 控制台内的客服。')}</p>`;return}
+ r.innerHTML=off.includes(q)?`<p class="pub-vr ok">✓ <b>${esc(q)}</b> — ${tx3('this is an official Woopay contact.','официальный контакт Woopay.','是 Woopay 官方联系方式。')}</p>`:`<p class="pub-vr bad">✕ <b>${esc(q)}</b> — ${tx3('this is NOT an official Woopay contact. Do not send money, passwords or codes.','это НЕ официальный контакт Woopay. Не отправляйте деньги, пароли и коды.','不是 Woopay 官方联系方式，请勿转账或提供密码、验证码。')}</p>`};
+A.restat=()=>{STAT=null;render();statusCheck()};
 /*LIVE-END*/
 render();
 }
