@@ -1195,7 +1195,7 @@ function render(){
  {const pr=(location.hash||'').slice(1);if(PUB.includes(pr)){renderPub(pr);return}const pb=$('#pub');if(pb){pb.hidden=true;pb.innerHTML=''}}
  if(!S.user){$('#app').hidden=true;$('#auth').hidden=false;renderAuth();return}
  stopOrb();$('#auth').hidden=true;$('#auth').innerHTML='';$('#app').hidden=false;
- const r=route();renderShell();$('#main').innerHTML=V[r]()+`<footer class="afoot">${['about','security','fees','status','api-docs','terms','privacy','aml','refund'].map(k=>`<a href="#${k}">${pn(k)}</a>`).join('')}<span>© ${new Date().getFullYear()} ${esc(coName())}</span></footer>`;document.title='Woopay · '+t(r);
+ const r=route();renderShell();$('#main').innerHTML=V[r]()+`<footer class="afoot">${['about','security','fees','status','api-docs','terms','privacy','aml','refund'].map(k=>`<a href="#${k}">${pn(k)}</a>`).join('')}<span>© 2026 WOOPAY GLOBAL FINTECH LIMITED. All rights reserved.</span></footer>`;document.title='Woopay · '+t(r);
  let hf=$('#hfab');if(!hf){$('#app').insertAdjacentHTML('beforeend','<div id="hfab"></div>');hf=$('#hfab')}hf.innerHTML=helpFab();annPop();
  if(ro){ro.disconnect();ro=null}if(r==='overview'){ro=new ResizeObserver(drawTrend);ro.observe($('#trend'))}
 }
@@ -1703,12 +1703,12 @@ const trustBar=()=>{const b=TRUSTB.filter(x=>x.on||x.proof);return `<div class="
 
 /* corporate footer */
 function corpFooter(dark){const y=new Date().getFullYear(),yr=ORG.since&&ORG.since<y?`${ORG.since}–${y}`:y;const lk=k=>`<a href="#${k}">${pn(k)}</a>`;
- const info=[ORG.legal&&`<b>${esc(ORG.legal)}</b>`,ORG.addr&&esc(ORG.addr),ORG.cr&&`${tx3('Company No.','Рег. номер','公司编号')}: ${esc(ORG.cr)}`,ORG.brn&&`BRN: ${esc(ORG.brn)}`].filter(Boolean).join('<br>');
+ const info=[`<b>WOOPAY GLOBAL FINTECH LIMITED</b>`,'Unit 1603, 16/F, The L. Plaza, 367-375 Queen&#39;s Road Central, Sheung Wan, Hong Kong',`BRN: 76482910-000-05-25-8`].join('<br>');
  return `<footer class="cfoot ${dark?'dk':''}">${trustBar()}<div class="cf-in"><div class="cf-col cf-brand"><span class="cf-logo">${LOGO()}<b>Woopay</b></span>${info?`<p>${info}</p>`:`<p>${tx3('Virtual cards for advertising, subscriptions and online payments.','Виртуальные карты для рекламы, подписок и онлайн-платежей.','用于广告投放、订阅与线上支付的虚拟卡。')}</p>`}</div>
  <div class="cf-col"><h4>${tx3('Company','Компания','公司')}</h4>${lk('about')}${lk('security')}${lk('status')}</div>
- <div class="cf-col"><h4>${tx3('Product','Продукт','产品')}</h4>${lk('fees')}${lk('api-docs')}${ORG.support?`<a href="mailto:${esc(ORG.support)}">${esc(ORG.support)}</a>`:''}${ORG.tg?`<a href="https://t.me/${esc(ORG.tg)}" target="_blank" rel="noopener">Telegram @${esc(ORG.tg)}</a>`:''}</div>
+ <div class="cf-col"><h4>${tx3('Product','Продукт','产品')}</h4>${lk('fees')}${lk('api-docs')}<a href="mailto:compliance@woopay.global">compliance@woopay.global</a>${ORG.tg?`<a href="https://t.me/${esc(ORG.tg)}" target="_blank" rel="noopener">Telegram @${esc(ORG.tg)}</a>`:''}</div>
  <div class="cf-col"><h4>${tx3('Legal','Правовая информация','法律')}</h4>${lk('terms')}${lk('privacy')}${lk('aml')}${lk('refund')}</div></div>
- <div class="cf-legal"><p>${tx3('Woopay is a financial technology platform, not a bank, and does not take deposits.','Woopay — финтех-платформа, а не банк, и не принимает вклады.','Woopay 是金融科技平台，并非银行，不吸收存款。')}${ORG.issuer?' '+tx3(`Virtual cards are issued by ${esc(ORG.issuer)}.`,`Виртуальные карты выпускает ${esc(ORG.issuer)}.`,`虚拟卡由 ${esc(ORG.issuer)} 发行。`):''} ${tx3('Card networks and trademarks belong to their respective owners.','Названия платёжных систем принадлежат их владельцам.','卡组织名称及商标归其各自所有者。')}</p><p>© ${yr} ${esc(coName())}</p></div></footer>`}
+ <div class="cf-legal"><p>${tx3('Woopay is a financial technology platform, not a bank, and does not take deposits.','Woopay — финтех-платформа, а не банк, и не принимает вклады.','Woopay 是金融科技平台，并非银行，不吸收存款。')}${ORG.issuer?' '+tx3(`Virtual cards are issued by ${esc(ORG.issuer)}.`,`Виртуальные карты выпускает ${esc(ORG.issuer)}.`,`虚拟卡由 ${esc(ORG.issuer)} 发行。`):''} ${tx3('Card networks and trademarks belong to their respective owners.','Названия платёжных систем принадлежат их владельцам.','卡组织名称及商标归其各自所有者。')}</p><p>© 2026 WOOPAY GLOBAL FINTECH LIMITED. All rights reserved.</p></div></footer>`}
 
 /* public page shell */
 function renderPub(r){$('#app').hidden=true;$('#auth').hidden=true;$('#auth').innerHTML='';try{stopOrb()}catch(e){}
