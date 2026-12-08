@@ -11,10 +11,17 @@ DIR="/var/www/woopay"
 if [ "$(id -u)" -ne 0 ]; then echo "Please run as root (or with sudo)."; exit 1; fi
 if ! command -v apt-get >/dev/null; then echo "This script supports Ubuntu/Debian (apt) only."; exit 1; fi
 
+echo "==> Checking ports 80/443"
+BUSY=$(ss -ltnp 2>/dev/null | grep -E ':(80|443)\s' | grep -v nginx || true)
+if [ -n "$BUSY" ]; then
+  echo "Another program (not nginx) is already using port 80/443:"; echo "$BUSY"
+  echo "Stop it or put Woopay behind it, then run this script again. Nothing was changed."; exit 1
+fi
+
 echo "==> Installing nginx, git, openssl"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq nginx git openssl cron >/dev/null
+apt-get install -y -qq nginx git openssl cron iproute2 >/dev/null
 
 echo "==> Getting the site from GitHub"
 if [ -d "$DIR/.git" ]; then git -C "$DIR" fetch -q origin main && git -C "$DIR" reset -q --hard origin/main
@@ -68,7 +75,9 @@ server {
 }
 NGINX
 ln -sf /etc/nginx/sites-available/woopay /etc/nginx/sites-enabled/woopay
-rm -f /etc/nginx/sites-enabled/default
+# remove only the stock nginx welcome site, never another website already on this server
+if [ -L /etc/nginx/sites-enabled/default ] && grep -q "server_name _;" /etc/nginx/sites-available/default 2>/dev/null \
+   && grep -q "root /var/www/html;" /etc/nginx/sites-available/default 2>/dev/null; then rm -f /etc/nginx/sites-enabled/default; fi
 # older nginx (<1.25) does not know "http2 on;" — fall back to the old syntax
 if ! nginx -t >/dev/null 2>&1; then
   sed -i 's/^  http2 on;$//; s/listen 443 ssl;/listen 443 ssl http2;/; s/listen \[::\]:443 ssl;/listen [::]:443 ssl http2;/' /etc/nginx/sites-available/woopay
