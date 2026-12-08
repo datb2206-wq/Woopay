@@ -13,8 +13,8 @@ const ORG={
  issuer:'',       // card-issuing partner name, once contracted
  hours:''         // support hours, e.g. "24/7" (only if the team really covers it)
 };
-const PUB=['about','security','fees','status','api-docs','terms','privacy','refund'];
-const PUBN={about:['About Us','О компании','关于我们'],security:['Security & Compliance','Безопасность','安全与合规'],fees:['Fee Schedule','Тарифы','费率表'],status:['System Status','Статус системы','系统状态'],'api-docs':['API Docs','API','API 文档'],terms:['Terms of Service','Условия использования','服务条款'],privacy:['Privacy Policy','Политика конфиденциальности','隐私政策'],refund:['Refund Policy','Политика возвратов','退款政策']};
+const PUB=['about','security','fees','status','api-docs','terms','privacy','aml','refund'];
+const PUBN={about:['About Us','О компании','关于我们'],security:['Security & Compliance','Безопасность','安全与合规'],fees:['Fee Schedule','Тарифы','费率表'],status:['System Status','Статус системы','系统状态'],'api-docs':['API Docs','API','API 文档'],terms:['Terms of Service','Условия использования','服务条款'],privacy:['Privacy Policy','Политика конфиденциальности','隐私政策'],refund:['Refund & Dispute Policy','Возвраты и споры','退款与争议政策'],aml:['AML & CFT Policy','Политика AML/CFT','反洗钱与反恐融资政策']};
 const pn=k=>PUBN[k][LI()];
 const LI=()=>({en:0,ru:1,zh:2})[L]??0;
 const tx3=(en,ru,zh)=>[en,ru,zh][LI()];
@@ -34,13 +34,24 @@ const statChip=()=>{const st=statState();return `<a id="mstat" class="mstat ${st
 function metricsStrip(){if(!STAT)setTimeout(statusCheck,50);
  return `<div class="mstrip">${[[BINS.length+'',tx3('Active BINs','Активных BIN','在售 BIN')],[nets().map(n=>n==='Mastercard'?'MC':n).join(' · '),tx3('Card networks','Платёжные сети','卡组织')],[curs().join(' · '),tx3('Card currencies','Валюты карт','卡币种')],[tx3('Instant','Мгновенно','即时'),tx3('Card issuing','Выпуск карты','开卡速度')],[ORG.hours||tx3('Live chat','Чат','在线客服'),tx3('Support','Поддержка','客服支持')]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>${statChip()}`}
 
+/* trust badges — only show what is true. Certificates (PCI-DSS, ISO 27001) appear only when you add the certificate link. */
+const TRUSTB=[
+ {ic:'lock',n:['TLS encrypted connections','Шифрование TLS','TLS 加密传输'],on:true},
+ {ic:'user',n:['KYC identity verification','Проверка личности KYC','KYC 身份认证'],on:true},
+ {ic:'key',n:['Two-step verification (2FA)','Двухэтапная проверка (2FA)','两步验证 (2FA)'],on:true},
+ {ic:'shield',n:['AML screening & staff audit log','AML-контроль и журнал действий','反洗钱审查与操作审计'],on:true},
+ {ic:'card',n:['PCI-DSS Level 1','PCI-DSS Level 1','PCI-DSS Level 1'],proof:''},   // link to the attestation of compliance
+ {ic:'check',n:['ISO/IEC 27001','ISO/IEC 27001','ISO/IEC 27001'],proof:''}        // link to the certificate
+];
+const trustBar=()=>{const b=TRUSTB.filter(x=>x.on||x.proof);return `<div class="tbadges">${b.map(x=>{const inner=`<i>${I(x.ic)}</i><span>${x.n[LI()]}</span>`;return x.proof?`<a class="tb" href="${esc(x.proof)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="tb">${inner}</div>`}).join('')}</div>`};
+
 /* corporate footer */
 function corpFooter(dark){const y=new Date().getFullYear(),yr=ORG.since&&ORG.since<y?`${ORG.since}–${y}`:y;const lk=k=>`<a href="#${k}">${pn(k)}</a>`;
  const info=[ORG.legal&&`<b>${esc(ORG.legal)}</b>`,ORG.addr&&esc(ORG.addr),ORG.cr&&`${tx3('Company No.','Рег. номер','公司编号')}: ${esc(ORG.cr)}`,ORG.brn&&`BRN: ${esc(ORG.brn)}`].filter(Boolean).join('<br>');
- return `<footer class="cfoot ${dark?'dk':''}"><div class="cf-in"><div class="cf-col cf-brand"><span class="cf-logo">${LOGO()}<b>Woopay</b></span>${info?`<p>${info}</p>`:`<p>${tx3('Virtual cards for advertising, subscriptions and online payments.','Виртуальные карты для рекламы, подписок и онлайн-платежей.','用于广告投放、订阅与线上支付的虚拟卡。')}</p>`}</div>
+ return `<footer class="cfoot ${dark?'dk':''}">${trustBar()}<div class="cf-in"><div class="cf-col cf-brand"><span class="cf-logo">${LOGO()}<b>Woopay</b></span>${info?`<p>${info}</p>`:`<p>${tx3('Virtual cards for advertising, subscriptions and online payments.','Виртуальные карты для рекламы, подписок и онлайн-платежей.','用于广告投放、订阅与线上支付的虚拟卡。')}</p>`}</div>
  <div class="cf-col"><h4>${tx3('Company','Компания','公司')}</h4>${lk('about')}${lk('security')}${lk('status')}</div>
  <div class="cf-col"><h4>${tx3('Product','Продукт','产品')}</h4>${lk('fees')}${lk('api-docs')}${ORG.support?`<a href="mailto:${esc(ORG.support)}">${esc(ORG.support)}</a>`:''}${ORG.tg?`<a href="https://t.me/${esc(ORG.tg)}" target="_blank" rel="noopener">Telegram @${esc(ORG.tg)}</a>`:''}</div>
- <div class="cf-col"><h4>${tx3('Legal','Правовая информация','法律')}</h4>${lk('terms')}${lk('privacy')}${lk('refund')}</div></div>
+ <div class="cf-col"><h4>${tx3('Legal','Правовая информация','法律')}</h4>${lk('terms')}${lk('privacy')}${lk('aml')}${lk('refund')}</div></div>
  <div class="cf-legal"><p>${tx3('Woopay is a financial technology platform, not a bank, and does not take deposits.','Woopay — финтех-платформа, а не банк, и не принимает вклады.','Woopay 是金融科技平台，并非银行，不吸收存款。')}${ORG.issuer?' '+tx3(`Virtual cards are issued by ${esc(ORG.issuer)}.`,`Виртуальные карты выпускает ${esc(ORG.issuer)}.`,`虚拟卡由 ${esc(ORG.issuer)} 发行。`):''} ${tx3('Card networks and trademarks belong to their respective owners.','Названия платёжных систем принадлежат их владельцам.','卡组织名称及商标归其各自所有者。')}</p><p>© ${yr} ${esc(coName())}</p></div></footer>`}
 
 /* public page shell */
@@ -99,13 +110,22 @@ privacy:()=>legal([
  ['4. Who can see it',`Only you and staff who need it for their role. Identity documents are kept in private storage and are visible only to authorised reviewers. We use trusted infrastructure providers to host the service.`],
  ['5. How long we keep it',`For as long as your account is open and afterwards only as long as the law requires.`],
  ['6. Your choices',`You can ask to see, correct or delete your data, subject to legal record-keeping duties. Contact support from your dashboard${ORG.support?` or email ${esc(ORG.support)}`:''}.`]]),
+aml:()=>legal([
+ ['1. Our commitment',`${esc(coName())} does not allow Woopay to be used for money laundering, terrorist financing or sanctions evasion. This policy explains the checks we run.`],
+ ['2. Know your customer',`We verify the identity of customers before higher limits or certain services are available. We may ask for documents, a selfie and information about the source of funds.`],
+ ['3. Screening',`We screen customers and, where relevant, wallet addresses against sanctions and risk lists. We do not serve sanctioned persons or prohibited jurisdictions.`],
+ ['4. Monitoring',`Deposits, withdrawals and card activity are reviewed for unusual patterns. Large or unusual transactions may be paused while we ask for more information.`],
+ ['5. Actions we may take',`We may refuse or reverse a transaction where the law allows, freeze cards or the account, and report suspicious activity to the relevant authorities. We may not be able to tell you when we do this.`],
+ ['6. Records',`We keep identity and transaction records for as long as the law requires.`],
+ ['7. Contact',`Questions about this policy: contact support from your dashboard${ORG.support?` or email ${esc(ORG.support)}`:''}.`]]),
 refund:()=>legal([
  ['1. Deposits',`USDT sent to a wrong network or address cannot always be recovered. Contact support at once with the transaction hash. Rejected deposits are explained in your deposit history.`],
  ['2. Withdrawals',`You can cancel a withdrawal while it is pending; the amount returns to your wallet straight away. If we reject a withdrawal, the full amount is returned to your wallet.`],
  ['3. Card balances',`You can move a prepaid card balance back to your wallet at any time, minus any fee shown before you confirm. When a card is closed, its remaining balance returns to your wallet.`],
  ['4. Card fees',`Card issuing fees, transaction fees and decline fees are not refundable once charged, except where we made an error.`],
  ['5. Merchant refunds',`Refunds from merchants are credited to the card they were paid with when the merchant sends them.`],
- ['6. Disputes',`To dispute a card transaction, contact support within 30 days with the details. We will review it and tell you the outcome.`]])
+ ['6. Disputes',`To dispute a card transaction, contact support within 30 days with the date, amount, merchant and what went wrong. We will review it, may ask the merchant or card network for information, and tell you the outcome.`],
+ ['7. Complaints',`If you are unhappy with how we handled something, contact support and ask for a complaint review. We will reply in writing.`]])
 };
 function legal(items){return `<p class="mute sm">${tx3('Last updated','Обновлено','更新日期')}: 2026-12-08${L!=='en'?' · '+tx3('','Действует английская версия.','以英文版本为准。'):''}</p>`+items.map(([h,p])=>`<section class="pub-s"><h2>${h}</h2><p>${p}</p></section>`).join('')}
 
